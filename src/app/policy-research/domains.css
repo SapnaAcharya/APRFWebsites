@@ -1,0 +1,330 @@
+/* =========================================
+   POLICY RESEARCH DOMAINS PAGE (/policy-research)
+   Self-contained: all selectors are prefixed "pr-".
+========================================= */
+
+/* Hero */
+
+.pr-domains-hero {
+  position: relative;
+  padding: 130px 0 95px;
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--aprf-deep);
+}
+
+.pr-domains-hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
+
+.pr-domains-hero-glow {
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(
+    circle,
+    rgba(17, 155, 80, 0.38),
+    transparent 68%
+  );
+  border-radius: 50%;
+}
+
+.pr-domains-hero-container {
+  position: relative;
+  z-index: 1;
+}
+
+.pr-domains-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 34px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 12px;
+}
+
+.pr-domains-breadcrumb a {
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.2s ease;
+}
+
+.pr-domains-breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.pr-domains-breadcrumb .current {
+  color: #ffffff;
+}
+
+.pr-domains-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #6fe0a2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.pr-domains-hero-label span {
+  width: 36px;
+  height: 1px;
+  background: #6fe0a2;
+}
+
+.pr-domains-hero h1 {
+  max-width: 760px;
+  margin-bottom: 22px;
+  color: #ffffff;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(2.6rem, 5.5vw, 4.4rem);
+  font-weight: 600;
+  line-height: 1.12;
+}
+
+.pr-domains-hero h1 span {
+  color: #6fe0a2;
+}
+
+.pr-domains-hero p {
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.pr-domains-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 38px;
+}
+
+.pr-domains-hero-links a {
+  padding: 11px 20px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.pr-domains-hero-links a:hover {
+  background: var(--aprf-green);
+  border-color: var(--aprf-green);
+}
+
+/* Domain sections */
+
+.pr-domain {
+  padding: 105px 0;
+  background: #ffffff;
+  scroll-margin-top: 90px;
+}
+
+.pr-domain:nth-of-type(even) {
+  background: #f7faf7;
+}
+
+.pr-domain-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 55px;
+  align-items: start;
+}
+
+.pr-domain-intro {
+  position: sticky;
+  top: 120px;
+  padding: 34px;
+  background: var(--aprf-light);
+  border: 1px solid var(--aprf-border);
+  border-radius: 18px;
+}
+
+.pr-domain-number {
+  display: block;
+  margin-bottom: 18px;
+  color: #cfe0d4;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 54px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pr-domain-intro h2 {
+  margin: 14px 0 10px;
+  color: var(--aprf-dark);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pr-domain-intro p {
+  color: var(--aprf-muted);
+  font-size: 13px;
+}
+
+.pr-domain-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 26px;
+  padding: 13px 22px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--aprf-green);
+  border-radius: 999px;
+  transition: background 0.25s ease;
+}
+
+.pr-domain-button:hover {
+  background: var(--aprf-dark);
+}
+
+.pr-domain-topics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pr-topic-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid var(--aprf-border);
+  border-radius: 15px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pr-topic-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(17, 155, 80, 0.45);
+  box-shadow: 0 14px 35px rgba(18, 60, 43, 0.07);
+}
+
+.pr-topic-card:focus-visible {
+  outline: 2px solid var(--aprf-green);
+  outline-offset: 3px;
+}
+
+/* An odd last card fills the row */
+.pr-topic-card:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.pr-topic-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 26px;
+}
+
+.pr-topic-top > span {
+  color: #9ba99f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.pr-topic-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  color: var(--aprf-green);
+  background: var(--aprf-light);
+  border-radius: 12px;
+}
+
+.pr-topic-card h3 {
+  margin-bottom: 12px;
+  color: var(--aprf-dark);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.pr-topic-card p {
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.pr-topic-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--aprf-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Responsive */
+
+@media (max-width: 950px) {
+  .pr-domain-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .pr-domain-intro {
+    position: static;
+  }
+}
+
+@media (max-width: 650px) {
+  .pr-domains-hero {
+    padding: 100px 0 70px;
+  }
+
+  .pr-domain {
+    padding: 70px 0;
+  }
+
+  .pr-domain-topics {
+    grid-template-columns: 1fr;
+  }
+
+  .pr-domain-intro {
+    padding: 26px 22px;
+  }
+
+  .pr-topic-card {
+    padding: 22px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pr-topic-card,
+  .pr-domains-hero-links a,
+  .pr-domain-button {
+    transition: none;
+  }
+
+  .pr-topic-card:hover {
+    transform: none;
+  }
+}

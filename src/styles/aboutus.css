@@ -1,0 +1,560 @@
+
+/* =========================================
+   ABOUT US - INTRODUCTION HERO
+========================================= */
+
+.about-page {
+  overflow: hidden;
+}
+
+.about-hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 720px;
+  padding: 95px 0 35px;
+  background: #eaf2f7;
+  overflow: hidden;
+}
+
+/* Background image */
+
+.about-hero-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=2000&q=90");
+  background-position: center;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(248, 250, 249, 0.97) 0%,
+      rgba(248, 250, 249, 0.92) 38%,
+      rgba(238, 246, 246, 0.60) 65%,
+      rgba(11, 41, 30, 0.22) 100%
+    );
+}
+
+/* Main hero layout */
+
+.about-hero-container {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+  min-height: 470px;
+}
+
+/* Left content */
+
+.about-hero-content {
+  max-width: 610px;
+}
+
+.about-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--aprf-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  margin-bottom: 32px;
+}
+
+.about-eyebrow-line {
+  width: 30px;
+  height: 2px;
+  background: var(--aprf-green);
+}
+
+.about-small-label {
+  display: inline-block;
+  padding: 6px 15px;
+  border: 1px solid rgba(18, 60, 43, 0.3);
+  border-radius: 30px;
+  color: var(--aprf-dark);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.about-hero-content h1 {
+  margin: 20px 0;
+  color: #102f46;
+  font-size: clamp(39px, 4.5vw, 62px);
+  font-weight: 600;
+  line-height: 1.09;
+  letter-spacing: -1.8px;
+}
+
+.about-hero-content h1 span {
+  color: #8e2852;
+}
+
+.about-hero-description {
+  max-width: 520px;
+  color: #455b61;
+  font-size: 15px;
+  line-height: 1.85;
+  margin-bottom: 27px;
+}
+
+/* Research principles */
+
+.about-hero-principles {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin: 30px 0;
+}
+
+.about-principle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 125px;
+  padding: 4px 17px;
+  border-right: 1px solid rgba(18, 60, 43, 0.23);
+  color: var(--aprf-dark);
+  text-align: center;
+}
+
+.about-principle:first-child {
+  padding-left: 0;
+}
+
+.about-principle:last-child {
+  border-right: 0;
+}
+
+.about-principle svg {
+  width: 25px;
+  height: 25px;
+  color: var(--aprf-green);
+  stroke-width: 1.7;
+}
+
+.about-principle span {
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 700;
+}
+
+/* Primary action */
+
+.about-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 22px;
+  border-radius: 30px;
+  background: #8e2852;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+.about-primary-button:hover {
+  background: #681c3b;
+  transform: translateY(-3px);
+}
+
+/* Right research panel */
+
+.about-research-panel {
+  width: 100%;
+  max-width: 450px;
+  justify-self: end;
+  padding: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.83);
+  box-shadow: 0 18px 60px rgba(15, 48, 57, 0.14);
+  backdrop-filter: blur(14px);
+}
+
+.about-panel-heading {
+  margin-bottom: 20px;
+}
+
+.about-panel-heading span {
+  color: #173d52;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.about-panel-heading p {
+  color: var(--aprf-muted);
+  font-size: 12px;
+  margin: 7px 0 0;
+}
+
+.about-dimension-list {
+  display: grid;
+  gap: 11px;
+}
+
+.about-dimension-card {
+  display: grid;
+  grid-template-columns: 43px 1fr 20px;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  border: 1px solid #e5ece9;
+  border-radius: 11px;
+  background: white;
+  transition: 0.3s ease;
+}
+
+.about-dimension-card:hover {
+  transform: translateX(5px);
+  border-color: var(--aprf-green);
+  box-shadow: 0 8px 22px rgba(18, 60, 43, 0.08);
+}
+
+.about-dimension-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  background: #eaf3ff;
+  color: #2163a3;
+}
+
+.about-dimension-card.social .about-dimension-icon {
+  background: #f9eaf2;
+  color: #a52c64;
+}
+
+.about-dimension-card.environmental .about-dimension-icon {
+  background: #e8f5ed;
+  color: #16804d;
+}
+
+.about-dimension-text h3 {
+  margin: 0 0 5px;
+  color: #18394b;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+  font-weight: 700;
+}
+
+.about-dimension-text p {
+  margin: 0;
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.about-dimension-arrow {
+  color: var(--aprf-green);
+}
+
+.about-panel-footer {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #e8eeea;
+  color: #536b60;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.about-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--aprf-green);
+}
+
+/* Hero location */
+
+.about-hero-location {
+  position: absolute;
+  right: 35px;
+  bottom: 300px;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  writing-mode: vertical-rl;
+}
+
+/* Research journey */
+
+.about-journey {
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  align-items: center;
+  gap: 30px;
+  width: min(1180px, calc(100% - 48px));
+  margin: 70px auto 0;
+  padding: 30px 35px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: 0 12px 45px rgba(23, 55, 65, 0.10);
+  backdrop-filter: blur(12px);
+}
+
+.about-journey-intro {
+  padding-right: 20px;
+  border-right: 1px solid #e1e9e5;
+}
+
+.about-journey-intro > span {
+  color: var(--aprf-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.about-journey-intro h2 {
+  margin: 10px 0;
+  color: #173c53;
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.about-journey-intro p {
+  color: var(--aprf-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.about-journey-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.about-journey-step {
+  position: relative;
+  text-align: center;
+}
+
+.about-journey-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 10px;
+  border: 1px solid #d8e8df;
+  border-radius: 50%;
+  background: #edf6f0;
+  color: var(--aprf-green);
+}
+
+.about-journey-number {
+  color: #8e2852;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.about-journey-step h3 {
+  margin: 7px 0;
+  color: #193b50;
+  font-size: 14px;
+  font-family: "DM Sans", sans-serif;
+}
+
+.about-journey-step p {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Bottom scroll indicator */
+
+.about-hero-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin: 32px auto 0;
+}
+
+.about-hero-bottom span {
+  width: 65px;
+  height: 1px;
+  background: rgba(18, 60, 43, 0.3);
+}
+
+.about-hero-bottom p {
+  color: #526c62;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .about-hero-container {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 30px;
+  }
+
+  .about-hero-content h1 {
+    font-size: 48px;
+  }
+
+  .about-research-panel {
+    padding: 19px;
+  }
+
+  .about-journey {
+    grid-template-columns: 1fr;
+  }
+
+  .about-journey-intro {
+    border-right: 0;
+    border-bottom: 1px solid #e1e9e5;
+    padding: 0 0 15px;
+    text-align: center;
+  }
+
+  .about-journey-intro p {
+    max-width: 500px;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 760px) {
+  .about-hero {
+    padding-top: 65px;
+  }
+
+  .about-hero-overlay {
+    background: rgba(247, 250, 248, 0.88);
+  }
+
+  .about-hero-container {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .about-hero-content {
+    max-width: 100%;
+  }
+
+  .about-hero-content h1 {
+    font-size: clamp(39px, 8vw, 55px);
+  }
+
+  .about-research-panel {
+    justify-self: stretch;
+    max-width: none;
+  }
+
+  .about-hero-location {
+    display: none;
+  }
+
+  .about-journey {
+    margin-top: 45px;
+    padding: 25px 20px;
+  }
+
+  .about-journey-steps {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-hero {
+    padding-top: 45px;
+  }
+
+  .about-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .about-hero-content h1 {
+    font-size: 38px;
+    letter-spacing: -1px;
+  }
+
+  .about-hero-description {
+    font-size: 13px;
+  }
+
+  .about-hero-principles {
+    justify-content: space-between;
+  }
+
+  .about-principle {
+    min-width: 0;
+    flex: 1;
+    padding: 4px 8px;
+  }
+
+  .about-primary-button {
+    width: 100%;
+    padding: 15px 12px;
+    font-size: 12px;
+  }
+
+  .about-research-panel {
+    padding: 16px;
+  }
+
+  .about-dimension-card {
+    grid-template-columns: 38px 1fr 17px;
+    gap: 9px;
+    padding: 12px;
+  }
+
+  .about-dimension-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .about-journey-steps {
+    gap: 25px 12px;
+  }
+
+  .about-journey-step h3 {
+    font-size: 12px;
+  }
+
+  .about-journey-step p {
+    font-size: 10px;
+  }
+
+  .about-hero-bottom {
+    gap: 9px;
+  }
+
+  .about-hero-bottom span {
+    width: 25px;
+  }
+
+  .about-hero-bottom p {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}

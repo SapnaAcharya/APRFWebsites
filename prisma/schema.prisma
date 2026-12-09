@@ -1,0 +1,151 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// Administrator accounts
+model Admin {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         String   @default("ADMIN")
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+// General institutional content
+model SiteContent {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  title     String?
+  content   String
+  updatedAt DateTime @updatedAt
+}
+
+// Core pillars
+model CorePillar {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  icon        String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+}
+
+// Institutional values
+model InstitutionalValue {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  sortOrder   Int      @default(0)
+}
+
+// Key objectives
+model Objective {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  sortOrder   Int      @default(0)
+}
+
+// Advisory board and team of experts
+model TeamMember {
+  id          Int      @id @default(autoincrement())
+  name        String
+  designation String
+  biography   String?
+  image       String?
+  category    String   // ADVISORY_BOARD or EXPERT
+  expertise   String?
+  sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+}
+
+// Main research domains
+model ResearchDomain {
+  id          Int           @id @default(autoincrement())
+  title       String
+  slug        String        @unique
+  description String
+  image       String?
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+  areas       ResearchArea[]
+}
+
+// Individual research areas
+model ResearchArea {
+  id          Int           @id @default(autoincrement())
+  title       String
+  slug        String        @unique
+  description String?
+  domainId    Int
+  domain      ResearchDomain @relation(fields: [domainId], references: [id], onDelete: Cascade)
+  sortOrder   Int           @default(0)
+  isActive    Boolean       @default(true)
+}
+
+// Projects
+model Project {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String
+  objectives  String?
+  image       String?
+  status      String   @default("ONGOING")
+  startDate   DateTime?
+  endDate     DateTime?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Publications
+model Publication {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String
+  type        String
+  author      String?
+  coverImage  String?
+  fileUrl     String?
+  publishedAt DateTime?
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Events
+model Event {
+  id          Int      @id @default(autoincrement())
+  title       String
+  slug        String   @unique
+  description String
+  location    String?
+  image       String?
+  eventDate   DateTime
+  status      String   @default("UPCOMING")
+  isPublished Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Contact messages
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  subject   String
+  message   String
+  status    String   @default("PENDING")
+  createdAt DateTime @default(now())
+}
