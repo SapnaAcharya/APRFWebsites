@@ -3,7 +3,8 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { DURATION, EASE, STAGGER } from "@/components/motion/tokens";
 
-type IconName = "research" | "consulting" | "dialogue" | "policy";
+export type WorkIconName = "research" | "consulting" | "dialogue" | "policy" | "partner";
+type IconName = WorkIconName;
 
 /*
  * APRF's way of working, taken from the About text: "applied research,
@@ -17,7 +18,8 @@ const STEPS: { title: string; icon: IconName }[] = [
   { title: "Impactful policies", icon: "policy" },
 ];
 
-function Icon({ name }: { name: IconName }) {
+/** Line icons on a 48 x 48 grid. Also used by CollabPicker.tsx. */
+export function WorkIcon({ name }: { name: IconName }) {
   switch (name) {
     /* Each icon acts out its step (CSS in home.css, "hw-a-*"):
        research = bars rise, consulting = speech dots, dialogue = bubbles
@@ -57,6 +59,13 @@ function Icon({ name }: { name: IconName }) {
           <path d="M13 6h22v34H13z" />
           <path d="M18 13h12M18 18h12M18 23h7" />
           <path d="M18 31l4 4 9-9" className="hw-a-tick" />
+        </>
+      );
+    case "partner": // two linked rings
+      return (
+        <>
+          <circle cx="18" cy="24" r="10" />
+          <circle cx="30" cy="24" r="10" />
         </>
       );
   }
@@ -120,7 +129,7 @@ export default function HowWeWork() {
           >
             <span className="hw-icon">
               <svg viewBox="0 0 48 48" aria-hidden="true">
-                <Icon name={s.icon} />
+                <WorkIcon name={s.icon} />
               </svg>
             </span>
             <span className="hw-num">0{i + 1}</span>

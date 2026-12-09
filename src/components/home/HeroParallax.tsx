@@ -7,7 +7,12 @@ import {
   useTransform,
 } from "framer-motion";
 
-/** Hero background that drifts and zooms slowly while the page scrolls. */
+/**
+ * Hero background that drifts and zooms slowly while the page scrolls.
+ * The photo itself sits on an inner layer (.hero-kb) that also zooms in very
+ * slowly on load (the "Ken Burns" effect, CSS in home.css), so the two
+ * movements don't fight over the same transform.
+ */
 export default function HeroParallax() {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
@@ -18,6 +23,8 @@ export default function HeroParallax() {
     <motion.div
       className="hero-image"
       style={reduce ? undefined : { y, scale }}
-    />
+    >
+      <div className="hero-kb" />
+    </motion.div>
   );
 }

@@ -2,7 +2,7 @@ import { Fragment } from "react";
 import { preload } from "react-dom";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -12,14 +12,12 @@ import HeroParallax from "@/components/home/HeroParallax";
 import TiltVisual from "@/components/home/TiltVisual";
 import PillarsScroll from "@/components/home/PillarsScroll";
 import HeroFlow from "@/components/home/HeroFlow";
+import HeroLocation from "@/components/home/HeroLocation";
 import HeroScrollFade from "@/components/home/HeroScrollFade";
 import HeroHeading from "@/components/home/HeroHeading";
 import CtaStory from "@/components/home/CtaStory";
 import TextReveal from "@/components/motion/TextReveal";
-import NepalMap from "@/components/home/NepalMap";
 import VisionMission from "@/components/home/VisionMission";
-import PublicationShelf from "@/components/home/PublicationShelf";
-import ExploreAPRF from "@/components/home/ExploreAPRF";
 import ScrollProgress from "@/components/motion/ScrollProgress";
 import ChapterNav from "@/components/home/ChapterNav";
 import HowWeWork from "@/components/home/HowWeWork";
@@ -80,9 +78,14 @@ export default function HomePage() {
             <HeroFlow />
 
             <div className="hero-bottom">
-              <span>NEPAL &nbsp; &middot; &nbsp; SOUTH ASIA</span>
+              {/* Nepal outline with a pin at Kathmandu. Edit in HeroLocation.tsx */}
+              <HeroLocation />
+              {/* Scroll cue: a dot keeps sliding down a short track */}
               <Link href="#research-domains" className="hero-scroll-link">
-                Explore our research <ArrowDown size={14} aria-hidden="true" />
+                Scroll to explore
+                <span className="hero-scroll-track" aria-hidden="true">
+                  <span className="hero-scroll-dot" />
+                </span>
               </Link>
             </div>
           </HeroScrollFade>
@@ -144,57 +147,15 @@ export default function HomePage() {
         {/* 03 Research: the three domains and their policy areas */}
         <ResearchDomains />
 
-        {/* 04 Nepal */}
-        {/* Interactive map of Nepal's provinces. Edit text in NepalMap.tsx */}
-        <NepalMap />
+        {/* Publications, projects, events or a Nepal map section can be added
+            here once APRF has real items to show (not placeholder content). */}
 
-        {/* 05 Our work: publications, projects, events, people */}
-        <section className="section publications-section" id="publications">
-          <div className="container">
-            <div className="section-topline">
-              <div>
-                <Reveal y={16}>
-                  <span className="section-label">PUBLICATIONS</span>
-                </Reveal>
-                {/* Auto text reveal on scroll. *starred* words are green. */}
-                <TextReveal
-                  as="h2"
-                  className="section-heading"
-                  accentClass="green-text"
-                  text="Explore APRF's research and *publications.*"
-                />
-                <TextReveal
-                  variant="fade"
-                  delay={0.35}
-                  className="section-description"
-                  text="Browse APRF's research reports, policy briefs and other published work."
-                />
-              </div>
-
-              <Reveal y={16} delay={0.5}>
-                <Link href="/publications" className="text-link">
-                  View all publications <ArrowRight size={16} />
-                </Link>
-              </Reveal>
-            </div>
-
-            {/* One cover per publication type. Edit in PublicationShelf.tsx */}
-            <PublicationShelf />
-
-            {/* Projects, events, team, advisory board. Edit in ExploreAPRF.tsx */}
-            <div className="ex" id="explore">
-              <span className="ex-label">Explore APRF</span>
-              <ExploreAPRF />
-            </div>
-          </div>
-        </section>
-
-        {/* 06 Direction */}
+        {/* 04 Direction */}
         {/* Vision & Mission as pictures: "the climb" on desktop, icon
             equations on phones. Official wording lives in VisionMission.tsx */}
         <VisionMission />
 
-        {/* 07 Collaborate */}
+        {/* 05 Collaborate */}
         {/* Partner network that plays once in view. Edit text in CtaStory.tsx */}
         <CtaStory />
       </main>

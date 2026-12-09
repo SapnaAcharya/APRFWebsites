@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment } from "react";
+import { Fragment, type CSSProperties } from "react";
 import { motion, useReducedMotion, type Variants } from "framer-motion";
 import { EASE } from "./tokens";
 
@@ -30,6 +30,22 @@ type Props = {
 
 
 type Token = { word: string; accent: boolean } | { br: true };
+
+/* Visually hidden but read by screen readers. Inline, so it never depends
+   on a stylesheet having loaded. user-select: none keeps it out of copy and
+   paste, so copied text does not come out twice. */
+const SR_ONLY: CSSProperties = {
+  userSelect: "none",
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+};
 
 function tokenize(text: string): Token[] {
   const out: Token[] = [];
@@ -98,7 +114,7 @@ export default function TextReveal({
     >
       {/* Screen readers read this one sentence; the animated words below
           are hidden from them (aria-label is not allowed on <p>). */}
-      <span className="tr-sr">{plain}</span>
+      <span className="tr-sr" style={SR_ONLY}>{plain}</span>
       {tokens.map((t, i) =>
         "br" in t ? (
           <br key={i} />

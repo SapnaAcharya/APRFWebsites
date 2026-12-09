@@ -13,6 +13,7 @@ import TextReveal from "@/components/motion/TextReveal";
 import { useRef, useState, type ComponentType } from "react";
 import { DURATION, EASE } from "@/components/motion/tokens";
 import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "./domainIcons";
+import DomainConverge from "./DomainConverge";
 
 /** Colour coding: economic = navy, social = crimson, environmental = green. */
 export type DomainTone = "economic" | "social" | "environmental";
@@ -208,19 +209,21 @@ export default function ResearchDomains() {
           </motion.div>
 
           <div className="research-domains-heading-content">
-            <div>
+            <div className="rd-intro">
               {/* "\n" = line break, *starred* words = green */}
               <TextReveal
                 as="h2"
                 text={"Three Areas.\n*One Shared Purpose.*"}
               />
+              <TextReveal
+                variant="fade"
+                delay={0.4}
+                text="Explore the interconnected research domains through which APRF examines policy challenges, generates insights, and contributes to development discussions."
+              />
             </div>
 
-            <TextReveal
-              variant="fade"
-              delay={0.4}
-              text="Explore the interconnected research domains through which APRF examines policy challenges, generates insights, and contributes to development discussions."
-            />
+            {/* The headline as a picture: three domains flowing into one purpose */}
+            <DomainConverge />
           </div>
         </div>
 

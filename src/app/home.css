@@ -27,19 +27,71 @@
 .hero-content > :nth-child(4) { animation-delay: 380ms; }
 .hero-content > :nth-child(5) { animation-delay: 480ms; }
 
+/* ---------- Hero bottom row: location + scroll cue ---------- */
+.home-page .hero-bottom {
+  align-items: center;
+}
+
+/* "Based in Kathmandu, Nepal" (HeroLocation.tsx) */
+.hl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hl-map {
+  width: 78px;
+  height: auto;
+  overflow: visible;
+}
+.hl-land {
+  fill: rgba(113, 212, 155, .16);
+  stroke: rgba(113, 212, 155, .7);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.hl-pin {
+  fill: #d9f5e6;
+  filter: drop-shadow(0 0 30px rgba(113, 212, 155, .9));
+}
+.hl-ping {
+  fill: none;
+  stroke: #71d49b;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.hl-text {
+  display: grid;
+  gap: 2px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.hl-text small {
+  color: #71d49b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* "Scroll to explore": a dot slides down a short track, forever */
 .hero-scroll-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   color: #d2e2d6;
   font: inherit;
   text-decoration: none;
-  transition: color 180ms ease, gap 180ms ease;
+  transition: color 180ms ease;
 }
 
 .hero-scroll-link:hover {
   color: #fff;
-  gap: 12px;
 }
 
 .hero-scroll-link:focus-visible {
@@ -47,22 +99,61 @@
   outline-offset: 5px;
 }
 
+.hero-scroll-track {
+  position: relative;
+  width: 2px;
+  height: 34px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .22);
+  overflow: hidden;
+}
+.hero-scroll-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: #71d49b;
+}
+
 #research-domains {
   scroll-margin-top: 96px;
 }
 
-.hero-scroll-link svg {
-  animation: hero-scroll-nudge 1.8s ease-in-out infinite;
+/* Slow zoom on the hero photo (inner layer of HeroParallax.tsx) */
+.home-page .hero-image { overflow: hidden; }
+.hero-kb {
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center 48%;
 }
 
-@keyframes hero-scroll-nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(4px); }
+@media (prefers-reduced-motion: no-preference) {
+  .hl-ping { animation: hl-ping 2.6s ease-out infinite; }
+  .hero-scroll-dot { animation: hero-scroll-slide 2s cubic-bezier(.65, 0, .35, 1) infinite; }
+  .hero-kb { animation: hero-kb 24s ease-out both; }
+}
+
+@keyframes hl-ping {
+  0% { transform: scale(.5); opacity: .9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes hero-scroll-slide {
+  0% { transform: translateY(-12px); }
+  100% { transform: translateY(34px); }
+}
+
+@keyframes hero-kb {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-content > *,
-  .hero-scroll-link svg {
+  .hero-content > * {
     animation: none;
   }
 
@@ -582,217 +673,6 @@
 
 
 /* =====================================================================
-   NEPAL PROVINCES MAP (NepalMap.tsx)
-   ===================================================================== */
-
-.nepal-map-section {
-  position: relative;
-  padding: 110px 0;
-  background:
-    radial-gradient(circle at 70% 45%, rgba(17, 155, 80, .18), transparent 55%),
-    var(--aprf-deep);
-  color: #fff;
-  overflow: hidden;
-}
-
-.nm-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr);
-  gap: 56px;
-  align-items: center;
-}
-
-.nm-text h2 {
-  margin: 16px 0 18px;
-  font-family: var(--font-playfair), serif;
-  font-size: clamp(34px, 4vw, 52px);
-  font-weight: 500;
-  line-height: 1.12;
-  color: #fff;
-}
-
-.nm-text h2 .tr-accent {
-  color: #71d49b;
-}
-
-.nm-text > p {
-  margin: 0 0 30px;
-  max-width: 440px;
-  font-size: 15px;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, .78);
-}
-
-.nm-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px 18px;
-}
-
-.nm-list button {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  padding: 9px 0;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid rgba(255, 255, 255, .1);
-  color: rgba(255, 255, 255, .55);
-  font: inherit;
-  font-size: 15px;
-  text-align: left;
-  cursor: pointer;
-  transition: color .3s ease, border-color .3s ease, padding .3s ease;
-}
-
-.nm-list button span {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  border: 1px solid rgba(113, 212, 155, .4);
-  font-size: 11px;
-  color: #71d49b;
-  flex-shrink: 0;
-}
-
-.nm-list button.is-active,
-.nm-list button:hover {
-  color: #fff;
-  border-color: rgba(113, 212, 155, .6);
-  padding-left: 6px;
-}
-
-.nm-list button.is-active span {
-  background: #39c979;
-  border-color: #39c979;
-  color: var(--aprf-deep);
-}
-
-.nm-list button:focus-visible {
-  outline: 2px solid #71d49b;
-  outline-offset: 2px;
-}
-
-.nm-map-wrap {
-  position: relative;
-}
-
-.nm-map {
-  transform-origin: 50% 80%;
-}
-
-.nm-map svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.nm-province {
-  fill: #154d35;
-  stroke: rgba(113, 212, 155, .75);
-  stroke-width: 1.2;
-  stroke-linejoin: round;
-  cursor: pointer;
-  transition: fill .45s ease;
-}
-
-.nm-province:hover {
-  fill: #1c6444;
-}
-
-.nm-province.is-active {
-  fill: #1f7a4c;
-}
-
-.nm-highlight {
-  fill: #39c979;
-  stroke: #d9f5e6;
-  stroke-width: 1.6;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .45));
-}
-
-.nm-num circle {
-  fill: rgba(8, 32, 23, .78);
-  stroke: rgba(113, 212, 155, .6);
-  stroke-width: 1;
-  transition: fill .3s ease;
-}
-
-.nm-num text {
-  fill: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  text-anchor: middle;
-}
-
-.nm-num.is-active circle {
-  fill: #fff;
-}
-
-.nm-num.is-active text {
-  fill: var(--aprf-deep);
-}
-
-/* Info card: bottom-left of the map, over the empty corner */
-.nm-card {
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  min-width: 230px;
-  padding: 18px 22px;
-  background: rgba(8, 32, 23, .85);
-  border: 1px solid rgba(113, 212, 155, .3);
-  border-left: 3px solid #39c979;
-  border-radius: 6px;
-  backdrop-filter: blur(6px);
-}
-
-.nm-card > div {
-  display: grid;
-  gap: 4px;
-}
-
-.nm-card-kicker {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: #71d49b;
-}
-
-.nm-card strong {
-  font-family: var(--font-playfair), serif;
-  font-size: 26px;
-  font-weight: 500;
-}
-
-.nm-card-meta,
-.nm-card-note {
-  font-size: 13px;
-  color: rgba(255, 255, 255, .75);
-}
-
-@media (max-width: 960px) {
-  .nm-grid { grid-template-columns: 1fr; gap: 36px; }
-  .nm-card { position: static; margin-top: 18px; }
-}
-
-@media (max-width: 520px) {
-  .nepal-map-section { padding: 70px 0; }
-  .nm-list { grid-template-columns: 1fr; }
-  .nm-num circle { r: 20px; }
-  .nm-num text { font-size: 20px; }
-}
-
-/* =====================================================================
    HERO: "From evidence to impact" flow (HeroFlow.tsx)
    The hero text and the flow card sit in a two-column grid; the bottom
    bar spans both. On tablets/phones everything stacks.
@@ -995,6 +875,7 @@
 .hero-bottom {
   margin-top: 26px;
   padding-top: 12px;
+  border-top: 0;        /* no divider line across the hero photo */
   font-size: 11px;
   color: #e3ece6;
 }
@@ -1063,6 +944,29 @@
   .hf-stage span { font-size: 10.5px; }
 }
 
+/* Larger "From evidence to impact" box on desktop: bigger icons, titles
+   and captions so it reads at a glance beside the headline */
+@media (min-width: 1000px) {
+  .hero-flow { padding: 26px 26px 30px; }
+  .hf-label { margin-bottom: 22px; font-size: 12px; }
+  .hf-icon { width: 84px; height: 84px; margin-bottom: 12px; }
+  .hf-icon svg { width: 50px; height: 50px; }
+  .hf-link { top: 42px; left: calc(50% + 50px); width: calc(100% - 100px); }
+  .hf-stage { gap: 6px; }
+  .hf-stage strong { font-size: 22px; }
+  .hf-stage span { max-width: 140px; font-size: 13px; line-height: 1.5; }
+}
+/* Mid-size laptops: the box is narrower, so smaller circles keep the arrows visible */
+@media (min-width: 1000px) and (max-width: 1199px) {
+  .hf-icon { width: 70px; height: 70px; }
+  .hf-icon svg { width: 42px; height: 42px; }
+  .hf-link { top: 35px; left: calc(50% + 43px); width: calc(100% - 86px); }
+  .hf-stage strong { font-size: 20px; }
+}
+@media (min-width: 1200px) {
+  .hero-content { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: 48px; }
+}
+
 /* =====================================================================
    COLOUR SYSTEM — homepage only (scoped to <main class="home-page">)
    Tokens are defined in :root in globals.css. Other pages are unaffected.
@@ -1092,14 +996,11 @@
 }
 
 /* ...but on dark sections, labels and accents use the soft mint */
-.home-page .nepal-map-section .section-label,
 .home-page .ps-left .section-label,
-.home-page .cs .section-label,
-.home-page .nm-text h2 .tr-accent {
+.home-page .cs .section-label {
   color: var(--aprf-mint-soft);
 }
 
-.home-page .nepal-map-section .section-label::before,
 .home-page .ps-left .section-label::before,
 .home-page .cs .section-label::before {
   background: var(--aprf-mint);
@@ -1515,7 +1416,6 @@
       (was 46 / 48 / 52 / 57 / 58px in three different weights) */
 .home-page .section-heading,
 .home-page .research-domains-heading h2,
-.home-page .nm-text h2,
 .home-page .vm-section h2,
 .home-page .ps-left h2 {
   font-family: var(--font-playfair), serif;
@@ -1532,8 +1432,7 @@
 }
 
 /* 3. One section rhythm (was a mix of 100px and 110px) */
-.home-page .research-domains,
-.home-page .nepal-map-section {
+.home-page .research-domains {
   padding-top: 100px;
   padding-bottom: 100px;
 }
@@ -1554,7 +1453,6 @@
 /* 5. One corner radius for all cards */
 .home-page .hero-flow,
 .home-page .ds-card,
-.home-page .nm-card,
 .home-page .vm-card {
   border-radius: 10px;
 }
@@ -1701,10 +1599,9 @@
   }
 }
 
-/* ---------- Collaborate with APRF: network (CtaStory.tsx) ----------
-   APRF hub → partner groups → ring → the visitor's "You" seat. */
-
-.home-page .cs.cn { height: 300vh; }
+/* ---------- Collaborate with APRF (CtaStory.tsx + CollabPicker.tsx) ----------
+   Statements on the left; on the right the visitor picks a way to work with
+   APRF and a path draws You → APRF → outcome. */
 
 .home-page .cn-grid {
   position: relative;
@@ -1718,7 +1615,7 @@
 }
 
 .home-page .cn-statements {
-  margin: 14px 0 30px;
+  margin: 14px 0 26px;
   color: #fff;
   font-size: clamp(40px, 4.4vw, 58px);
   font-weight: 500;
@@ -1732,14 +1629,7 @@
   font-weight: 400;
 }
 
-.cn-final {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 22px;
-}
-
-.cn-final p {
+.cn-intro {
   max-width: 440px;
   margin: 0;
   font-size: 16px;
@@ -1747,118 +1637,228 @@
   color: #d0e0d5;
 }
 
-.cn-visual {
-  display: grid;
-  place-items: center;
+.cn-visual { min-width: 0; }
+
+/* The picker card */
+.cp {
+  --beat: 0s;                       /* timing for the shared icon animations */
+  padding: 28px 28px 30px;
+  background: rgba(8, 32, 23, .55);
+  border: 1px solid rgba(113, 212, 155, .22);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
 }
 
-.cn-svg {
-  width: min(100%, 520px);
+.cp-ask {
+  margin: 0 0 16px;
+  color: var(--aprf-mint-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.cp-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cp-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(113, 212, 155, .2);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, .75);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, color .3s ease;
+}
+
+.cp-tab:hover { color: #fff; border-color: rgba(113, 212, 155, .5); }
+
+.cp-tab.is-active {
+  background: rgba(57, 201, 121, .16);
+  border-color: var(--aprf-mint);
+  color: #fff;
+}
+
+.cp-tab:focus-visible {
+  outline: 2px solid var(--aprf-mint);
+  outline-offset: 2px;
+}
+
+.cp-tab-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(57, 201, 121, .1);
+  color: var(--aprf-mint);
+  transition: background .3s ease, color .3s ease;
+}
+
+.cp-tab.is-active .cp-tab-icon {
+  background: var(--aprf-mint);
+  color: #0b291e;
+}
+
+.cp-tab-icon svg,
+.cp-chip-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cp-tab-icon svg { width: 22px; height: 22px; }
+
+/* You → APRF → outcome */
+.cp-flow {
+  display: block;
+  width: 100%;
   height: auto;
-  max-height: 72vh;
+  margin: 22px 0 6px;
   overflow: visible;
 }
 
-.cn-link {
+.cp-track {
+  stroke: rgba(113, 212, 155, .2);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+  fill: none;
+}
+
+.cp-line {
   fill: none;
   stroke: var(--aprf-mint);
-  stroke-width: 1.6;
+  stroke-width: 2.5;
   stroke-linecap: round;
 }
 
-.cn-link-you { stroke-dasharray: 4 5; }
+/* The travelling "you" dot and APRF's "working" ripple */
+.cp-traveller { fill: #d9f5e6; filter: drop-shadow(0 0 8px rgba(113, 212, 155, 1)); }
+.cp-ripple { fill: none; stroke: var(--aprf-mint); stroke-width: 2; }
 
-.cn-ring {
-  fill: none;
-  stroke: rgba(113, 212, 155, .35);
-  stroke-width: 1;
-  stroke-dasharray: 2 6;
-  transform-box: fill-box;
-  transform-origin: center;
+/* Countdown bar along the bottom of the active option while they take turns */
+.cp-tab { position: relative; overflow: hidden; }
+.cp-timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--aprf-mint);
+  transform-origin: left;
+  animation: cp-timer linear both;   /* duration set inline (AUTO_MS) */
+}
+@keyframes cp-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
-.cn-grow {
-  transform-box: fill-box;
-  transform-origin: center;
+/* Icons in the picker move only on hover or when chosen (they share the
+   "How APRF works" animations, which otherwise loop all the time) */
+.cp .hw-a-bar,
+.cp .hw-a-dot,
+.cp .hw-a-bubble,
+.cp .hw-a-tick { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cp-tab:is(:hover, .is-active) .hw-a-bar,
+  .cp-chip-icon .hw-a-bar { animation: hw-bar 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(2),
+  .cp-chip-icon .hw-a-bar:nth-of-type(2) { animation-delay: .1s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(3),
+  .cp-chip-icon .hw-a-bar:nth-of-type(3) { animation-delay: .2s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-dot,
+  .cp-chip-icon .hw-a-dot { animation: hw-dot 1.8s ease infinite both; }
+  .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(4),
+  .cp-chip-icon .hw-a-dot:nth-of-type(4) { animation-delay: .15s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(5),
+  .cp-chip-icon .hw-a-dot:nth-of-type(5) { animation-delay: .3s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bubble,
+  .cp-chip-icon .hw-a-bubble { animation: hw-bubble 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bubble.is-reply,
+  .cp-chip-icon .hw-a-bubble.is-reply { animation-delay: .35s; }
 }
 
-.cn-node { fill: var(--aprf-mint); }
-.cn-halo { fill: rgba(57, 201, 121, .18); }
-
-.cn-label {
-  fill: #fff;
-  font-family: "DM Sans", sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: .04em;
-}
-
-.cn-hub {
-  fill: var(--aprf-green-ink);
-  stroke: var(--aprf-mint);
-  stroke-width: 1.5;
-}
-
-.cn-hub-halo {
-  fill: rgba(57, 201, 121, .12);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: cn-breathe 4s ease-in-out infinite;
-}
-
-.cn-hub-text {
-  fill: #fff;
-  font-family: var(--font-playfair), serif;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: .04em;
-}
-
-.cn-you-seat {
-  fill: transparent;
-  stroke: var(--aprf-mint-soft);
-  stroke-width: 1.4;
-  stroke-dasharray: 4 4;
-  transition: fill .5s ease, stroke-dasharray .5s ease;
-}
-
-.cn-you-text {
-  fill: var(--aprf-mint-soft);
+.cp-halo { fill: rgba(57, 201, 121, .12); }
+.cp-you { fill: var(--aprf-mint); }
+.cp-you-text {
+  fill: #0b291e;
   font-family: var(--font-playfair), serif;
   font-size: 17px;
   font-style: italic;
-  transition: fill .5s ease;
 }
 
-.cn-you-pulse {
-  fill: none;
-  stroke: rgba(113, 212, 155, .5);
-  opacity: 0;
+.cp-chip { fill: #0e3b2a; stroke: var(--aprf-mint); stroke-width: 1.5; }
+.cp-chip-icon { color: var(--aprf-mint); stroke-width: 3.5; }
+
+.cp-hub { fill: var(--aprf-green-ink); stroke: var(--aprf-mint); stroke-width: 1.5; }
+.cp-hub-halo {
+  fill: rgba(57, 201, 121, .12);
   transform-box: fill-box;
   transform-origin: center;
 }
-
-.cn-you.is-joined .cn-you-seat {
-  fill: var(--aprf-mint);
-  stroke-dasharray: none;
+.cp-hub-text {
+  fill: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .04em;
 }
 
-.cn-you.is-joined .cn-you-text { fill: #0b291e; }
+/* Outcome: fill fades in to solid mint when the "you" dot arrives */
+.cp-out { fill: var(--aprf-mint); stroke: var(--aprf-mint); stroke-width: 1.5; }
+.cp-out-tick {
+  fill: none;
+  stroke: #0b291e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cp-out-text {
+  fill: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 17px;
+}
 
-.cn-you.is-joined .cn-you-pulse {
-  animation: cn-pulse 2.4s ease-out infinite;
+/* Description + button for the chosen way */
+.cp-panel { min-height: 120px; }
+
+.cp-panel-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cp-panel p {
+  margin: 0;
+  max-width: 460px;
+  color: #d0e0d5;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cp-hub-halo { animation: cn-breathe 4s ease-in-out infinite; }
 }
 
 @keyframes cn-breathe {
   50% { transform: scale(1.08); opacity: .6; }
 }
 
-@keyframes cn-pulse {
-  0% { transform: scale(.8); opacity: .9; }
-  100% { transform: scale(1.5); opacity: 0; }
-}
-
-/* Phones / reduced motion: not pinned, everything shown at once */
+/* Not pinned: the section is as tall as its content */
 .home-page .cs.cn.is-static { height: auto; }
 .home-page .cs.cn.is-static .cs-sticky {
   position: relative;
@@ -1868,12 +1868,11 @@
 
 @media (max-width: 900px) {
   .home-page .cn-grid { grid-template-columns: 1fr; gap: 36px; }
-  .home-page .cn-svg { width: min(100%, 420px); max-height: none; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cn-hub-halo,
-  .cn-you.is-joined .cn-you-pulse { animation: none; }
+@media (max-width: 480px) {
+  .cp { padding: 20px 16px 22px; }
+  .cp-tabs { grid-template-columns: 1fr; }
 }
 
 /* =====================================================================
@@ -1881,9 +1880,128 @@
    ===================================================================== */
 
 /* ---------- Pacing: shorter pinned sections (about 25% less scrolling) ---------- */
-.home-page .ps-section { height: 220vh; }
+.home-page .ps-section { height: 170vh; }  /* Our Foundation: tree grows over 70vh of scroll */
 .home-page .vm-climb { height: 220vh; }
-.home-page .cs.cn { height: 240vh; }
+
+/* Research domains: cards follow each other closely instead of one full
+   screen of bare photo between them; less white space around the story */
+.home-page .research-domains.has-story { padding-top: 64px; padding-bottom: 64px; }
+.home-page .research-domains-heading-content {
+  align-items: center;
+  margin-bottom: 0;
+}
+.home-page .rd-intro > p {
+  max-width: 470px;
+  margin: 18px 0 0;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* ---------- "Three areas, one purpose" graphic (DomainConverge.tsx) ---------- */
+.rc {
+  display: grid;
+  grid-template-columns: auto 120px auto;
+  align-items: center;
+  flex-shrink: 0;
+}
+.rc-nodes {
+  display: grid;
+  grid-template-rows: repeat(3, 60px);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc-node {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  color: #0b291e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rc-icon {
+  display: grid;
+  place-items: center;
+  order: 2;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid var(--tone);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 9%, #fff);
+  color: var(--tone);
+}
+.rc-lines { display: block; overflow: visible; }
+.rc-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 55%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.rc-pulse { fill: var(--tone); }
+.rc-hub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rc-hub-ring {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--aprf-green-ink);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--aprf-green-ink) 12%, transparent);
+  color: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 28px;
+}
+.rc-hub-ring b { font-weight: 500; }
+.rc-hub-text {
+  display: grid;
+  gap: 4px;
+  max-width: 130px;
+  color: var(--aprf-green-ink);
+  font-family: var(--font-playfair), serif;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.rc-hub-text small {
+  color: var(--aprf-muted);
+  font-family: inherit;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rc-hub-ring { animation: rc-breathe 3.6s ease-in-out infinite; }
+}
+@keyframes rc-breathe {
+  50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--aprf-green-ink) 6%, transparent); }
+}
+/* Narrow screens: the heading stacks, the graphic sits under the text */
+@media (max-width: 1050px) {
+  .home-page .research-domains-heading-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .rc { grid-template-columns: auto 72px auto; }
+  .rc-lines { width: 72px; height: 180px; }
+  .rc-pulse { display: none; }
+  .rc-node { font-size: 0; gap: 0; }            /* icons only; names are in the cards below */
+  .rc-hub-text { max-width: 110px; font-size: 15px; }
+}
+.home-page .research-domains-label { margin-bottom: 18px; }
+.home-page .ds { margin-top: 40px; }
+.home-page .research-domains-footer { margin-top: 32px; }
+@media (min-width: 901px) {
+  .home-page .ds-step { min-height: 70vh; padding: 5vh 0; }
+}
 
 /* ---------- Chapter indicator (ChapterNav.tsx) ---------- */
 .chapter-nav {
@@ -2512,235 +2630,6 @@
 /* =====================================================================
    PHASE B
    ===================================================================== */
-
-/* ---------- Publication library as covers (PublicationShelf.tsx) ---------- */
-.psh {
-  list-style: none;
-  margin: 46px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 18px;
-  perspective: 1000px;
-}
-
-.psh-cover {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 210px;
-  overflow: hidden;
-  border: 1px solid rgba(11, 41, 30, .1);
-  border-radius: 10px;
-  background:
-    repeating-linear-gradient(180deg, transparent 0 13px, rgba(11, 122, 62, .05) 13px 14px),
-    #fbfdfb;
-  box-shadow: 0 1px 0 rgba(11, 41, 30, .04), 0 10px 24px -18px rgba(11, 41, 30, .35);
-  color: #0b291e;
-  text-decoration: none;
-  transform-origin: bottom center;
-  transition: transform .45s cubic-bezier(.22, 1, .36, 1), box-shadow .45s ease;
-}
-
-.psh-cover:hover,
-.psh-cover:focus-visible {
-  transform: translateY(-8px) rotateX(6deg);
-  box-shadow: 0 24px 36px -22px rgba(11, 41, 30, .5);
-}
-
-.psh-cover:focus-visible {
-  outline: 2px solid var(--aprf-green-ink);
-  outline-offset: 3px;
-}
-
-/* Spine-coloured band at the top of each cover */
-.psh-band {
-  display: flex;
-  justify-content: space-between;
-  padding: 9px 14px;
-  background: var(--aprf-green-ink);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: .16em;
-}
-
-.psh li:nth-child(even) .psh-band { background: #0b291e; }
-
-.psh-icon {
-  width: 52px;
-  height: 52px;
-  margin: 26px auto 14px;
-  fill: none;
-  stroke: var(--aprf-green-ink);
-  stroke-width: 2.4;               /* ≈ 1.9px at 52px: covers are larger */
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  transition: transform .45s cubic-bezier(.22, 1, .36, 1);
-}
-
-.psh-cover:hover .psh-icon { transform: scale(1.08); }
-
-.psh-cover strong {
-  margin: auto 0 0;
-  padding: 0 14px 16px;
-  text-align: center;
-  font-family: var(--font-playfair), serif;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.25;
-}
-
-@media (max-width: 1100px) {
-  .psh { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-
-@media (max-width: 600px) {
-  .psh { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .psh-cover { min-height: 170px; }
-  .psh-icon { width: 42px; height: 42px; margin: 18px auto 10px; }
-  .psh-cover strong { font-size: 15px; }
-}
-
-/* ---------- Explore APRF (ExploreAPRF.tsx) ---------- */
-.ex {
-  margin-top: 72px;
-  padding-top: 44px;
-  border-top: 1px solid rgba(11, 41, 30, .1);
-}
-
-.ex-label {
-  display: block;
-  margin-bottom: 26px;
-  color: var(--aprf-green-ink);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-}
-
-.ex-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.ex-tile {
-  padding: 22px 22px 20px;
-  border: 1px solid rgba(11, 41, 30, .1);
-  border-radius: 10px;
-  background: #f5f9f6;
-  transition: border-color .3s ease, background .3s ease;
-}
-
-.ex-tile:hover { border-color: rgba(11, 122, 62, .35); background: #eef6f0; }
-
-.ex-art {
-  display: block;
-  width: 100%;
-  max-width: 150px;
-  height: auto;
-  margin-bottom: 14px;
-  overflow: visible;
-}
-
-.ex-line,
-.ex-axis {
-  fill: none;
-  stroke: var(--aprf-green-ink);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.ex-axis { stroke: rgba(11, 41, 30, .3); stroke-width: 1.5; }
-.ex-day { fill: rgba(11, 41, 30, .3); }
-
-.ex-a-bar { fill: var(--aprf-green-ink); transform-box: fill-box; transform-origin: left center; }
-.ex-a-bar.is-2 { fill: var(--aprf-mint); }
-.ex-a-bar.is-3 { fill: rgba(11, 122, 62, .45); }
-.ex-a-mark { fill: none; stroke: var(--aprf-mint); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; }
-.ex-a-star { fill: var(--aprf-mint); transform-box: fill-box; transform-origin: center; }
-.ex-a-person, .ex-a-seat { transform-box: fill-box; transform-origin: center bottom; }
-
-.ex-tile h3 {
-  margin: 0 0 10px;
-  color: #0b291e;
-  font-size: 22px;
-  font-weight: 500;
-}
-
-.ex-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 6px;
-}
-
-.ex-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--aprf-green-ink);
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.ex-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
-
-.ex-links a:focus-visible {
-  outline: 2px solid var(--aprf-green-ink);
-  outline-offset: 3px;
-}
-
-/* Pictures play once when the grid comes into view, and again on hover.
-   (Two keyframe names, so hover restarts the animation.) */
-.ex-grid.is-in .ex-a-bar { animation: ex-grow 1s cubic-bezier(.22, 1, .36, 1) both; }
-.ex-grid.is-in .ex-a-bar.is-2 { animation-delay: .15s; }
-.ex-grid.is-in .ex-a-bar.is-3 { animation-delay: .3s; }
-.ex-grid .ex-tile:hover .ex-a-bar { animation-name: ex-grow-h; }
-
-.ex-grid.is-in .ex-a-mark { animation: ex-pop .8s cubic-bezier(.22, 1, .36, 1) .3s both; }
-.ex-grid .ex-tile:hover .ex-a-mark { animation-name: ex-pop-h; }
-
-.ex-grid.is-in .ex-a-person { animation: ex-rise .7s cubic-bezier(.22, 1, .36, 1) both; }
-.ex-grid.is-in .ex-a-person.is-2 { animation-delay: .12s; }
-.ex-grid.is-in .ex-a-person.is-3 { animation-delay: .24s; }
-.ex-grid .ex-tile:hover .ex-a-person { animation-name: ex-rise-h; }
-
-.ex-grid.is-in .ex-a-seat { animation: ex-rise .6s cubic-bezier(.22, 1, .36, 1) both; }
-.ex-grid.is-in .ex-a-seat.is-2 { animation-delay: .1s; }
-.ex-grid.is-in .ex-a-seat.is-3 { animation-delay: .2s; }
-.ex-grid.is-in .ex-a-seat.is-4 { animation-delay: .3s; }
-.ex-grid.is-in .ex-a-star { animation: ex-pop .8s cubic-bezier(.22, 1, .36, 1) .45s both; }
-.ex-grid .ex-tile:hover .ex-a-seat { animation-name: ex-rise-h; }
-.ex-grid .ex-tile:hover .ex-a-star { animation-name: ex-pop-h; }
-
-@keyframes ex-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes ex-grow-h { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes ex-pop { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
-@keyframes ex-pop-h { 0% { transform: scale(0); } 70% { transform: scale(1.25); } 100% { transform: scale(1); } }
-@keyframes ex-rise { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
-@keyframes ex-rise-h { from { transform: translateY(10px); opacity: 0; } to { transform: none; opacity: 1; } }
-
-@media (max-width: 1000px) {
-  .ex-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-
-@media (max-width: 520px) {
-  .ex-grid { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ex-grid .ex-tile [class*="ex-a-"] { animation: none !important; }
-  .psh-cover, .psh-icon { transition: none; }
-  .psh-cover:hover, .psh-cover:hover .psh-icon { transform: none; }
-}
 
 /* ---------- Research cards: description on demand ---------- */
 .ds-more { margin: 4px 0 18px; }

@@ -4,15 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
 
 /*
- * The homepage as seven chapters. `id` is the section each one jumps to
+ * The homepage as five chapters. `id` is the section each one jumps to
  * (set in page.tsx or the section's component). Edit labels here.
  */
 const CHAPTERS = [
   { id: "overview", label: "Overview" },
   { id: "about", label: "About" },
   { id: "research-domains", label: "Research" },
-  { id: "nepal", label: "Nepal" },
-  { id: "publications", label: "Our work" },
   { id: "vision-mission", label: "Vision & Mission" },
   { id: "collaborate", label: "Collaborate" },
 ];
