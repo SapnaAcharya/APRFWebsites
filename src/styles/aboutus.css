@@ -22,7 +22,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=2000&q=90");
+  background-image: url("/images/hero/about/intro.jpg");
   background-position: center;
   background-size: cover;
   transform: scale(1.02);

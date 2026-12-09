@@ -1,18 +1,25 @@
 
 "use client";
 
-import { motion } from "framer-motion";
 import {
-  ArrowUpRight,
-  TrendingUp,
-  Users,
-  Leaf,
-} from "lucide-react";
+  motion,
+  useReducedMotion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
-import type { ComponentType } from "react";
+import TextReveal from "@/components/motion/TextReveal";
+import { useRef, useState, type ComponentType } from "react";
+import { DURATION, EASE } from "@/components/motion/tokens";
+import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "./domainIcons";
+
+/** Colour coding: economic = navy, social = crimson, environmental = green. */
+export type DomainTone = "economic" | "social" | "environmental";
 
 interface ResearchDomain {
   number: string;
+  tone: DomainTone;
   title: string;
   shortTitle: string;
   description: string;
@@ -25,6 +32,7 @@ interface ResearchDomain {
 const researchDomains: ResearchDomain[] = [
   {
     number: "01",
+    tone: "economic",
     title: "Economic Policy Research",
     shortTitle: "Economic Policy",
     description:
@@ -36,12 +44,13 @@ const researchDomains: ResearchDomain[] = [
       "Digital Economy & Innovation Policy",
       "Fiscal Federalism",
     ],
-    image: "/images/research/economic-policy.jpeg",
+    image: "/images/research/economic-policy.webp",
     href: "/policy-research/economic",
-    Icon: TrendingUp,
+    Icon: EconomicIcon,
   },
   {
     number: "02",
+    tone: "social",
     title: "Social Policy Research",
     shortTitle: "Social Policy",
     description:
@@ -51,12 +60,13 @@ const researchDomains: ResearchDomain[] = [
       "Healthcare Policy",
       "Water and Sanitation Policy",
     ],
-    image: "/images/research/social-policy.jpeg",
+    image: "/images/research/social-policy.webp",
     href: "/policy-research/social",
-    Icon: Users,
+    Icon: SocialIcon,
   },
   {
     number: "03",
+    tone: "environmental",
     title: "Environmental Policy Research",
     shortTitle: "Environmental Policy",
     description:
@@ -66,126 +76,167 @@ const researchDomains: ResearchDomain[] = [
       "Green Economy",
       "Pollution Control and Waste Management",
     ],
-    image: "/images/research/environmental-policy.jpeg",
+    image: "/images/research/environmental-policy.webp",
     href: "/policy-research/environmental",
-    Icon: Leaf,
+    Icon: EnvironmentalIcon,
   },
 ];
 
-export default function ResearchDomains() {
+/**
+ * Scrollytelling story for the three domains.
+ *
+ * The domain photos are pinned full-screen (position: sticky) while one text
+ * card per domain scrolls up over them. Whichever card is in the middle of the
+ * screen becomes "active": its photo cross-fades in and the 01/02/03 index
+ * on the right updates. The photos also zoom very slowly as you scroll.
+ *
+ * Edit text and photos in the researchDomains array above.
+ * Styles: .ds-* in src/app/home.css.
+ */
+function DomainStory({ domains }: { domains: ResearchDomain[] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const [active, setActive] = useState(0);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end end"],
+  });
+  const zoom = useTransform(scrollYProgress, [0, 1], [1.04, 1.16]);
+
   return (
-    <section className="research-domains" id="research-domains">
+    <div className="ds" ref={ref}>
+      {/* Pinned background: one photo per domain */}
+      <div className="ds-sticky" aria-hidden="true">
+        <motion.div className="ds-images" style={reduce ? undefined : { scale: zoom }}>
+          {domains.map((d, i) => (
+            <motion.div
+              key={d.number}
+              className="ds-image"
+              style={{ backgroundImage: `url("${d.image}")` }}
+              initial={false}
+              animate={{ opacity: i === active ? 1 : 0 }}
+              transition={{ duration: reduce ? 0 : 1.1, ease: "easeInOut" }}
+            />
+          ))}
+        </motion.div>
+        <div className="ds-overlay" />
+
+        <div className="container ds-index">
+          {domains.map((d, i) => (
+            <span key={d.number} className={`tone-${d.tone}${i === active ? " is-active" : ""}`}>
+              <b>{d.number}</b>
+              {d.shortTitle}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Text steps that scroll over the photos */}
+      <div className="ds-steps">
+        {domains.map((d, i) => {
+          const Icon = d.Icon;
+          return (
+            <motion.div
+              key={d.number}
+              className="ds-step"
+              onViewportEnter={() => setActive(i)}
+              viewport={{ amount: 0.5 }}
+            >
+              <div className="container">
+                <motion.article
+                  className={`ds-card tone-${d.tone}`}
+                  initial={reduce ? false : { opacity: 0, y: 70 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ amount: 0.4 }}
+                  transition={{ duration: 0.8, ease: EASE }}
+                >
+                  <div className="ds-card-top">
+                    <span className="ds-card-number">{d.number}</span>
+                    <span className="ds-card-icon">
+                      <Icon size={26} strokeWidth={3.6} />
+                    </span>
+                  </div>
+
+                  <span className="ds-card-category">{d.shortTitle}</span>
+                  <h3>{d.title}</h3>
+
+                  {/* Picture first: the policy areas as chips */}
+                  <div className="ds-card-topics">
+                    {d.topics.map((topic) => (
+                      <span key={topic}>{topic}</span>
+                    ))}
+                  </div>
+
+                  {/* Description on demand */}
+                  <details className="ds-more">
+                    <summary>About this domain</summary>
+                    <p>{d.description}</p>
+                  </details>
+
+                  <Link href={d.href} className="ds-card-link">
+                    Explore Research <ArrowUpRight size={18} />
+                  </Link>
+                </motion.article>
+              </div>
+            </motion.div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export default function ResearchDomains() {
+  const reduceIntro = useReducedMotion();
+
+  return (
+    <section className="research-domains has-story" id="research-domains">
       <div className="research-domains-container">
 
         {/* Section Introduction */}
-        <motion.div
-          className="research-domains-heading"
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7 }}
-        >
-          <div className="research-domains-label">
+        {/* Heading text animates in by itself when scrolled into view */}
+        <div className="research-domains-heading">
+          <motion.div
+            className="research-domains-label"
+            initial={reduceIntro ? false : { opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: DURATION.base, ease: EASE }}
+          >
             <span />
             OUR RESEARCH DOMAINS
-          </div>
+          </motion.div>
 
           <div className="research-domains-heading-content">
             <div>
-              <h2>
-                Three Areas.
-                <br />
-                <span>One Shared Purpose.</span>
-              </h2>
+              {/* "\n" = line break, *starred* words = green */}
+              <TextReveal
+                as="h2"
+                text={"Three Areas.\n*One Shared Purpose.*"}
+              />
             </div>
 
-            <p>
-              Explore the interconnected research domains through
-              which APRF examines policy challenges, generates
-              insights, and contributes to development discussions.
-            </p>
+            <TextReveal
+              variant="fade"
+              delay={0.4}
+              text="Explore the interconnected research domains through which APRF examines policy challenges, generates insights, and contributes to development discussions."
+            />
           </div>
-        </motion.div>
-
-        {/* Domain Cards */}
-        <div className="research-domains-grid">
-          {researchDomains.map((domain, index) => {
-            const Icon = domain.Icon;
-
-            return (
-              <motion.article
-                key={domain.number}
-                className="research-domain-card"
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{
-                  duration: 0.65,
-                  delay: index * 0.15,
-                }}
-              >
-                {/* Background Image */}
-                <div
-                  className="research-domain-image"
-                  style={{
-                    backgroundImage: `url("${domain.image}")`,
-                  }}
-                />
-
-                <div className="research-domain-overlay" />
-
-                {/* Card Content */}
-                <div className="research-domain-content">
-
-                  <div className="research-domain-top">
-                    <span className="research-domain-number">
-                      {domain.number}
-                    </span>
-
-                    <div className="research-domain-icon">
-                      <Icon size={23} strokeWidth={1.6} />
-                    </div>
-                  </div>
-
-                  <div className="research-domain-main">
-                    <span className="research-domain-category">
-                      {domain.shortTitle}
-                    </span>
-
-                    <h3>{domain.title}</h3>
-
-                    <p>{domain.description}</p>
-
-                    <div className="research-domain-topics">
-                      {domain.topics.map((topic) => (
-                        <span key={topic}>{topic}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="research-domain-bottom">
-                    <Link
-                      href={domain.href}
-                      className="research-domain-link"
-                    >
-                      Explore Research
-                      <ArrowUpRight size={18} />
-                    </Link>
-                  </div>
-
-                </div>
-              </motion.article>
-            );
-          })}
         </div>
 
+      </div>
+
+      {/* Pinned-photo story, full width (see DomainStory above) */}
+      <DomainStory domains={researchDomains} />
+
+      <div className="research-domains-container">
         {/* Closing Statement */}
         <motion.div
           className="research-domains-footer"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          transition={{ duration: DURATION.base, ease: EASE }}
         >
           <span className="research-domains-footer-line" />
           <p>
