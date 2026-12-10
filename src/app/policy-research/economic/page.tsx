@@ -1,9 +1,9 @@
 import EconomicPolicyHero from "@/components/policy-research/economic/EconomicPolicyHero";
 import EconomicPolicyOverview from "@/components/policy-research/economic/EconomicPolicyOverview";
-import EconomicPolicyAreas from "@/components/policy-research/economic/EconomicPolicyAreas";
-import EconomicLandscape from "@/components/policy-research/economic/EconomicLandscape";
+import EconomicFocusAreas from "@/components/policy-research/economic/EconomicFocusAreas";
 import EconomicPolicyApproach from "@/components/policy-research/economic/EconomicPolicyApproach";
 import EconomicPolicyClosing from "@/components/policy-research/economic/EconomicPolicyClosing";
+import "./economic-story.css";
 
 export const metadata = {
   title: "Economic Policy Research | APRF",
@@ -11,13 +11,16 @@ export const metadata = {
     "Explore APRF's economic policy research and its five focus areas.",
 };
 
+/*
+ * The five focus areas are shown once, in EconomicFocusAreas, with APRF's
+ * official descriptions (data: components/policy-research/economic/economicAreas.ts).
+ */
 export default function EconomicPolicyPage() {
   return (
     <>
       <EconomicPolicyHero />
       <EconomicPolicyOverview />
-      <EconomicPolicyAreas />
-      <EconomicLandscape />
+      <EconomicFocusAreas />
       <EconomicPolicyApproach />
       <EconomicPolicyClosing />
     </>
