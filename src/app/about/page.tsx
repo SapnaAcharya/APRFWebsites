@@ -1,11 +1,13 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import AboutHero from "@/components/about/AboutHero";
-import VisionSection from "@/components/about/VisionSection";
-import MissionSection from "@/components/about/MissionSection";
-import CorePillars from "@/components/about/CorePillars";
-import InstitutionalValues from "@/components/about/InstitutionalValues";
-import KeyObjectives from "@/components/about/KeyObjectives";
+import AboutHeroStory from "@/components/about-story/AboutHeroStory";
+import AboutIntro from "@/components/about-story/AboutIntro";
+import MissionRoad from "@/components/about-story/MissionRoad";
+import PillarsTemple from "@/components/about-story/PillarsTemple";
+import ValuesCompass from "@/components/about-story/ValuesCompass";
+import ObjectivesFlow from "@/components/about-story/ObjectivesFlow";
+import AboutPeople from "@/components/about-story/AboutPeople";
+import StoryProgress from "@/components/about-story/StoryProgress";
+import VisionFinale from "@/components/about-story/VisionFinale";
+import "./about-story.css";
 
 export const metadata = {
   title: "About APRF",
@@ -13,44 +15,31 @@ export const metadata = {
     "Learn about APRF's mission, vision, core pillars, institutional values, and objectives.",
 };
 
+/*
+ * About page, in the order of APRF's official profile (introduction, vision &
+ * mission, core pillars, values, objectives, advisory board, team), told as one story:
+ *   banner (scrollytelling: the APRF building builds itself) → who we are (the bridge) →
+ *   [ mission → vision → pillars → values → objectives ] → people →
+ *   finale (the road arrives and forks into the next steps).
+ * The bracketed chain has a sticky progress map (StoryProgress); its steps
+ * are defined once in src/components/about-story/story.tsx.
+ * The older section components in src/components/about/ still power the
+ * /about/* sub-pages and hold the official text used here.
+ */
 export default function AboutPage() {
   return (
     <>
-      <AboutHero />
-      <VisionSection />
-      <MissionSection />
-      <CorePillars />
-      <InstitutionalValues />
-      <KeyObjectives />
-
-      <section className="section about-people-section">
-        <div className="container">
-          <div className="about-people-heading">
-            <span className="section-label">OUR PEOPLE</span>
-            <h2 className="section-heading">
-              The people behind APRF&apos;s work.
-            </h2>
-          </div>
-
-          <div className="about-people-grid">
-            <article className="about-people-card">
-              <span className="section-label">GOVERNANCE</span>
-              <h3>Advisory Board</h3>
-              <Link href="/about/advisory-board" className="text-link">
-                View the Advisory Board <ArrowRight size={16} />
-              </Link>
-            </article>
-
-            <article className="about-people-card">
-              <span className="section-label">RESEARCH TEAM</span>
-              <h3>Team of Experts</h3>
-              <Link href="/about/team" className="text-link">
-                Meet the Team of Experts <ArrowRight size={16} />
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
+      <AboutHeroStory />
+      <AboutIntro />
+      <div className="about-story">
+        <StoryProgress />
+        <MissionRoad />
+        <PillarsTemple />
+        <ValuesCompass />
+        <ObjectivesFlow />
+      </div>
+      <AboutPeople />
+      <VisionFinale />
     </>
   );
 }

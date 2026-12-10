@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import type { ComponentType } from "react";
 
 import { motion, AnimatePresence } from "framer-motion";
@@ -70,6 +71,18 @@ const domains: Domain[] = [
 // Replace with verified information later.
 // ============================================
 
+/* APRF's official profile lists no experts yet. Until it does, the page
+   shows no names, portraits or designations (all of the data below is
+   placeholder). Set to true once real profiles replace it. */
+const PROFILES_PUBLISHED = false as boolean;
+
+/* where each research domain continues while profiles are not published */
+const DOMAIN_PAGES: Record<string, string> = {
+  "Economic Policy": "/policy-research/economic",
+  "Social Policy": "/policy-research/social",
+  "Environmental Policy": "/policy-research/environmental",
+};
+
 const experts: Expert[] = [
   {
     id: 1,
@@ -132,6 +145,7 @@ const experts: Expert[] = [
 // ============================================
 
 export default function TeamOfExperts() {
+  const router = useRouter();
   const [activeDomain, setActiveDomain] = useState<
     ResearchDomain | "All"
   >("All");
@@ -194,13 +208,17 @@ export default function TeamOfExperts() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15 }}
           >
-            <Image
-              src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100&auto=format&fit=crop&q=85"
-              alt="Placeholder image of a research team collaborating"
-              width={1100}
-              height={700}
-              unoptimized
-            />
+            {PROFILES_PUBLISHED ? (
+              <Image
+                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100&auto=format&fit=crop&q=85"
+                alt="Placeholder image of a research team collaborating"
+                width={1100}
+                height={700}
+                unoptimized
+              />
+            ) : (
+              <ProfilesHeroArt caption="An illustration of a team of experts working together" />
+            )}
 
             <div className="experts-hero-caption">
               <GraduationCap size={22} />
@@ -252,6 +270,8 @@ export default function TeamOfExperts() {
         </div>
       </section>
 
+      {PROFILES_PUBLISHED ? (
+        <>
       {/* ======================================
           EXPERT PROFILES
       ====================================== */}
@@ -440,6 +460,16 @@ export default function TeamOfExperts() {
         </div>
       </section>
 
+        </>
+      ) : (
+        <ProfilesComingSoon
+          id="experts"
+          label="Our Professionals"
+          title="Expert profiles coming soon"
+          text="APRF will introduce the members of its Team of Experts here once their profiles are confirmed."
+        />
+      )}
+
       {/* ======================================
           RESEARCH DOMAINS
       ====================================== */}
@@ -474,6 +504,10 @@ export default function TeamOfExperts() {
                   key={domain.title}
                   className="expert-domain-card"
                   onClick={() => {
+                    if (!PROFILES_PUBLISHED) {
+                      router.push(DOMAIN_PAGES[domain.title]);
+                      return;
+                    }
                     setActiveDomain(domain.title);
                     document
                       .getElementById("experts")
@@ -535,3 +569,4 @@ export default function TeamOfExperts() {
   );
 }
 import Image from "next/image";
+import { ProfilesComingSoon, ProfilesHeroArt } from "./ProfilesComingSoon";

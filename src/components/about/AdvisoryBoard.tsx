@@ -47,6 +47,11 @@ interface ExpertiseArea {
 // ADVISORY BOARD MEMBERS
 // ============================================
 
+/* APRF's official profile lists no board members yet. Until it does, the
+   page shows no names, portraits, designations or expertise areas (all of
+   the data below is placeholder). Set to true once real profiles replace it. */
+const PROFILES_PUBLISHED = false as boolean;
+
 const boardMembers: BoardMember[] = [
   {
     id: 1,
@@ -213,15 +218,19 @@ export default function AdvisoryBoard() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.15 }}
           >
-            <div className="advisory-hero-image-main">
-              <Image
-                src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100&auto=format&fit=crop&q=85"
-                alt="Placeholder image representing a professional team meeting"
-                width={1100}
-                height={700}
-                unoptimized
-              />
-            </div>
+            {PROFILES_PUBLISHED ? (
+              <div className="advisory-hero-image-main">
+                <Image
+                  src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1100&auto=format&fit=crop&q=85"
+                  alt="Placeholder image representing a professional team meeting"
+                  width={1100}
+                  height={700}
+                  unoptimized
+                />
+              </div>
+            ) : (
+              <ProfilesHeroArt caption="An illustration of an advisory board meeting around a table" />
+            )}
 
             <div className="advisory-hero-caption">
               <Users size={20} />
@@ -243,6 +252,8 @@ export default function AdvisoryBoard() {
         </div>
       </section>
 
+      {PROFILES_PUBLISHED ? (
+        <>
       {/* ======================================
           CHAIRPERSON
       ====================================== */}
@@ -469,6 +480,16 @@ export default function AdvisoryBoard() {
         </div>
       </section>
 
+        </>
+      ) : (
+        <ProfilesComingSoon
+          id="board-members"
+          label="Our Board Members"
+          title="Board profiles coming soon"
+          text="APRF will introduce the members of its Advisory Board here once their profiles are confirmed."
+        />
+      )}
+
       {/* ======================================
           CLOSING SECTION
       ====================================== */}
@@ -492,3 +513,4 @@ export default function AdvisoryBoard() {
   );
 }
 import Image from "next/image";
+import { ProfilesComingSoon, ProfilesHeroArt } from "./ProfilesComingSoon";

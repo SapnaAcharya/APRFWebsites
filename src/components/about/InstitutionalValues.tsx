@@ -12,7 +12,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-const values = [
+export const values = [
   {
     id: "integrity",
     number: "01",

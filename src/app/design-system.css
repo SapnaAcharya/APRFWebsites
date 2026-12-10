@@ -1,0 +1,346 @@
+/* =====================================================================
+   APRF DESIGN SYSTEM
+   One source of truth for colours, type, spacing, corners, shadows and
+   motion, plus the styles of the shared building blocks in
+   src/components/ui/ (PageHero, SectionHeading, Button, IconCircle).
+
+   Rules
+   - New and rebuilt pages use these tokens (var(--ui-…)) instead of
+     typing colours or sizes by hand.
+   - Every class here starts with "ui-", so nothing clashes with the
+     older page styles. Adding this file changes no existing page.
+   - Brand colours point at the existing --aprf-* variables, so the
+     palette is still defined in one place (globals.css :root).
+   ===================================================================== */
+
+:root {
+  /* ---- Colour: brand ---- */
+  --ui-brand: var(--aprf-green);            /* logo green: large shapes, fills */
+  --ui-brand-ink: var(--aprf-green-ink);    /* green text & buttons on light (5.4:1) */
+  --ui-deep: var(--aprf-deep);              /* dark sections, page banners */
+  --ui-dark: var(--aprf-dark);              /* dark panels, headings on light */
+  --ui-mint: var(--aprf-mint);              /* lines, dots, icons on dark */
+  --ui-mint-soft: var(--aprf-mint-soft);    /* text accents on dark (8.6:1) */
+
+  /* ---- Colour: neutrals ---- */
+  --ui-white: #ffffff;
+  --ui-neutral: #f7f6f2;                    /* soft warm off-white sections */
+  --ui-tint: var(--aprf-light);             /* faint green tint, use sparingly */
+  --ui-text: #14261e;                       /* body text on light */
+  --ui-text-muted: var(--aprf-muted);       /* secondary text on light */
+  --ui-text-on-dark: rgba(255, 255, 255, .8);
+  --ui-border: var(--aprf-border);
+  --ui-border-on-dark: rgba(113, 212, 155, .22);
+
+  /* ---- Colour: research domains (same meaning on every page) ---- */
+  --ui-economic: var(--domain-economic);
+  --ui-economic-tint: var(--domain-economic-tint);
+  --ui-social: var(--domain-social);
+  --ui-social-tint: var(--domain-social-tint);
+  --ui-environmental: var(--domain-environmental);
+  --ui-environmental-tint: var(--domain-environmental-tint);
+
+  /* ---- Type ---- */
+  --ui-font-serif: var(--font-playfair), Georgia, serif;   /* headings */
+  --ui-font-sans: "DM Sans", system-ui, sans-serif;        /* body, labels */
+  --ui-text-xs: 12px;                                     /* labels, captions */
+  --ui-text-sm: 14px;
+  --ui-text-base: 16px;                                   /* body */
+  --ui-text-lg: 18px;                                     /* intros */
+  --ui-text-xl: 22px;                                     /* card titles */
+  --ui-text-2xl: clamp(26px, 2.6vw, 32px);                /* sub-headings */
+  --ui-text-3xl: clamp(32px, 3.6vw, 48px);                /* section headings */
+  --ui-text-4xl: clamp(40px, 5.5vw, 70px);                /* page titles */
+  --ui-label-tracking: .16em;
+
+  /* ---- Space ---- */
+  --ui-space-1: 4px;
+  --ui-space-2: 8px;
+  --ui-space-3: 12px;
+  --ui-space-4: 16px;
+  --ui-space-5: 24px;
+  --ui-space-6: 32px;
+  --ui-space-7: 48px;
+  --ui-space-8: 64px;
+  --ui-section-y: clamp(64px, 9vw, 110px);                /* section top/bottom */
+  --ui-container: min(1180px, calc(100% - 48px));
+
+  /* ---- Corners ---- */
+  --ui-radius-sm: 8px;      /* buttons, small chips */
+  --ui-radius-md: 12px;     /* cards */
+  --ui-radius-lg: 24px;     /* large panels */
+  --ui-radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --ui-shadow-card: 0 10px 30px rgba(11, 41, 30, .08);
+  --ui-shadow-lift: 0 30px 60px rgba(11, 41, 30, .18);
+
+  /* ---- Motion (matches src/components/motion/tokens.ts) ---- */
+  --ui-ease: cubic-bezier(.22, 1, .36, 1);
+  --ui-dur-fast: .45s;
+  --ui-dur-base: .7s;
+}
+
+/* =====================================================================
+   PageHero (src/components/ui/PageHero.tsx)
+   The dark green banner at the top of every inner page.
+   ===================================================================== */
+.ui-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 90px;
+  background: var(--ui-deep);
+  color: var(--ui-white);
+}
+
+/* faint research grid + soft green glow (decoration) */
+.ui-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .1;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .5) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .5) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, #000 30%, transparent 100%);
+}
+.ui-hero::after {
+  content: "";
+  position: absolute;
+  top: -180px;
+  right: -120px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(17, 155, 80, .38), transparent 68%);
+}
+
+.ui-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: var(--ui-container);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--ui-space-7);
+  align-items: center;
+}
+.ui-hero.has-aside .ui-hero-inner {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+}
+
+.ui-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 var(--ui-space-6);
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, .6);
+  font-size: var(--ui-text-xs);
+}
+.ui-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  opacity: .6;
+}
+.ui-breadcrumb a { color: rgba(255, 255, 255, .78); text-decoration: none; }
+.ui-breadcrumb a:hover { color: var(--ui-white); }
+.ui-breadcrumb [aria-current] { color: var(--ui-white); }
+
+.ui-hero h1 {
+  max-width: 780px;
+  margin: 0 0 var(--ui-space-5);
+  font-family: var(--ui-font-serif);
+  font-size: var(--ui-text-4xl);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ui-white);
+}
+.ui-hero h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--ui-mint-soft);
+}
+
+.ui-hero-intro {
+  max-width: 620px;
+  margin: 0;
+  color: var(--ui-text-on-dark);
+  font-size: var(--ui-text-base);
+  line-height: 1.85;
+}
+
+.ui-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ui-space-3);
+  margin-top: var(--ui-space-6);
+}
+
+/* Gentle entrance, CSS only (no JavaScript needed).
+   The text only slides (it is visible from the first paint, so phones
+   show the headline at once); the picture beside it also fades in. */
+@media (prefers-reduced-motion: no-preference) {
+  .ui-hero-copy > * {
+    animation: ui-slide var(--ui-dur-base) var(--ui-ease) both;
+  }
+  .ui-hero-aside {
+    animation: ui-rise var(--ui-dur-base) var(--ui-ease) both;
+  }
+  .ui-hero-copy > :nth-child(2) { animation-delay: .08s; }
+  .ui-hero-copy > :nth-child(3) { animation-delay: .16s; }
+  .ui-hero-copy > :nth-child(4) { animation-delay: .24s; }
+  .ui-hero-copy > :nth-child(5) { animation-delay: .32s; }
+  .ui-hero-aside { animation-delay: .3s; }
+}
+@keyframes ui-slide {
+  from { transform: translateY(16px); }
+  to { transform: none; }
+}
+@keyframes ui-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .ui-hero { padding: 100px 0 70px; }
+  .ui-hero.has-aside .ui-hero-inner { grid-template-columns: 1fr; }
+}
+
+/* =====================================================================
+   Label (the small uppercase line + text used above headings)
+   ===================================================================== */
+.ui-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ui-space-3);
+  margin-bottom: var(--ui-space-4);
+  color: var(--ui-brand-ink);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-xs);
+  font-weight: 700;
+  letter-spacing: var(--ui-label-tracking);
+  text-transform: uppercase;
+}
+.ui-label::before {
+  content: "";
+  width: 32px;
+  height: 2px;
+  background: currentColor;
+}
+.ui-on-dark .ui-label,
+.ui-hero .ui-label { color: var(--ui-mint-soft); }
+
+/* =====================================================================
+   SectionHeading (src/components/ui/SectionHeading.tsx)
+   ===================================================================== */
+.ui-heading {
+  max-width: 760px;
+  margin-bottom: var(--ui-space-7);
+}
+.ui-heading.is-center {
+  margin-inline: auto;
+  text-align: center;
+}
+.ui-heading.is-center .ui-label { justify-content: center; }
+
+.ui-heading h2 {
+  margin: 0;
+  font-family: var(--ui-font-serif);
+  font-size: var(--ui-text-3xl);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+  color: var(--ui-dark);
+}
+.ui-heading h2 em {
+  font-style: normal;
+  color: var(--ui-brand-ink);
+}
+.ui-heading p {
+  margin: var(--ui-space-4) 0 0;
+  color: var(--ui-text-muted);
+  font-size: var(--ui-text-base);
+  line-height: 1.8;
+}
+.ui-heading.is-center p { margin-inline: auto; max-width: 620px; }
+
+.ui-on-dark .ui-heading h2 { color: var(--ui-white); }
+.ui-on-dark .ui-heading h2 em { color: var(--ui-mint-soft); }
+.ui-on-dark .ui-heading p { color: var(--ui-text-on-dark); }
+
+/* =====================================================================
+   Button (src/components/ui/Button.tsx)
+   ===================================================================== */
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--ui-radius-sm);
+  font-family: var(--ui-font-sans);
+  font-size: var(--ui-text-sm);
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, border-color .25s ease, transform .25s ease;
+}
+.ui-button:hover { transform: translateY(-1px); }
+.ui-button:focus-visible { outline: 2px solid var(--ui-mint); outline-offset: 3px; }
+.ui-button svg { transition: transform .25s ease; }
+.ui-button:hover svg { transform: translateX(3px); }
+
+.ui-button.is-primary { background: var(--ui-brand-ink); color: var(--ui-white); }
+.ui-button.is-primary:hover { background: var(--ui-dark); }
+
+.ui-button.is-secondary { border-color: var(--ui-border); background: var(--ui-white); color: var(--ui-dark); }
+.ui-button.is-secondary:hover { border-color: var(--ui-brand-ink); color: var(--ui-brand-ink); }
+
+/* on dark backgrounds */
+.ui-button.is-ghost { border-color: rgba(255, 255, 255, .35); color: var(--ui-white); background: transparent; }
+.ui-button.is-ghost:hover { border-color: var(--ui-white); background: rgba(255, 255, 255, .06); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button, .ui-button svg { transition: none; }
+  .ui-button:hover, .ui-button:hover svg { transform: none; }
+}
+
+/* =====================================================================
+   IconCircle (src/components/ui/IconCircle.tsx)
+   ===================================================================== */
+.ui-icon {
+  --tone: var(--ui-brand-ink);
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--size, 56px);
+  height: var(--size, 56px);
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 9%, #fff);
+  color: var(--tone);
+}
+.ui-icon svg { width: 52%; height: 52%; }
+
+.ui-icon.is-economic { --tone: var(--ui-economic); }
+.ui-icon.is-social { --tone: var(--ui-social); }
+.ui-icon.is-environmental { --tone: var(--ui-environmental); }
+
+.ui-on-dark .ui-icon {
+  --tone: var(--ui-mint);
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+}
+.ui-on-dark .ui-icon.is-economic { --tone: var(--ui-economic-tint); }
+.ui-on-dark .ui-icon.is-social { --tone: var(--ui-social-tint); }
+.ui-on-dark .ui-icon.is-environmental { --tone: var(--ui-environmental-tint); }
+
+/* =====================================================================
+   Section wrapper helpers
+   ===================================================================== */
+.ui-section { padding: var(--ui-section-y) 0; }
+.ui-section.is-neutral { background: var(--ui-neutral); }
+.ui-section.is-dark { background: var(--ui-deep); color: var(--ui-white); }
+.ui-container { width: var(--ui-container); margin-inline: auto; }

@@ -10,7 +10,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-const missionPrinciples = [
+export const missionPrinciples = [
   {
     number: "01",
     icon: BarChart3,

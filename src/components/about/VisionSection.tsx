@@ -11,7 +11,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-const visionImpacts = [
+export const visionImpacts = [
   {
     icon: Landmark,
     title: "Informed Policies",

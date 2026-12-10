@@ -11,7 +11,7 @@ import {
   X,
 } from "lucide-react";
 
-const pillars = [
+export const pillars = [
   {
     id: "evidence",
     number: "01",

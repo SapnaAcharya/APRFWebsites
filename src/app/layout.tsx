@@ -1,6 +1,7 @@
 
 import type { Metadata } from "next";
 import "./globals.css";
+import "./design-system.css"; // shared tokens + ui-* building blocks
 import SmoothScroll from "@/components/motion/SmoothScroll";
 
 export const metadata: Metadata = {

@@ -14,7 +14,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
-const objectives = [
+export const objectives = [
   {
     id: "policy-research",
     number: "01",
