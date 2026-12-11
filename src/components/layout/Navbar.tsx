@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ChevronDown,
@@ -95,10 +96,51 @@ export default function Navbar() {
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const desktopNavRef = useRef<HTMLElement>(null);
+  const mobileNavRef = useRef<HTMLElement>(null);
+  const mobileButtonRef = useRef<HTMLButtonElement>(null);
+
   const closeMenus = () => {
     setOpenMenu(null);
     setMobileOpen(false);
   };
+
+  // While a menu is open, close it on a click or tap anywhere outside the
+  // menus, or on the Escape key (focus then returns to the menu's button).
+  useEffect(() => {
+    if (!openMenu && !mobileOpen) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node;
+      const inside = [desktopNavRef, mobileNavRef, mobileButtonRef].some(
+        (ref) => ref.current?.contains(target)
+      );
+      if (!inside) {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (openMenu) {
+        desktopNavRef.current
+          ?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')
+          ?.focus();
+        setOpenMenu(null);
+      } else {
+        setMobileOpen(false);
+        mobileButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [openMenu, mobileOpen]);
 
   return (
     <header className="site-header">
@@ -150,7 +192,7 @@ export default function Navbar() {
           </Link>
 
           {/* DESKTOP MENU */}
-          <nav className="desktop-nav" aria-label="Main navigation">
+          <nav ref={desktopNavRef} className="desktop-nav" aria-label="Main navigation">
 
             {navigation.map((item) => (
               <div className="nav-item" key={item.label}>
@@ -210,6 +252,7 @@ export default function Navbar() {
 
           {/* MOBILE MENU BUTTON */}
           <button
+            ref={mobileButtonRef}
             className="mobile-menu-button"
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -223,7 +266,7 @@ export default function Navbar() {
 
       {/* MOBILE NAVIGATION */}
       {mobileOpen && (
-        <nav className="mobile-nav" aria-label="Mobile navigation">
+        <nav ref={mobileNavRef} className="mobile-nav" aria-label="Mobile navigation">
 
           {navigation.map((item) => (
             <div className="mobile-nav-item" key={item.label}>
@@ -278,4 +321,3 @@ export default function Navbar() {
     </header>
   );
 }
-import Image from "next/image";
