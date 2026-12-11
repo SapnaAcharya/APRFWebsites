@@ -1,189 +1,65 @@
+import ReadAlong from "@/components/motion/ReadAlong";
+import EnvironmentalRoles from "./EnvironmentalRoles";
+import EnvironmentalValley from "./EnvironmentalValley";
 
-"use client";
-
-import { motion } from "framer-motion";
-import {
-  ArrowDownRight,
-  ArrowUpRight,
-  CloudSun,
-  Leaf,
-  Recycle,
-} from "lucide-react";
-import Link from "next/link";
-
-const environmentalThemes = [
-  {
-    number: "01",
-    title: "Climate Action",
-    description:
-      "Exploring policy approaches that address climate-related challenges and support environmental resilience.",
-    icon: CloudSun,
-    href: "#environmental-research-areas",
-  },
-  {
-    number: "02",
-    title: "Green Economy",
-    description:
-      "Examining policy perspectives on sustainable economic activities and the responsible use of natural resources.",
-    icon: Leaf,
-    href: "#environmental-research-areas",
-  },
-  {
-    number: "03",
-    title: "Pollution Control and Waste Management",
-    description:
-      "Exploring approaches to pollution prevention, waste management, and healthier environments.",
-    icon: Recycle,
-    href: "#environmental-research-areas",
-  },
-];
-
+/*
+ * Understanding Environmental Sustainability, in three numbered steps (same
+ * layout as the Social page's "Understanding Social Development"):
+ *  1. What environmental policies do: the three roles from the first
+ *     paragraph, drawn and merging into "a sustainable future"
+ *     (EnvironmentalRoles.tsx).
+ *  2. Three interconnected areas: the official areas as windows on one
+ *     valley (EnvironmentalValley.tsx), each linking to its area below.
+ *  3. Link to the research areas section.
+ * The section's two paragraphs stay, unchanged, as the captions of steps 1
+ * and 2. Keeps the #environmental-overview anchor the hero's "Explore
+ * Environmental Research" button scrolls to.
+ * Styles: .es-* and .ev-* in src/app/policy-research/environmental/environmental-story.css.
+ */
 export default function EnvironmentalPolicyOverview() {
   return (
-    <section
-      className="environmental-overview section"
-      id="environmental-overview"
-    >
+    <section className="ev-section section" id="environmental-overview">
       <div className="container">
-
-        {/* SECTION INTRODUCTION */}
-
-        <div className="environmental-overview-header">
-          <motion.div
-            className="environmental-overview-intro"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.7 }}
-          >
-            <span className="section-label">
-              UNDERSTANDING ENVIRONMENTAL SUSTAINABILITY
-            </span>
-
-            <h2 className="section-heading">
-              Shaping a Sustainable Future Through
-              <span className="green-text"> Better Policies.</span>
-            </h2>
-
-            <p className="section-description">
-              Environmental policies play an important role
-              in addressing environmental challenges,
-              managing natural resources, and supporting
-              sustainable development.
-            </p>
-
-            <p className="environmental-overview-secondary-text">
-              Through its Environmental Policy Research
-              domain, APRF focuses on three interconnected
-              areas: climate action, green economy, and
-              pollution control and waste management.
-            </p>
-
-            <Link
-              href="#environmental-research-areas"
-              className="environmental-overview-link"
-            >
-              Explore Research Areas
-              <ArrowUpRight size={17} />
-            </Link>
-          </motion.div>
-
-          {/* ENVIRONMENTAL VISUAL */}
-
-          <motion.div
-            className="environmental-overview-visual"
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.8 }}
-          >
-            <div className="environmental-overview-image">
-              <div className="environmental-overview-image-overlay" />
-
-              <div className="environmental-overview-image-caption">
-                <span>ENVIRONMENT AND SUSTAINABILITY</span>
-
-                <p>
-                  Understanding the relationship between
-                  people, natural resources, and development.
-                </p>
-              </div>
-            </div>
-
-            <div className="environmental-overview-visual-note">
-              <span className="environmental-overview-note-icon">
-                <ArrowDownRight size={22} />
-              </span>
-
-              <div>
-                <strong>Three Research Areas</strong>
-                <p>
-                  Exploring interconnected environmental
-                  policy priorities.
-                </p>
-              </div>
-            </div>
-          </motion.div>
+        <div className="ev-heading">
+          <span className="section-label">UNDERSTANDING ENVIRONMENTAL SUSTAINABILITY</span>
+          <h2 className="section-heading">
+            Shaping a Sustainable Future Through
+            <span className="green-text"> Better Policies.</span>
+          </h2>
         </div>
 
-        {/* THREE ENVIRONMENTAL RESEARCH THEMES */}
-
-        <div className="environmental-overview-themes">
-          <div className="environmental-overview-themes-heading">
-            <div>
-              <span className="section-label">
-                OUR RESEARCH FOCUS
-              </span>
-
-              <h3>
-                Three Areas. A Sustainable Direction.
-              </h3>
-            </div>
-
-            <p>
-              Explore the three research areas that form
-              APRF&apos;s Environmental Policy Research domain.
-            </p>
+        {/* 1. What environmental policies do */}
+        <figure className="es-figure">
+          <figcaption className="es-step">
+            <span aria-hidden="true">1</span> Environmental policies play a role in
+          </figcaption>
+          <div className="es-card">
+            <EnvironmentalRoles />
+            <ReadAlong
+              className="es-caption"
+              text="Environmental policies play an important role in addressing environmental challenges, managing natural resources, and supporting sustainable development."
+            />
           </div>
+        </figure>
 
-          <div className="environmental-overview-theme-grid">
-            {environmentalThemes.map((theme, index) => {
-              const Icon = theme.icon;
-
-              return (
-                <motion.div
-                  key={theme.number}
-                  className="environmental-overview-theme-card"
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.12,
-                  }}
-                >
-                  <div className="environmental-overview-card-top">
-                    <span>{theme.number}</span>
-
-                    <div className="environmental-overview-theme-icon">
-                      <Icon size={23} strokeWidth={1.7} />
-                    </div>
-                  </div>
-
-                  <h4>{theme.title}</h4>
-
-                  <p>{theme.description}</p>
-
-                  <Link href={theme.href}>
-                    Explore area
-                    <ArrowUpRight size={16} />
-                  </Link>
-                </motion.div>
-              );
-            })}
+        {/* 2. The three research areas as windows on one valley */}
+        <figure className="es-figure">
+          <figcaption className="es-step">
+            <span aria-hidden="true">2</span> Three interconnected areas
+          </figcaption>
+          <div className="es-card">
+            <EnvironmentalValley />
+            <ReadAlong
+              className="es-caption"
+              text="Through its Environmental Policy Research domain, APRF focuses on three interconnected areas: climate action, green economy, and pollution control and waste management."
+            />
           </div>
-        </div>
+        </figure>
 
+        {/* 3. On to the research areas */}
+        <a href="#environmental-research-areas" className="es-step es-step-link">
+          <span aria-hidden="true">3</span> Explore Research Areas
+        </a>
       </div>
     </section>
   );

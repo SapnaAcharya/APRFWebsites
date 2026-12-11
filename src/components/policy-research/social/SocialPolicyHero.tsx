@@ -1,113 +1,65 @@
-
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
-import { ArrowDown, ArrowUpRight, BookOpen, HeartPulse, Droplets } from "lucide-react";
+import ReadAlong from "@/components/motion/ReadAlong";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 
-const socialThemes = [
-  {
-    number: "01",
-    title: "Education",
-    icon: BookOpen,
-  },
-  {
-    number: "02",
-    title: "Healthcare",
-    icon: HeartPulse,
-  },
-  {
-    number: "03",
-    title: "Water & Sanitation",
-    icon: Droplets,
-  },
-];
-
+/*
+ * Social Policy hero: a compact page header in the same pattern as the
+ * Economic page: breadcrumb, label, title that reads in line by line, one
+ * intro line and two actions.
+ * Styles: .ph-* in src/app/policy-research/social/social-story.css.
+ */
 export default function SocialPolicyHero() {
-  const scrollToOverview = () => {
-    document.getElementById("social-policy-overview")?.scrollIntoView({
-      behavior: "smooth",
-    });
-  };
-
   return (
-    <section className="social-hero">
-      <div className="social-hero-background" />
-      <div className="social-hero-overlay" />
+    <section className="ph" aria-labelledby="social-hero-title">
+      {/* Decorative backdrop: students in a Nepali classroom. A green overlay
+          keeps the text readable. */}
+      <div className="ph-photo" aria-hidden="true">
+        <Image
+          src="/images/policy-research/social/social-hero.webp"
+          alt=""
+          fill
+          preload
+          sizes="100vw"
+          unoptimized /* served as prepared (2470px, upscaled and sharpened); re-encoding would soften it */
+        />
+      </div>
 
-      <div className="container social-hero-container">
-        <motion.div
-          className="social-hero-content"
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <div className="social-hero-breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
-            <Link href="/research">Research</Link>
-            <span>/</span>
-            <span>Social Policy</span>
-          </div>
+      <div className="container ph-container">
+        <nav className="ph-breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><Link href="/">Home</Link></li>
+            <li><Link href="/policy-research">Policy Research</Link></li>
+            <li><span aria-current="page">Social Policy</span></li>
+          </ol>
+        </nav>
 
-          <span className="social-hero-eyebrow">
-            SOCIAL POLICY RESEARCH
-          </span>
+        {/* Label and title: APRF's official wording (Policy Research Domains document) */}
+        <p className="ph-label">
+          <span aria-hidden="true" />
+          Policy Research Domains
+        </p>
 
-          <h1>
-            Building Stronger
-            <span> Social Foundations.</span>
-          </h1>
+        <ReadAlong as="h1" id="social-hero-title" text="Social Policy Research" trigger="load" delay={250} />
 
-          <p className="social-hero-description">
-            Exploring the policies and systems that shape education,
-            healthcare, water and sanitation, and the well-being of
-            communities.
-          </p>
+        {/* Intro line: the page's earlier tagline with its three areas;
+            pending APRF approval */}
+        <ReadAlong
+          className="ph-subtitle"
+          text="Building stronger social foundations across education, healthcare, and water and sanitation."
+          trigger="load"
+          delay={700}
+        />
 
-          <div className="social-hero-actions">
-            <button
-              type="button"
-              className="primary-button social-hero-button"
-              onClick={scrollToOverview}
-            >
-              Explore Social Policy
-              <ArrowDown size={18} />
-            </button>
-
-            <Link href="/contact" className="social-hero-secondary">
-              Connect With APRF
-              <ArrowUpRight size={18} />
-            </Link>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="social-hero-themes"
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
-        >
-          {socialThemes.map((theme) => {
-            const Icon = theme.icon;
-
-            return (
-              <div className="social-hero-theme" key={theme.number}>
-                <span className="social-hero-theme-number">
-                  {theme.number}
-                </span>
-
-                <Icon size={19} strokeWidth={1.7} />
-
-                <span>{theme.title}</span>
-              </div>
-            );
-          })}
-        </motion.div>
-
-        <div className="social-hero-bottom">
-          <span>PEOPLE · POLICY · DEVELOPMENT</span>
-          <span>APRF / SOCIAL POLICY RESEARCH</span>
+        <div className="ph-actions">
+          <a href="#social-overview" className="ph-primary">
+            Explore Social Research
+            <ArrowDown size={17} aria-hidden="true" />
+          </a>
+          <Link href="/contact" className="ph-secondary">
+            Connect With APRF
+            <ArrowUpRight size={17} aria-hidden="true" />
+          </Link>
         </div>
       </div>
     </section>

@@ -1,9 +1,8 @@
 import EnvironmentalPolicyHero from "@/components/policy-research/environmental/EnvironmentalPolicyHero";
 import EnvironmentalPolicyOverview from "@/components/policy-research/environmental/EnvironmentalPolicyOverview";
 import EnvironmentalPolicyAreas from "@/components/policy-research/environmental/EnvironmentalPolicyAreas";
-import EnvironmentalLandscape from "@/components/policy-research/environmental/EnvironmentalLandscape";
 import EnvironmentalPolicyApproach from "@/components/policy-research/environmental/EnvironmentalPolicyApproach";
-import EnvironmentalPolicyClosing from "@/components/policy-research/environmental/EnvironmentalPolicyClosing";
+import "./environmental-story.css";
 
 export const metadata = {
   title: "Environmental Policy Research | APRF",
@@ -17,9 +16,7 @@ export default function EnvironmentalPolicyPage() {
       <EnvironmentalPolicyHero />
       <EnvironmentalPolicyOverview />
       <EnvironmentalPolicyAreas />
-      <EnvironmentalLandscape />
       <EnvironmentalPolicyApproach />
-      <EnvironmentalPolicyClosing />
     </>
   );
 }
