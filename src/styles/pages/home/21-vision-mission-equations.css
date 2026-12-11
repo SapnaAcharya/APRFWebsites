@@ -1,0 +1,21 @@
+/* Vision & Mission: equations, statement on demand */
+
+/* ---------- Vision & Mission: icon equations, statement on demand ---------- */
+.vm-statement .vm-equation { margin: 8px 0 12px; }
+
+.vm-more { margin-bottom: 12px; }
+
+.vm-more summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--aprf-green-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.vm-more summary:focus-visible {
+  outline: 2px solid var(--aprf-green-ink);
+  outline-offset: 3px;
+}
+
+.vm-more .vm-official { margin: 10px 0 4px; font-size: 17px; }

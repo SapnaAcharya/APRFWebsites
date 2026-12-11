@@ -93,6 +93,20 @@ export default function HomePage() {
 
         {/* 02 About: who APRF is, how it works, what guides it */}
         <section className="section about-section" id="about">
+          {/* Centred section heading (same pattern on every section) */}
+          <header className="container home-head">
+            <Reveal y={16}>
+              <span className="section-label">ABOUT APRF</span>
+            </Reveal>
+
+            <TextReveal
+              as="h2"
+              className="section-heading"
+              accentClass="green-text"
+              text={"Research that connects\n*knowledge with action.*"}
+            />
+          </header>
+
           <div className="container about-grid">
             <TiltVisual className="about-visual">
               <Image
@@ -111,17 +125,6 @@ export default function HomePage() {
             </TiltVisual>
 
             <div className="about-content">
-              <Reveal y={16}>
-                <span className="section-label">ABOUT APRF</span>
-              </Reveal>
-
-              <TextReveal
-                as="h2"
-                className="section-heading"
-                accentClass="green-text"
-                text="Research that connects *knowledge* with action."
-              />
-
               {/* The About text as a picture (bridge, challenges, who we
                   empower); full official text under "Read the full
                   statement". Edit in AboutGlance.tsx */}

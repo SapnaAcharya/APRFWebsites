@@ -1,0 +1,336 @@
+/* Vision & Mission: the climb + icon equations (VisionMission.tsx) */
+
+/* =====================================================================
+   VISION & MISSION AS PICTURES (VisionMission.tsx)
+   Desktop: "the climb" (pinned). Phones / reduced motion: icon equations.
+   ===================================================================== */
+
+/* Which version shows (decided by CSS so nothing jumps on load) */
+@media (max-width: 999px), (prefers-reduced-motion: reduce) {
+  .vm-desktop { display: none; }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .vm-mobile { display: none; }
+}
+
+.vm-section {
+  background: linear-gradient(180deg, #e9f3ec 0%, #f6faf7 100%);
+  color: var(--aprf-dark);
+}
+
+.vm-section h2 {
+  margin: 14px 0 26px;
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(32px, 3.4vw, 46px);
+  font-weight: 500;
+  line-height: 1.12;
+  color: var(--aprf-dark);
+}
+
+.vm-kicker {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--aprf-green-ink);
+}
+
+.vm-official {
+  margin: 0 0 12px;
+  font-family: var(--font-playfair), serif;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--aprf-dark);
+}
+
+/* Shared icon circle */
+.vm-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--aprf-green-ink) 35%, transparent);
+  color: var(--aprf-green-ink);
+}
+
+.vm-icon.is-small {
+  width: 40px;
+  height: 40px;
+}
+
+/* Nepal outline inside an icon: thin strokes so it reads as a map, not a blob */
+.vm-icon svg svg path,
+.vm-node-icon svg path {
+  stroke-width: 1;
+}
+
+.vm-icon svg,
+.vm-node-icon {
+  width: 60%;
+  height: 60%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Desktop: the climb ---------- */
+
+.vm-climb {
+  position: relative;
+  height: 280vh;
+}
+
+.vm-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 60px;
+  overflow: hidden;
+}
+
+.vm-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
+  gap: 48px;
+  align-items: center;
+  width: 100%;
+}
+
+.vm-statement {
+  padding: 16px 0 16px 20px;
+  margin-bottom: 10px;
+  border-left: 3px solid var(--aprf-border);
+  opacity: .42;
+  transition: opacity .5s ease, border-color .5s ease;
+}
+
+.vm-statement.is-active {
+  opacity: 1;
+  border-left-color: var(--aprf-green-ink);
+}
+
+.vm-scene {
+  position: relative;
+}
+
+.vm-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.vm-ridge { fill: #cfe3d6; }
+.vm-peak { stroke: rgba(255, 255, 255, .15); stroke-width: 1; }
+.vm-snow { fill: #f4f8f5; }
+
+.vm-rings circle {
+  fill: none;
+  stroke: color-mix(in srgb, var(--aprf-green-ink) 35%, transparent);
+  stroke-width: 1.2;
+  stroke-dasharray: 4 6;
+}
+
+.vm-trail-ghost {
+  fill: none;
+  stroke: rgba(255, 255, 255, .22);
+  stroke-width: 2;
+  stroke-dasharray: 3 7;
+  stroke-linecap: round;
+}
+
+.vm-trail {
+  fill: none;
+  stroke: var(--aprf-mint);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 6px rgba(57, 201, 121, .6));
+}
+
+.vm-milestone {
+  opacity: .35;
+  transition: opacity .5s ease;
+}
+
+.vm-milestone.is-on {
+  opacity: 1;
+}
+
+.vm-node {
+  fill: #0d3323;
+  stroke: var(--aprf-mint-soft);
+  stroke-width: 1.5;
+  transition: fill .5s ease;
+}
+
+.vm-milestone.is-on .vm-node {
+  fill: #fff;
+}
+
+.vm-node-icon {
+  color: var(--aprf-mint-soft);
+  stroke-width: 4;
+  transition: color .5s ease;
+}
+
+.vm-milestone.is-on .vm-node-icon {
+  color: var(--aprf-green-ink);
+}
+
+.vm-node-label {
+  fill: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: #0d3323;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.vm-flag {
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+.vm-flag.is-on { opacity: 1; }
+
+.vm-flag-pole {
+  stroke: #fff;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.vm-flag-cloth {
+  fill: var(--domain-social); /* Nepal crimson */
+}
+
+/* Vision tags, top-left of the scene (empty sky, clear of the summit) */
+.vm-tags {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vm-tags li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 14px 5px 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--aprf-dark);
+  background: #fff;
+  border: 1px solid var(--aprf-border);
+  border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(18, 60, 43, .1);
+  opacity: 0;
+  transform: translateX(-16px);
+  transition: opacity .5s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.vm-tags li.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.vm-progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--aprf-muted);
+}
+
+.vm-progress span.is-active { color: var(--aprf-green-ink); }
+
+.vm-progress i {
+  flex: 1;
+  height: 2px;
+  background: var(--aprf-border);
+}
+
+.vm-progress b {
+  display: block;
+  height: 100%;
+  background: var(--aprf-green-ink);
+  transform-origin: left;
+}
+
+/* ---------- Phones / reduced motion: icon equations ---------- */
+
+.vm-mobile {
+  padding: 70px 0;
+}
+
+.vm-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.vm-card {
+  padding: 26px 22px;
+  background: #fff;
+  border: 1px solid var(--aprf-border);
+  border-top: 3px solid var(--aprf-green-ink);
+  border-radius: 8px;
+}
+
+.vm-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 10px;
+  margin: 10px 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.vm-term {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 84px;
+  text-align: center;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--aprf-dark);
+}
+
+.vm-op {
+  align-self: center;
+  margin-top: -18px;
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--aprf-green-ink);
+}
+
+.vm-card .vm-official {
+  font-size: 17px;
+}
+
+@media (max-width: 560px) {
+  .vm-equation { gap: 10px 4px; }
+  .vm-term { width: 62px; font-size: 10.5px; }
+  .vm-op { font-size: 18px; }
+}

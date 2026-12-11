@@ -1,0 +1,23 @@
+/* Collaborate: pinned layout (CtaStory.tsx) */
+
+/* ---------- Closing statements, one per screen (CtaStory.tsx) ---------- */
+
+.cs {
+  position: relative;
+  height: 340vh;
+  background: var(--aprf-dark);
+  color: #fff;
+}
+
+.cs-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.cs-sticky .cta-ridges {
+  z-index: 0;
+}

@@ -1,0 +1,277 @@
+/* Collaborate: statements + picker (CtaStory.tsx, CollabPicker.tsx) */
+
+/* ---------- Collaborate with APRF (CtaStory.tsx + CollabPicker.tsx) ----------
+   Statements on the left; on the right the visitor picks a way to work with
+   APRF and a path draws You → APRF → outcome. */
+
+.home-page .cn-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 60px;
+  align-items: center;
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.home-page .cn-statements {
+  margin: 14px 0 26px;
+  color: #fff;
+  font-size: clamp(40px, 4.4vw, 58px);
+  font-weight: 500;
+  line-height: 1.12;
+}
+
+.cn-statement { display: block; }
+
+.cn-statement em {
+  color: var(--aprf-mint-soft);
+  font-weight: 400;
+}
+
+.cn-intro {
+  max-width: 440px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.75;
+  color: #d0e0d5;
+}
+
+.cn-visual { min-width: 0; }
+
+/* The picker card */
+.cp {
+  --beat: 0s;                       /* timing for the shared icon animations */
+  padding: 28px 28px 30px;
+  background: rgba(8, 32, 23, .55);
+  border: 1px solid rgba(113, 212, 155, .22);
+  border-radius: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.cp-ask {
+  margin: 0 0 16px;
+  color: var(--aprf-mint-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.cp-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cp-tab {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px 10px 10px;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(113, 212, 155, .2);
+  border-radius: 10px;
+  color: rgba(255, 255, 255, .75);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background .3s ease, border-color .3s ease, color .3s ease;
+}
+
+.cp-tab:hover { color: #fff; border-color: rgba(113, 212, 155, .5); }
+
+.cp-tab.is-active {
+  background: rgba(57, 201, 121, .16);
+  border-color: var(--aprf-mint);
+  color: #fff;
+}
+
+.cp-tab:focus-visible {
+  outline: 2px solid var(--aprf-mint);
+  outline-offset: 2px;
+}
+
+.cp-tab-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(57, 201, 121, .1);
+  color: var(--aprf-mint);
+  transition: background .3s ease, color .3s ease;
+}
+
+.cp-tab.is-active .cp-tab-icon {
+  background: var(--aprf-mint);
+  color: #0b291e;
+}
+
+.cp-tab-icon svg,
+.cp-chip-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cp-tab-icon svg { width: 22px; height: 22px; }
+
+/* You → APRF → outcome */
+.cp-flow {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 22px 0 6px;
+  overflow: visible;
+}
+
+.cp-track {
+  stroke: rgba(113, 212, 155, .2);
+  stroke-width: 2;
+  stroke-dasharray: 3 6;
+  fill: none;
+}
+
+.cp-line {
+  fill: none;
+  stroke: var(--aprf-mint);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+/* The travelling "you" dot and APRF's "working" ripple */
+.cp-traveller { fill: #d9f5e6; filter: drop-shadow(0 0 8px rgba(113, 212, 155, 1)); }
+.cp-ripple { fill: none; stroke: var(--aprf-mint); stroke-width: 2; }
+
+/* Countdown bar along the bottom of the active option while they take turns */
+.cp-tab { position: relative; overflow: hidden; }
+.cp-timer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--aprf-mint);
+  transform-origin: left;
+  animation: cp-timer linear both;   /* duration set inline (AUTO_MS) */
+}
+@keyframes cp-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Icons in the picker move only on hover or when chosen (they share the
+   "How APRF works" animations, which otherwise loop all the time) */
+.cp .hw-a-bar,
+.cp .hw-a-dot,
+.cp .hw-a-bubble,
+.cp .hw-a-tick { animation: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cp-tab:is(:hover, .is-active) .hw-a-bar,
+  .cp-chip-icon .hw-a-bar { animation: hw-bar 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(2),
+  .cp-chip-icon .hw-a-bar:nth-of-type(2) { animation-delay: .1s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(3),
+  .cp-chip-icon .hw-a-bar:nth-of-type(3) { animation-delay: .2s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-dot,
+  .cp-chip-icon .hw-a-dot { animation: hw-dot 1.8s ease infinite both; }
+  .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(4),
+  .cp-chip-icon .hw-a-dot:nth-of-type(4) { animation-delay: .15s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(5),
+  .cp-chip-icon .hw-a-dot:nth-of-type(5) { animation-delay: .3s; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bubble,
+  .cp-chip-icon .hw-a-bubble { animation: hw-bubble 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
+  .cp-tab:is(:hover, .is-active) .hw-a-bubble.is-reply,
+  .cp-chip-icon .hw-a-bubble.is-reply { animation-delay: .35s; }
+}
+
+.cp-halo { fill: rgba(57, 201, 121, .12); }
+.cp-you { fill: var(--aprf-mint); }
+.cp-you-text {
+  fill: #0b291e;
+  font-family: var(--font-playfair), serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.cp-chip { fill: #0e3b2a; stroke: var(--aprf-mint); stroke-width: 1.5; }
+.cp-chip-icon { color: var(--aprf-mint); stroke-width: 3.5; }
+
+.cp-hub { fill: var(--aprf-green-ink); stroke: var(--aprf-mint); stroke-width: 1.5; }
+.cp-hub-halo {
+  fill: rgba(57, 201, 121, .12);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cp-hub-text {
+  fill: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+/* Outcome: fill fades in to solid mint when the "you" dot arrives */
+.cp-out { fill: var(--aprf-mint); stroke: var(--aprf-mint); stroke-width: 1.5; }
+.cp-out-tick {
+  fill: none;
+  stroke: #0b291e;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cp-out-text {
+  fill: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 17px;
+}
+
+/* Description + button for the chosen way */
+.cp-panel { min-height: 120px; }
+
+.cp-panel-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.cp-panel p {
+  margin: 0;
+  max-width: 460px;
+  color: #d0e0d5;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cp-hub-halo { animation: cn-breathe 4s ease-in-out infinite; }
+}
+
+@keyframes cn-breathe {
+  50% { transform: scale(1.08); opacity: .6; }
+}
+
+/* Not pinned: the section is as tall as its content */
+.home-page .cs.cn.is-static { height: auto; }
+.home-page .cs.cn.is-static .cs-sticky {
+  position: relative;
+  height: auto;
+  padding: 90px 0;
+}
+
+@media (max-width: 900px) {
+  .home-page .cn-grid { grid-template-columns: 1fr; gap: 36px; }
+}
+
+@media (max-width: 480px) {
+  .cp { padding: 20px 16px 22px; }
+  .cp-tabs { grid-template-columns: 1fr; }
+}

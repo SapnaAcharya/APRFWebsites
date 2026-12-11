@@ -1,0 +1,119 @@
+/* How APRF works / Vision & Mission: icon animations */
+
+/* ---------- How APRF works: each icon acts out its step ----------
+   The pulse crosses the line in 3.6s (linear), reaching step n at n × 1.2s;
+   each icon's action starts on that beat and repeats every 3.6s. */
+.hw-pulse {
+  animation: hw-travel-sync 3.6s linear 1.6s infinite both;
+}
+
+@keyframes hw-travel-sync {
+  0% { left: 0; opacity: 0; }
+  4%, 96% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@media (max-width: 760px) {
+  .hw-pulse { animation-name: hw-travel-sync-down; }
+  @keyframes hw-travel-sync-down {
+    0% { top: 0; opacity: 0; }
+    4%, 96% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+}
+
+.hw-step { --beat: 0s; }
+.hw-step:nth-child(3) { --beat: 1.2s; }
+.hw-step:nth-child(4) { --beat: 2.4s; }
+.hw-step:nth-child(5) { --beat: 3.6s; }
+
+.hw-icon {
+  animation: hw-glow 3.6s ease-out calc(1.6s + var(--beat)) infinite;
+}
+
+@keyframes hw-glow {
+  0%, 30%, 100% { box-shadow: 0 0 0 0 rgba(57, 201, 121, 0); }
+  8% { box-shadow: 0 0 0 7px rgba(57, 201, 121, .22); }
+}
+
+.hw-step.is-goal .hw-icon { animation-name: hw-glow-goal; }
+
+@keyframes hw-glow-goal {
+  0%, 30%, 100% { box-shadow: 0 0 0 6px rgba(11, 122, 62, .12); }
+  8% { box-shadow: 0 0 0 11px rgba(57, 201, 121, .3); }
+}
+
+/* Research: bars rise */
+.hw-a-bar {
+  fill: currentColor;
+  stroke: none;
+  opacity: .85;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: hw-bar 3.6s cubic-bezier(.22, 1, .36, 1) calc(1.6s + var(--beat)) infinite both;
+}
+.hw-a-bar:nth-of-type(2) { animation-delay: calc(1.7s + var(--beat)); }
+.hw-a-bar:nth-of-type(3) { animation-delay: calc(1.8s + var(--beat)); }
+
+@keyframes hw-bar {
+  0% { transform: scaleY(.3); }
+  14%, 75% { transform: scaleY(1); }
+  100% { transform: scaleY(.3); }
+}
+
+/* Consulting: speech dots */
+.hw-a-dot {
+  fill: currentColor;
+  stroke: none;
+  animation: hw-dot 3.6s ease calc(1.6s + var(--beat)) infinite both;
+}
+.hw-a-dot:nth-of-type(4) { animation-delay: calc(1.75s + var(--beat)); }
+.hw-a-dot:nth-of-type(5) { animation-delay: calc(1.9s + var(--beat)); }
+
+@keyframes hw-dot {
+  0%, 40%, 100% { opacity: .2; transform: translateY(0); }
+  10% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* Dialogue: one bubble, then the reply */
+.hw-a-bubble {
+  transform-box: fill-box;
+  transform-origin: left bottom;
+  animation: hw-bubble 3.6s cubic-bezier(.22, 1, .36, 1) calc(1.6s + var(--beat)) infinite both;
+}
+.hw-a-bubble.is-reply {
+  transform-origin: right bottom;
+  animation-delay: calc(1.95s + var(--beat));
+}
+
+@keyframes hw-bubble {
+  0%, 30%, 100% { transform: scale(1); }
+  9% { transform: scale(1.14); }
+}
+
+/* Policy: the tick is drawn */
+.hw-a-tick {
+  stroke-dasharray: 20;
+  animation: hw-tick 3.6s cubic-bezier(.22, 1, .36, 1) calc(1.6s + var(--beat)) infinite both;
+}
+
+@keyframes hw-tick {
+  0% { stroke-dashoffset: 20; }
+  16%, 80% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: 20; }
+}
+
+/* Reduced motion: everything still, fully drawn */
+@media (prefers-reduced-motion: reduce) {
+  .hw-icon, .hw-a-bar, .hw-a-dot, .hw-a-bubble, .hw-a-tick { animation: none; }
+}
+
+/* Desktop climb: each equation on one row so both statements fit the screen */
+.vm-statement { padding-block: 12px; }
+.vm-statement .vm-equation { flex-wrap: nowrap; gap: 6px; margin: 6px 0 8px; }
+.vm-statement .vm-term { width: 78px; font-size: 11px; }
+.vm-statement .vm-icon.is-small { width: 36px; height: 36px; }
+.vm-statement .vm-op { margin-top: -24px; font-size: 18px; }
+.vm-more .text-link { display: inline-flex; margin-bottom: 4px; }
+
+.ag-stack .ag-chips { display: flex; flex-wrap: wrap; }

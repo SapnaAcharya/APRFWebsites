@@ -1,0 +1,133 @@
+/* Our Foundation: growing tree (PillarsScroll.tsx) */
+
+/* ---------- Our Foundation: growing tree (PillarsScroll.tsx) ----------
+   Roots = Evidence, trunk & branches = Innovation, canopy = Sustainability.
+   Drawing is driven by scroll; the classes below only set colour/state. */
+
+.home-page .pt-stage {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-page .pt-tree {
+  width: min(100%, 500px);
+  height: auto;
+  max-height: 56vh;
+  overflow: visible;
+}
+
+.pt-ground {
+  fill: none;
+  stroke: rgba(255, 255, 255, .22);
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+}
+
+.pt-part {
+  opacity: .4;
+  transition: opacity .5s ease;
+}
+
+.pt-part.is-active {
+  opacity: 1;
+}
+
+.pt-root,
+.pt-branch,
+.pt-trunk {
+  fill: none;
+  stroke: var(--aprf-mint);
+  stroke-linecap: round;
+}
+
+.pt-root { stroke-width: 1.6; stroke: var(--aprf-mint-soft); }
+.pt-branch { stroke-width: 2.6; }
+.pt-trunk { stroke-width: 6; }
+
+.pt-grow {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pt-dot {
+  fill: var(--aprf-mint);
+}
+
+.pt-leaf {
+  fill: rgba(57, 201, 121, .16);
+  stroke: rgba(113, 212, 155, .7);
+  stroke-width: 1.2;
+}
+
+.pt-label {
+  opacity: 0;
+  transition: opacity .5s ease;
+}
+
+.pt-label.is-shown { opacity: .45; }
+.pt-label.is-active { opacity: 1; }
+
+.pt-label circle { fill: var(--aprf-mint); }
+
+.pt-leader {
+  fill: none;
+  stroke: rgba(113, 212, 155, .6);
+  stroke-dasharray: 2 3;
+}
+
+.pt-label text {
+  fill: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+/* Description under the tree: panels crossfade in one fixed-height slot */
+.home-page .pt-panels {
+  position: relative;
+  width: 100%;
+  min-height: 168px;
+}
+
+.home-page .pt-panel {
+  justify-content: flex-start;
+  padding: 0 20px;
+}
+
+.pt-part-name {
+  margin-bottom: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--aprf-mint);
+}
+
+.home-page .pt-panel h3 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 2.8vw, 36px);
+}
+
+.home-page .pt-panel p {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .home-page .pt-tree { width: min(100%, 380px); max-height: none; }
+  .home-page .pt-panels {
+    min-height: 0;
+    display: grid;
+    gap: 26px;
+  }
+  .home-page .pt-panel {
+    align-items: flex-start;
+    text-align: left;
+    padding: 0 0 0 16px;
+    border-left: 2px solid rgba(57, 201, 121, .45);
+  }
+}

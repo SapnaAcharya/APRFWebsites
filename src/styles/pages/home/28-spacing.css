@@ -1,0 +1,73 @@
+/* Section spacing and graphics refinement */
+
+/* =====================================================================
+   SPACING AND GRAPHICS REFINEMENT
+   Tighter, even spacing between sections; pinned sections are only as
+   tall as their content (centred on screen) instead of a full screen.
+   ===================================================================== */
+
+/* One rhythm for every section between the hero and the footer */
+.home-page .about-section { padding: 64px 0 56px; }
+.home-page .hw { margin-top: 48px; padding-top: 32px; }
+.home-page .hw-head { margin-bottom: 22px; }
+.home-page .research-domains { padding: 56px 0; }
+.home-page .dc-grid { margin-top: 32px; }
+.home-page .research-domains-footer { margin-top: 28px; }
+.home-page .cs.cn.is-static .cs-sticky { padding: 60px 0 64px; }
+.home-page .vm-mobile { padding: 56px 0; }
+
+/* Pinned sections: a content-sized box, centred while it is pinned.
+   Section height = box + the scroll distance the animation needs. */
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .home-page .ps-section {
+    --pin-h: min(100vh, 600px);
+    height: calc(var(--pin-h) + 75vh);
+  }
+  .home-page .ps-sticky {
+    top: calc((100vh - var(--pin-h)) / 2);
+    height: var(--pin-h);
+  }
+  .home-page .pt-tree { max-height: 380px; }
+  .home-page .pt-panels { min-height: 150px; }
+  .home-page .ps-left h2 { margin-bottom: 26px; }
+  .home-page .ps-progress { top: 12%; bottom: 12%; }
+}
+
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .home-page .vm-climb {
+    --pin-h: min(100vh, 640px);
+    height: calc(var(--pin-h) + 120vh);
+  }
+  .home-page .vm-sticky {
+    top: calc((100vh - var(--pin-h)) / 2);
+    height: var(--pin-h);
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .home-page .ps-sticky { padding: 56px 0; }
+}
+
+/* Tree: soft fading soil and ground line (no hard-edged box) */
+.home-page .pt-ground {
+  stroke: url(#pt-ground);
+  stroke-width: 1.4;
+  stroke-dasharray: none;
+}
+
+/* Collaborate: the ridge lines stay a quiet texture behind the text */
+.home-page .cta-ridges { stroke: rgba(11, 122, 62, .05); height: 55%; }
+.home-page .cta-ridges g:last-child path { stroke: rgba(11, 122, 62, .09); }
+
+/* Section dividers: one thin line between sections, nothing heavier */
+.home-page .ps-section,
+.home-page .research-domains,
+.home-page .vm-section,
+.home-page .cs { border-top: 1px solid var(--aprf-border); }
+
+/* The faint vision rings may spread past the pinned box instead of being cut */
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .home-page .vm-sticky { overflow: visible; }
+  .home-page .vm-climb { overflow-x: clip; }
+}

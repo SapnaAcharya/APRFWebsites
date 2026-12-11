@@ -73,10 +73,11 @@ export default function CtaStory() {
         <RidgeLines />
 
         <div className="container cn-grid">
-          <div className="cn-text">
+          {/* Centred section heading (same pattern on every section) */}
+          <header className="cn-text home-head">
             <span className="section-label">COLLABORATE WITH APRF</span>
 
-            <h2 className="cn-statements">
+            <h2 className="section-heading cn-statements">
               {STATEMENTS.map((s, i) => (
                 <Statement key={i} index={i} progress={progress} full={reduce}>
                   {s}
@@ -90,7 +91,7 @@ export default function CtaStory() {
             >
               {INTRO}
             </motion.p>
-          </div>
+          </header>
 
           <div className="cn-visual">
             <CollabPicker />

@@ -1,0 +1,24 @@
+/* Pacing of pinned sections; research intro */
+
+/* =====================================================================
+   PHASE 1: story structure
+   ===================================================================== */
+
+/* ---------- Pacing: shorter pinned sections (about 25% less scrolling) ---------- */
+.home-page .ps-section { height: 170vh; }  /* Our Foundation: tree grows over 70vh of scroll */
+.home-page .vm-climb { height: 220vh; }
+
+/* Research domains: cards follow each other closely instead of one full
+   screen of bare photo between them; less white space around the story */
+.home-page .research-domains.has-story { padding-top: 64px; padding-bottom: 64px; }
+.home-page .research-domains-heading-content {
+  align-items: center;
+  margin-bottom: 0;
+}
+.home-page .rd-intro > p {
+  max-width: 470px;
+  margin: 18px 0 0;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}

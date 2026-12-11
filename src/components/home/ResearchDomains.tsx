@@ -1,16 +1,11 @@
-
 "use client";
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import TextReveal from "@/components/motion/TextReveal";
-import { useRef, useState, type ComponentType } from "react";
+import { type ComponentType } from "react";
 import { DURATION, EASE } from "@/components/motion/tokens";
 import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "./domainIcons";
 import DomainConverge from "./DomainConverge";
@@ -84,106 +79,63 @@ const researchDomains: ResearchDomain[] = [
 ];
 
 /**
- * Scrollytelling story for the three domains.
- *
- * The domain photos are pinned full-screen (position: sticky) while one text
- * card per domain scrolls up over them. Whichever card is in the middle of the
- * screen becomes "active": its photo cross-fades in and the 01/02/03 index
- * on the right updates. The photos also zoom very slowly as you scroll.
+ * The three research domains as white cards (photo on top), in the same
+ * light layout as the rest of the site.
  *
  * Edit text and photos in the researchDomains array above.
- * Styles: .ds-* in src/app/home.css.
+ * Styles: .dc-* in src/app/home.css.
  */
-function DomainStory({ domains }: { domains: ResearchDomain[] }) {
-  const ref = useRef<HTMLDivElement>(null);
+function DomainCards({ domains }: { domains: ResearchDomain[] }) {
   const reduce = useReducedMotion();
-  const [active, setActive] = useState(0);
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end end"],
-  });
-  const zoom = useTransform(scrollYProgress, [0, 1], [1.04, 1.16]);
 
   return (
-    <div className="ds" ref={ref}>
-      {/* Pinned background: one photo per domain */}
-      <div className="ds-sticky" aria-hidden="true">
-        <motion.div className="ds-images" style={reduce ? undefined : { scale: zoom }}>
-          {domains.map((d, i) => (
-            <motion.div
-              key={d.number}
-              className="ds-image"
-              style={{ backgroundImage: `url("${d.image}")` }}
-              initial={false}
-              animate={{ opacity: i === active ? 1 : 0 }}
-              transition={{ duration: reduce ? 0 : 1.1, ease: "easeInOut" }}
-            />
-          ))}
-        </motion.div>
-        <div className="ds-overlay" />
+    <ol className="dc-grid">
+      {domains.map((d, i) => {
+        const Icon = d.Icon;
+        return (
+          <motion.li
+            key={d.number}
+            className={`dc-card tone-${d.tone}`}
+            initial={reduce ? false : { opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
+          >
+            <div className="dc-photo">
+              <Image
+                src={d.image}
+                alt=""
+                fill
+                sizes="(max-width: 900px) 100vw, 400px"
+              />
+              <span className="dc-number">{d.number}</span>
+            </div>
 
-        <div className="container ds-index">
-          {domains.map((d, i) => (
-            <span key={d.number} className={`tone-${d.tone}${i === active ? " is-active" : ""}`}>
-              <b>{d.number}</b>
-              {d.shortTitle}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Text steps that scroll over the photos */}
-      <div className="ds-steps">
-        {domains.map((d, i) => {
-          const Icon = d.Icon;
-          return (
-            <motion.div
-              key={d.number}
-              className="ds-step"
-              onViewportEnter={() => setActive(i)}
-              viewport={{ amount: 0.5 }}
-            >
-              <div className="container">
-                <motion.article
-                  className={`ds-card tone-${d.tone}`}
-                  initial={reduce ? false : { opacity: 0, y: 70 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ amount: 0.4 }}
-                  transition={{ duration: 0.8, ease: EASE }}
-                >
-                  <div className="ds-card-top">
-                    <span className="ds-card-number">{d.number}</span>
-                    <span className="ds-card-icon">
-                      <Icon size={26} strokeWidth={3.6} />
-                    </span>
-                  </div>
-
-                  <span className="ds-card-category">{d.shortTitle}</span>
-                  <h3>{d.title}</h3>
-
-                  {/* Picture first: the policy areas as chips */}
-                  <div className="ds-card-topics">
-                    {d.topics.map((topic) => (
-                      <span key={topic}>{topic}</span>
-                    ))}
-                  </div>
-
-                  {/* Description on demand */}
-                  <details className="ds-more">
-                    <summary>About this domain</summary>
-                    <p>{d.description}</p>
-                  </details>
-
-                  <Link href={d.href} className="ds-card-link">
-                    Explore Research <ArrowUpRight size={18} />
-                  </Link>
-                </motion.article>
+            <div className="dc-body">
+              <div className="dc-head">
+                <span className="dc-icon">
+                  <Icon size={24} strokeWidth={3.6} />
+                </span>
+                <span className="dc-category">{d.shortTitle}</span>
               </div>
-            </motion.div>
-          );
-        })}
-      </div>
-    </div>
+
+              <h3>{d.title}</h3>
+              <p>{d.description}</p>
+
+              <ul className="dc-topics" aria-label={`${d.shortTitle} areas`}>
+                {d.topics.map((topic) => (
+                  <li key={topic}>{topic}</li>
+                ))}
+              </ul>
+
+              <Link href={d.href} className="dc-link">
+                Explore Research <ArrowUpRight size={17} />
+              </Link>
+            </div>
+          </motion.li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -191,29 +143,29 @@ export default function ResearchDomains() {
   const reduceIntro = useReducedMotion();
 
   return (
-    <section className="research-domains has-story" id="research-domains">
+    <section className="research-domains" id="research-domains">
       <div className="research-domains-container">
 
         {/* Section Introduction */}
         {/* Heading text animates in by itself when scrolled into view */}
-        <div className="research-domains-heading">
-          <motion.div
-            className="research-domains-label"
+        <div className="research-domains-heading home-head">
+          <motion.span
+            className="section-label"
             initial={reduceIntro ? false : { opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: DURATION.base, ease: EASE }}
           >
-            <span />
             OUR RESEARCH DOMAINS
-          </motion.div>
+          </motion.span>
 
           <div className="research-domains-heading-content">
             <div className="rd-intro">
               {/* "\n" = line break, *starred* words = green */}
               <TextReveal
                 as="h2"
-                text={"Three Areas.\n*One Shared Purpose.*"}
+                className="section-heading"
+                text="Three Areas. *One Shared Purpose.*"
               />
               <TextReveal
                 variant="fade"
@@ -227,12 +179,9 @@ export default function ResearchDomains() {
           </div>
         </div>
 
-      </div>
+        {/* The three domains as cards (see DomainCards above) */}
+        <DomainCards domains={researchDomains} />
 
-      {/* Pinned-photo story, full width (see DomainStory above) */}
-      <DomainStory domains={researchDomains} />
-
-      <div className="research-domains-container">
         {/* Closing Statement */}
         <motion.div
           className="research-domains-footer"

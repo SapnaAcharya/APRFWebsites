@@ -1,0 +1,219 @@
+/* About APRF at a glance (AboutGlance.tsx) */
+
+/* ---------- About APRF at a glance (AboutGlance.tsx) ---------- */
+.ag { margin-top: 18px; }
+
+.ag-lead {
+  margin: 0 0 6px;
+  color: #4b5a52;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.ag-lead strong { color: #0b291e; font-weight: 600; }
+
+.ag { container-type: inline-size; }
+
+/* Wide column: the flow diagram */
+.af-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 8px 0 14px;
+  overflow: visible;
+}
+
+.af-head {
+  fill: var(--aprf-green-ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.af-stream {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 55%, transparent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.af-stream.is-out { stroke: rgba(11, 122, 62, .45); }
+
+.af-dot { fill: var(--tone); }
+.af-dot.is-out { fill: var(--aprf-mint); }
+
+.af-node {
+  fill: color-mix(in srgb, var(--tone) 14%, #fff);
+  stroke: var(--tone);
+  stroke-width: 2;
+}
+
+.af-node.is-out {
+  fill: rgba(11, 122, 62, .1);
+  stroke: var(--aprf-green-ink);
+}
+
+.af-person {
+  fill: none;
+  stroke: var(--aprf-green-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.af-label {
+  fill: #0b291e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.af-hub { fill: var(--aprf-green-ink); }
+.af-hub-halo { fill: rgba(11, 122, 62, .1); }
+
+.af-hub-text {
+  fill: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+
+.af-hub-caption,
+.af-where {
+  fill: #4b5a52;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-style: italic;
+}
+
+/* Narrow column: same story stacked (shown by the container query below) */
+.ag-stack {
+  display: none;
+  margin: 18px 0;
+}
+
+.ag-down {
+  display: block;
+  width: 2px;
+  height: 22px;
+  margin: 10px 0 10px 16px;
+  background: linear-gradient(rgba(11, 122, 62, .2), var(--aprf-green-ink));
+}
+
+.ag-hub {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--aprf-green-ink);
+  color: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.ag-hub small {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-style: italic;
+  font-weight: 400;
+  opacity: .85;
+}
+
+@container (max-width: 459px) {
+  .af { display: none; }
+  .ag-stack { display: block; }
+}
+
+.ag-fact-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--aprf-green-ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.ag-chips,
+.ag-people {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.ag-chips li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 6px 12px 6px 10px;
+  border: 1px solid color-mix(in srgb, var(--tone) 25%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 7%, #fff);
+  color: #0b291e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ag-chips i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tone);
+}
+
+.ag-people li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #0b291e;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ag-people svg {
+  width: 26px;
+  height: 26px;
+  padding: 4px;
+  border-radius: 50%;
+  background: rgba(11, 122, 62, .1);
+  fill: none;
+  stroke: var(--aprf-green-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.ag-where {
+  display: block;
+  margin-top: 10px;
+  color: #4b5a52;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.ag-more { margin-bottom: 18px; }
+
+.ag-more summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--aprf-green-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ag-more summary:focus-visible {
+  outline: 2px solid var(--aprf-green-ink);
+  outline-offset: 3px;
+}
+
+.ag-more p {
+  margin: 12px 0 0;
+  color: #4b5a52;
+  font-size: 15px;
+  line-height: 1.75;
+}

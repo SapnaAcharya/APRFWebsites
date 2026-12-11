@@ -1,0 +1,106 @@
+/* "Three areas, one purpose" graphic (DomainConverge.tsx) */
+
+/* ---------- "Three areas, one purpose" graphic (DomainConverge.tsx) ---------- */
+.rc {
+  display: grid;
+  grid-template-columns: auto 120px auto;
+  align-items: center;
+  flex-shrink: 0;
+}
+.rc-nodes {
+  display: grid;
+  grid-template-rows: repeat(3, 60px);
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rc-node {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  color: #0b291e;
+  font-size: 14px;
+  font-weight: 600;
+}
+.rc-icon {
+  display: grid;
+  place-items: center;
+  order: 2;
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid var(--tone);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 9%, #fff);
+  color: var(--tone);
+}
+.rc-lines { display: block; overflow: visible; }
+.rc-line {
+  fill: none;
+  stroke: color-mix(in srgb, var(--tone) 55%, transparent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.rc-pulse { fill: var(--tone); }
+.rc-hub {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.rc-hub-ring {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--aprf-green-ink);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--aprf-green-ink) 12%, transparent);
+  color: #fff;
+  font-family: var(--font-playfair), serif;
+  font-size: 28px;
+}
+.rc-hub-ring b { font-weight: 500; }
+.rc-hub-text {
+  display: grid;
+  gap: 4px;
+  max-width: 130px;
+  color: var(--aprf-green-ink);
+  font-family: var(--font-playfair), serif;
+  font-size: 17px;
+  line-height: 1.2;
+}
+.rc-hub-text small {
+  color: var(--aprf-muted);
+  font-family: inherit;
+  font-size: 13px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rc-hub-ring { animation: rc-breathe 3.6s ease-in-out infinite; }
+}
+@keyframes rc-breathe {
+  50% { box-shadow: 0 0 0 14px color-mix(in srgb, var(--aprf-green-ink) 6%, transparent); }
+}
+/* Narrow screens: the heading stacks, the graphic sits under the text */
+@media (max-width: 1050px) {
+  .home-page .research-domains-heading-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+}
+@media (max-width: 480px) {
+  .rc { grid-template-columns: auto 72px auto; }
+  .rc-lines { width: 72px; height: 180px; }
+  .rc-pulse { display: none; }
+  .rc-node { font-size: 0; gap: 0; }            /* icons only; names are in the cards below */
+  .rc-hub-text { max-width: 110px; font-size: 15px; }
+}
+.home-page .research-domains-label { margin-bottom: 18px; }
+.home-page .ds { margin-top: 40px; }
+.home-page .research-domains-footer { margin-top: 32px; }
+@media (min-width: 901px) {
+  .home-page .ds-step { min-height: 70vh; padding: 5vh 0; }
+}

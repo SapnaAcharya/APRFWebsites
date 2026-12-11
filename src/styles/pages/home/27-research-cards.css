@@ -1,0 +1,157 @@
+/* Research domains as white cards (ResearchDomains.tsx) */
+
+/* ---------- Research domains as white cards (ResearchDomains.tsx) ---------- */
+.home-page .research-domains {
+  padding: 72px 0;
+  border-top: 1px solid var(--aprf-border);
+  background: #fff;
+}
+
+.dc-grid {
+  list-style: none;
+  margin: 44px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.dc-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid var(--aprf-border);
+  border-top: 3px solid var(--tone);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(11, 41, 30, .06);
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+}
+
+.dc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 44px rgba(11, 41, 30, .12);
+}
+
+.dc-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #eef2ef;
+}
+
+.dc-photo img {
+  object-fit: cover;
+  transition: transform .8s cubic-bezier(.22, 1, .36, 1);
+}
+
+.dc-card:hover .dc-photo img { transform: scale(1.05); }
+
+.dc-number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--tone);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .14em;
+}
+
+.dc-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 24px;
+}
+
+.dc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dc-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone) 8%, #fff);
+  color: var(--tone);
+}
+
+.dc-category {
+  color: var(--aprf-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.dc-card h3 {
+  margin: 0 0 10px;
+  color: #0b291e;
+  font-family: var(--font-playfair), serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.dc-card p {
+  margin: 0 0 18px;
+  color: #4b5a52;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.dc-topics {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.dc-topics li {
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 5%, #fff);
+  color: #0b291e;
+  font-size: 12.5px;
+}
+
+.dc-link {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  color: var(--tone);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dc-link:hover { color: #0b291e; }
+
+.dc-link:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1000px) {
+  .dc-grid { grid-template-columns: 1fr; max-width: 560px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dc-card, .dc-photo img { transition: none; }
+  .dc-card:hover { transform: none; }
+  .dc-card:hover .dc-photo img { transform: none; }
+}

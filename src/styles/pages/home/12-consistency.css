@@ -1,0 +1,61 @@
+/* Consistency pass: shared heading, label and column styles */
+
+/* =====================================================================
+   CONSISTENCY PASS — one shared look for every homepage section
+   (scoped to .home-page; other pages are unaffected)
+   ===================================================================== */
+
+/* 1. One heading style for every section title
+      (was 46 / 48 / 52 / 57 / 58px in three different weights) */
+.home-page .section-heading,
+.home-page .research-domains-heading h2,
+.home-page .vm-section h2,
+.home-page .ps-left h2 {
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.5px;
+}
+
+/* 2. One label style (research label was 10px, the rest 12px) */
+.home-page .research-domains-label {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+/* 3. One section rhythm (was a mix of 100px and 110px) */
+.home-page .research-domains {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+/* 4. Align every section to the same content column as the logo/hero
+      (Pillars and Vision & Mission were stretching to the screen edge) */
+.home-page .ps-grid,
+.home-page .vm-grid {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Pillars progress line sits just left of the column, clear of the steps */
+.home-page .ps-progress {
+  left: max(8px, calc((100% - min(1180px, 100% - 48px)) / 2 - 28px));
+}
+
+/* 5. One corner radius for all cards */
+.home-page .hero-flow,
+.home-page .ds-card,
+.home-page .vm-card {
+  border-radius: 10px;
+}
+
+/* 6. Even spacing between paragraphs in the About text */
+.home-page .about-content .section-description {
+  margin: 0 0 14px;
+}
+
+/* 7. Small white text on green uses the readable green (5.4:1) */
+.home-page .about-image-index {
+  background: var(--aprf-green-ink);
+}

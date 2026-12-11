@@ -1,0 +1,12 @@
+/* Performance and accessibility */
+
+/* =====================================================================
+   PHASE D: performance and accessibility
+   ===================================================================== */
+
+/* Compressed hero photo (2.5 MB PNG → 140 KB WebP); the original PNG is
+   kept for any other page that still uses it. Preloaded in page.tsx. */
+.home-page .hero-image { background-image: url("/images/hero/hero.webp"); }
+
+/* Contrast: caption inside the green APRF pill (was 4.38:1) */
+.ag-hub small { opacity: 1; color: #fff; }

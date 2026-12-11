@@ -1,0 +1,17 @@
+/* One visual system: icon stroke widths */
+
+/* =====================================================================
+   PHASE A: one visual system
+   ===================================================================== */
+
+/* One icon line weight: every homepage icon renders at about 1.5px,
+   whatever its size or drawing grid (stroke = 1.5px × grid ÷ drawn size). */
+.home-page .vm-icon svg { stroke-width: 3.1; }               /* 31px of 64 */
+.home-page .vm-icon.is-small svg { stroke-width: 4.2; }      /* 22px of 64 */
+.home-page .vm-node-icon { stroke-width: 3.4; }              /* 28px of 64 */
+.home-page .hw-icon svg { stroke-width: 2.25; }              /* 32px of 48 */
+.home-page .hw-icon { border-width: 1px; }
+
+/* =====================================================================
+   PHASE B
+   ===================================================================== */

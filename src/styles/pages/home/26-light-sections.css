@@ -1,0 +1,160 @@
+/* Light sections: green only in the hero and footer */
+
+/* =====================================================================
+   LIGHT MIDDLE SECTIONS
+   Green backgrounds are kept for the hero and the footer only. Every
+   section in between uses the same light layout as the rest of the site:
+   white background, dark text, green only for small accents.
+   ===================================================================== */
+
+/* ---------- Our Foundation (PillarsScroll.tsx) ---------- */
+.home-page .ps-section {
+  background: #fff;
+  color: var(--aprf-dark);
+  border-top: 1px solid var(--aprf-border);
+}
+.home-page .ps-sticky { background: #fff; }
+.home-page .ps-left h2 { color: #0b291e; }
+.home-page .ps-steps li { color: rgba(11, 41, 30, .35); }
+.home-page .ps-steps li.is-active { color: #0b291e; }
+.home-page .ps-steps li.is-active span { color: var(--aprf-green-ink); }
+.home-page .ps-progress { background: var(--aprf-border); }
+.home-page .ps-progress-bar { background: var(--aprf-green-ink); }
+.home-page .ps-panel h3 { color: #0b291e; }
+.home-page .ps-panel p { color: #4b5a52; }
+
+.home-page .ps-left .section-label,
+.home-page .cs .section-label { color: var(--aprf-green-ink); }
+.home-page .ps-left .section-label::before,
+.home-page .cs .section-label::before { background: var(--aprf-green-ink); }
+
+/* The tree, drawn in green on white */
+.home-page .pt-ground { stroke: rgba(11, 41, 30, .22); }
+.home-page .pt-root { stroke: #4fb27a; }
+.home-page .pt-trunk,
+.home-page .pt-branch { stroke: var(--aprf-green-ink); }
+.home-page .pt-dot { fill: var(--aprf-green-ink); }
+.home-page .pt-leaf {
+  fill: rgba(57, 201, 121, .16);
+  stroke: rgba(11, 122, 62, .55);
+}
+.home-page .pt-label circle { fill: var(--aprf-green-ink); }
+.home-page .pt-leader { stroke: rgba(11, 122, 62, .5); }
+.home-page .pt-label text { fill: #0b291e; }
+.home-page .pt-part-name { color: var(--aprf-green-ink); }
+
+/* ---------- Research domains photo story (ResearchDomains.tsx) ----------
+   The photos stay; the green tint over them is replaced by a light neutral
+   shade, and the cards become white cards like the rest of the site. */
+.home-page .ds-sticky { background: #fff; }
+.home-page .ds-overlay {
+  background: linear-gradient(90deg, rgba(0, 0, 0, .28) 0%, rgba(0, 0, 0, .08) 55%, rgba(0, 0, 0, 0) 100%);
+}
+.home-page .ds-index span { text-shadow: 0 1px 8px rgba(0, 0, 0, .45); color: rgba(255, 255, 255, .7); }
+
+.home-page .ds-card {
+  background: rgba(255, 255, 255, .97);
+  border: 1px solid var(--aprf-border);
+  border-top: 3px solid var(--aprf-green-ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .18);
+  backdrop-filter: none;
+  color: var(--aprf-dark);
+}
+.home-page .ds-card h3 { color: #0b291e; }
+.home-page .ds-card p { color: #4b5a52; }
+.home-page .ds-card-category { color: var(--aprf-muted); }
+.home-page .ds-card-topics span {
+  color: #0b291e;
+  border-color: var(--aprf-border);
+  background: #f7faf8;
+}
+.home-page .ds-more summary { color: var(--aprf-green-ink); }
+.home-page .ds-more summary:focus-visible { outline-color: var(--aprf-green-ink); }
+
+.home-page .ds-card[class*="tone-"] { border-top-color: var(--tone); }
+.home-page .ds-card[class*="tone-"] .ds-card-number,
+.home-page .ds-card[class*="tone-"] .ds-card-link { color: var(--tone); }
+.home-page .ds-card[class*="tone-"] .ds-card-icon {
+  color: var(--tone);
+  border-color: color-mix(in srgb, var(--tone) 40%, transparent);
+  background: color-mix(in srgb, var(--tone) 8%, #fff);
+}
+.home-page .ds-card[class*="tone-"] .ds-card-topics span {
+  border-color: color-mix(in srgb, var(--tone) 25%, transparent);
+  background: color-mix(in srgb, var(--tone) 6%, #fff);
+}
+.home-page .ds-card[class*="tone-"] .ds-card-link:hover { color: #0b291e; }
+
+@media (max-width: 900px) {
+  .home-page .ds-overlay { background: rgba(0, 0, 0, .18); }
+}
+
+/* ---------- Vision & Mission (VisionMission.tsx) ---------- */
+.home-page .vm-section {
+  background: #fff;
+  border-top: 1px solid var(--aprf-border);
+}
+
+/* ---------- Collaborate with APRF (CtaStory.tsx + CollabPicker.tsx) ---------- */
+.home-page .cs {
+  background: #fff;
+  color: var(--aprf-dark);
+  border-top: 1px solid var(--aprf-border);
+}
+.home-page .cta-ridges { stroke: rgba(11, 122, 62, .09); }
+.home-page .cta-ridges g:last-child path { stroke: rgba(11, 122, 62, .15); }
+.home-page .cn-statements { color: #0b291e; }
+.home-page .cn-statement em { color: var(--aprf-green-ink); }
+.home-page .cn-intro { color: #4b5a52; }
+
+.home-page .cp {
+  background: #fff;
+  border: 1px solid var(--aprf-border);
+  box-shadow: 0 20px 50px rgba(11, 41, 30, .08);
+  backdrop-filter: none;
+}
+.home-page .cp-ask { color: var(--aprf-green-ink); }
+.home-page .cp-tab {
+  background: #f7faf8;
+  border-color: var(--aprf-border);
+  color: #4b5a52;
+}
+.home-page .cp-tab:hover { color: #0b291e; border-color: rgba(11, 122, 62, .4); }
+.home-page .cp-tab.is-active {
+  background: rgba(11, 122, 62, .07);
+  border-color: var(--aprf-green-ink);
+  color: #0b291e;
+}
+.home-page .cp-tab:focus-visible { outline-color: var(--aprf-green-ink); }
+.home-page .cp-tab-icon { background: rgba(11, 122, 62, .08); color: var(--aprf-green-ink); }
+.home-page .cp-tab.is-active .cp-tab-icon { background: var(--aprf-green-ink); color: #fff; }
+.home-page .cp-timer { background: var(--aprf-green-ink); }
+
+.home-page .cp-track { stroke: rgba(11, 122, 62, .25); }
+.home-page .cp-line { stroke: var(--aprf-green-ink); }
+.home-page .cp-traveller { fill: var(--aprf-green-ink); filter: drop-shadow(0 0 6px rgba(11, 122, 62, .45)); }
+.home-page .cp-ripple { stroke: var(--aprf-green-ink); }
+.home-page .cp-halo,
+.home-page .cp-hub-halo { fill: rgba(11, 122, 62, .1); }
+.home-page .cp-you { fill: var(--aprf-green-ink); }
+.home-page .cp-you-text { fill: #fff; }
+.home-page .cp-chip { fill: #fff; stroke: var(--aprf-green-ink); }
+.home-page .cp-chip-icon { color: var(--aprf-green-ink); }
+.home-page .cp-hub { fill: var(--aprf-green-ink); stroke: var(--aprf-green-ink); }
+.home-page .cp-out { fill: var(--aprf-green-ink); stroke: var(--aprf-green-ink); }
+.home-page .cp-out-tick { stroke: #fff; }
+.home-page .cp-out-text { fill: #0b291e; }
+.home-page .cp-panel p { color: #4b5a52; }
+
+/* Vision & Mission mountain: a light mountain instead of a dark green block */
+.home-page .vm-ridge { fill: #eef4f0; }
+.home-page .vm-peak { stroke: rgba(11, 122, 62, .22); stroke-width: 1.2; }
+.home-page .vm-snow { fill: #fff; stroke: rgba(11, 122, 62, .18); }
+.home-page .vm-trail-ghost { stroke: rgba(11, 122, 62, .3); }
+.home-page .vm-trail { stroke: var(--aprf-green-ink); filter: none; }
+.home-page .vm-node { fill: #fff; stroke: rgba(11, 122, 62, .45); }
+.home-page .vm-node-icon { color: rgba(11, 122, 62, .6); }
+.home-page .vm-milestone.is-on .vm-node { fill: var(--aprf-green-ink); stroke: var(--aprf-green-ink); }
+.home-page .vm-milestone.is-on .vm-node-icon { color: #fff; }
+.home-page .vm-node-label { fill: #0b291e; stroke: #fff; }
+.home-page .vm-flag-pole { stroke: #0b291e; }

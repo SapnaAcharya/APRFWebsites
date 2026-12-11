@@ -1,0 +1,20 @@
+/* Vision & Mission: full-bleed background (legacy, unused) */
+
+/* ---------- Vision & Mission full-bleed background ---------- */
+
+.home-identity {
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(8, 32, 23, .86), rgba(8, 32, 23, .78)),
+    url("/images/hero/hero.webp") center / cover fixed no-repeat;
+}
+
+.home-identity-card {
+  background: rgba(255, 255, 255, .96);
+}
+
+@media (max-width: 900px) {
+  .home-identity {
+    background-attachment: scroll;
+  }
+}

@@ -1,0 +1,106 @@
+/* Colour system (homepage tokens in use) */
+
+/* =====================================================================
+   COLOUR SYSTEM — homepage only (scoped to <main class="home-page">)
+   Tokens are defined in :root in globals.css. Other pages are unaffected.
+   ===================================================================== */
+
+/* 1. Readable green for small text and buttons on light backgrounds
+      (#0b7a3e = 5.4:1 on white; the old #119b50 was 3.6:1) */
+.home-page .section-label,
+.home-page .text-link,
+.home-page .research-domains-label,
+.home-page .home-identity-label,
+.home-page .tr-accent {
+  color: var(--aprf-green-ink);
+}
+
+.home-page .section-label::before,
+.home-page .research-domains-label span {
+  background: var(--aprf-green-ink);
+}
+
+.home-page .primary-button {
+  background: var(--aprf-green-ink);
+}
+
+.home-page .primary-button:hover {
+  background: var(--aprf-dark);
+}
+
+/* ...but on dark sections, labels and accents use the soft mint */
+.home-page .ps-left .section-label,
+.home-page .cs .section-label {
+  color: var(--aprf-mint-soft);
+}
+
+.home-page .ps-left .section-label::before,
+.home-page .cs .section-label::before {
+  background: var(--aprf-mint);
+}
+
+/* 2. Research-domain colour coding
+      Each .tone-* sets --tone (on light bg) and --tone-tint (on dark bg). */
+.home-page .tone-economic {
+  --tone: var(--domain-economic);
+  --tone-tint: var(--domain-economic-tint);
+}
+
+.home-page .tone-social {
+  --tone: var(--domain-social);
+  --tone-tint: var(--domain-social-tint);
+}
+
+.home-page .tone-environmental {
+  --tone: var(--domain-environmental);
+  --tone-tint: var(--domain-environmental-tint);
+}
+
+/* Research story cards (dark glass over photos) */
+.home-page .ds-card[class*="tone-"] {
+  border-top-color: var(--tone-tint);
+}
+
+.home-page .ds-card[class*="tone-"] .ds-card-number,
+.home-page .ds-card[class*="tone-"] .ds-card-link {
+  color: var(--tone-tint);
+}
+
+.home-page .ds-card[class*="tone-"] .ds-card-icon {
+  color: var(--tone-tint);
+  border-color: color-mix(in srgb, var(--tone-tint) 55%, transparent);
+  background: color-mix(in srgb, var(--tone-tint) 12%, transparent);
+}
+
+.home-page .ds-card[class*="tone-"] .ds-card-topics span {
+  border-color: color-mix(in srgb, var(--tone-tint) 40%, transparent);
+}
+
+.home-page .ds-card[class*="tone-"] .ds-card-link:hover {
+  color: #fff;
+}
+
+/* 01 / 02 / 03 index: each number always shows its domain colour */
+.home-page .ds-index span[class*="tone-"] b {
+  color: var(--tone-tint);
+}
+
+.home-page .ds-index span[class*="tone-"].is-active {
+  color: #fff;
+}
+
+.home-page .ds-index span[class*="tone-"]::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--tone-tint);
+  align-self: center;
+  opacity: .45;
+  transition: opacity .4s ease, transform .4s ease;
+}
+
+.home-page .ds-index span[class*="tone-"].is-active::before {
+  opacity: 1;
+  transform: scale(1.4);
+}

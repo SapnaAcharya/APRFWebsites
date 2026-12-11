@@ -1,0 +1,143 @@
+/* Our Foundation: pinned scrollytelling layout (PillarsScroll.tsx) */
+
+/* ---------- Pillars scrollytelling ---------- */
+
+.ps-section {
+  height: 300vh;
+  position: relative;
+  background: var(--aprf-deep);
+  color: #fff;
+}
+
+.ps-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 78% 50%, rgba(17, 155, 80, .22), transparent 55%),
+    linear-gradient(rgba(11, 41, 30, .92), rgba(11, 41, 30, .96)),
+    url("/images/hero/hero.webp") center / cover no-repeat;
+}
+
+.ps-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 60px;
+  align-items: center;
+  width: 100%;
+}
+
+.ps-left h2 {
+  margin: 14px 0 34px;
+  color: #fff;
+  font-size: clamp(36px, 4.4vw, 58px);
+  line-height: 1.1;
+}
+
+.ps-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.ps-steps li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-playfair), serif;
+  font-size: 22px;
+  color: rgba(255, 255, 255, .35);
+  transition: color .4s ease, transform .4s ease;
+}
+
+.ps-steps li span {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  letter-spacing: .16em;
+}
+
+.ps-steps li.is-active {
+  color: #fff;
+  transform: translateX(10px);
+}
+
+.ps-steps li.is-active span {
+  color: #39c979;
+}
+
+.ps-progress {
+  position: absolute;
+  left: max(20px, calc((100vw - 1200px) / 2 - 24px));
+  top: 18%;
+  bottom: 18%;
+  width: 2px;
+  background: rgba(255, 255, 255, .12);
+}
+
+.ps-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: #39c979;
+  transform-origin: top;
+}
+
+.ps-stage {
+  position: relative;
+  min-height: 420px;
+  display: grid;
+  place-items: center;
+}
+
+.ps-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 40px;
+  opacity: 0;
+  transform: translateY(40px) scale(.96);
+  transition: opacity .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+  pointer-events: none;
+}
+
+.ps-panel.is-active {
+  opacity: 1;
+  transform: none;
+}
+
+.ps-panel h3 {
+  margin: 0 0 14px;
+  font-size: clamp(32px, 3.6vw, 46px);
+  color: #fff;
+}
+
+.ps-panel p {
+  margin: 0;
+  max-width: 440px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, .82);
+}
+
+/* Simple stacked layout on small screens / reduced motion */
+@media (max-width: 900px), (prefers-reduced-motion: reduce) {
+  .ps-section { height: auto; }
+  .ps-sticky { position: static; height: auto; padding: 70px 0; }
+  .ps-grid { grid-template-columns: 1fr; gap: 36px; }
+  .ps-steps, .ps-progress { display: none; }
+  .ps-stage { min-height: 0; display: grid; gap: 28px; }
+  .ps-panel {
+    position: static;
+    opacity: 1;
+    transform: none;
+    padding: 0;
+  }
+}

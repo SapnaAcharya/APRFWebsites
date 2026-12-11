@@ -1,0 +1,187 @@
+/* Research domains: pinned photo story (legacy, replaced by cards) */
+
+/* ---------- Research domains: pinned-photo story (ResearchDomains.tsx) ---------- */
+
+/* overflow: hidden on the section would stop position: sticky from working */
+.research-domains.has-story {
+  overflow: visible;
+  overflow-x: clip;
+}
+
+.ds {
+  position: relative;
+  margin-top: 70px;
+}
+
+.ds-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--aprf-deep);
+}
+
+.ds-images {
+  position: absolute;
+  inset: 0;
+}
+
+.ds-image {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.ds-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(8, 32, 23, .9) 0%, rgba(8, 32, 23, .55) 50%, rgba(8, 32, 23, .25) 100%);
+}
+
+/* 01 / 02 / 03 index on the right */
+.ds-index {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.ds-index span {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-playfair), serif;
+  font-size: 20px;
+  color: rgba(255, 255, 255, .35);
+  transition: color .5s ease, transform .5s ease;
+}
+
+.ds-index span b {
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .16em;
+}
+
+.ds-index span.is-active {
+  color: #fff;
+  transform: translateX(-10px);
+}
+
+.ds-index span.is-active b {
+  color: #71d49b;
+}
+
+/* Text steps scroll over the pinned photos */
+.ds-steps {
+  position: relative;
+  margin-top: -100vh;
+}
+
+.ds-step {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 12vh 0;
+}
+
+.ds-card {
+  max-width: 520px;
+  padding: 36px 34px 32px;
+  background: rgba(8, 32, 23, .72);
+  border: 1px solid rgba(113, 212, 155, .22);
+  border-top: 3px solid #39c979;
+  border-radius: 6px;
+  backdrop-filter: blur(6px);
+  color: #fff;
+}
+
+.ds-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.ds-card-number {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: #71d49b;
+}
+
+.ds-card-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(113, 212, 155, .45);
+  color: #71d49b;
+}
+
+.ds-card-category {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .6);
+}
+
+.ds-card h3 {
+  margin: 10px 0 14px;
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(28px, 3vw, 38px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #fff;
+}
+
+.ds-card p {
+  margin: 0 0 22px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, .82);
+}
+
+.ds-card-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+
+.ds-card-topics span {
+  padding: 6px 12px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .85);
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+}
+
+.ds-card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #71d49b;
+  text-decoration: none;
+}
+
+.ds-card-link:hover {
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .ds-index { display: none; }
+  .ds-overlay { background: rgba(8, 32, 23, .6); }
+  .ds-step { padding: 10vh 0; }
+  .ds-card { padding: 28px 24px; }
+}

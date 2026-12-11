@@ -1,0 +1,19 @@
+/* Hero heading: line by line (HeroHeading.tsx) */
+
+/* =====================================================================
+   TEXT SCROLLYTELLING
+   ===================================================================== */
+
+/* ---------- Hero heading: line-by-line (HeroHeading.tsx) ---------- */
+
+.hh-line {
+  display: block;
+  overflow: hidden;
+  /* room for descenders inside the mask */
+  padding-bottom: .1em;
+  margin-bottom: -.1em;
+}
+
+.hh-line-inner {
+  display: inline-block;
+}

@@ -166,15 +166,21 @@ function Tree({
       aria-label="A tree: Evidence is the roots, Innovation the trunk and branches, Sustainability the canopy."
     >
       <defs>
-        <linearGradient id="pt-soil" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#39c979" stopOpacity=".14" />
+        {/* Soft soil that fades out at the edges (no hard box) */}
+        <radialGradient id="pt-soil" cx="0.5" cy="0" r="0.75">
+          <stop offset="0" stopColor="#39c979" stopOpacity=".16" />
           <stop offset="1" stopColor="#39c979" stopOpacity="0" />
+        </radialGradient>
+        <linearGradient id="pt-ground" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stopColor="#0b7a3e" stopOpacity="0" />
+          <stop offset=".5" stopColor="#0b7a3e" stopOpacity=".35" />
+          <stop offset="1" stopColor="#0b7a3e" stopOpacity="0" />
         </linearGradient>
       </defs>
 
       {/* Soil and ground line */}
-      <rect x="20" y="250" width="410" height="120" fill="url(#pt-soil)" />
-      <path d="M20 250 H 430" className="pt-ground" />
+      <path d="M-30 250 A 200 115 0 0 0 370 250 Z" fill="url(#pt-soil)" />
+      <path d="M-10 250 H 350" className="pt-ground" stroke="url(#pt-ground)" />
 
       {/* 01 Evidence: roots and data points */}
       <g className={partClass(0)}>
@@ -285,11 +291,18 @@ export default function PillarsScroll() {
   return (
     <section className="ps-section" ref={ref}>
       <div className="ps-sticky">
+        {/* Centred section heading (same pattern on every section) */}
+        <header className="container home-head ps-head">
+          <span className="section-label">OUR FOUNDATION</span>
+          <TextReveal
+            as="h2"
+            className="section-heading"
+            text="What guides *our work?*"
+          />
+        </header>
+
         <div className="container ps-grid">
           <div className="ps-left">
-            <span className="section-label">OUR FOUNDATION</span>
-            <TextReveal as="h2" text={"What guides\nour work?"} />
-
             <ol className="ps-steps">
               {pillars.map((p, i) => (
                 <li

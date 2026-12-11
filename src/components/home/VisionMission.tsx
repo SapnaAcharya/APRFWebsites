@@ -213,9 +213,10 @@ function Climb() {
 
   const trail = useTransform(scrollYProgress, [0.05, 0.7], [0, 1]);
   const flagY = useTransform(scrollYProgress, [SUMMIT_AT, SUMMIT_AT + 0.06], [14, 0]);
-  const ring1 = useTransform(scrollYProgress, [0.78, 0.98], [0, 150]);
-  const ring2 = useTransform(scrollYProgress, [0.82, 1], [0, 270]);
-  const ring3 = useTransform(scrollYProgress, [0.86, 1], [0, 400]);
+  // Kept inside the pinned box so no ring is cut off at its edges
+  const ring1 = useTransform(scrollYProgress, [0.78, 0.98], [0, 110]);
+  const ring2 = useTransform(scrollYProgress, [0.82, 1], [0, 170]);
+  const ring3 = useTransform(scrollYProgress, [0.86, 1], [0, 230]);
   const ringOpacity = useTransform(scrollYProgress, [0.76, 0.8], [0, 1]);
 
   const missionActive = !reached(SUMMIT_AT);
@@ -223,12 +224,17 @@ function Climb() {
   return (
     <div className="vm-climb" ref={ref}>
       <div className="vm-sticky">
+        {/* Centred section heading (same pattern on every section) */}
+        <header className="container home-head vm-head">
+          <span className="section-label">VISION &amp; MISSION</span>
+          <h2 className="section-heading">
+            From mission <span className="green-text">to vision.</span>
+          </h2>
+        </header>
+
         <div className="container vm-grid">
           {/* Official statements; the active one is highlighted */}
           <div className="vm-text">
-            <span className="section-label">VISION &amp; MISSION</span>
-            <h2>From mission to vision.</h2>
-
             <div className={`vm-statement${missionActive ? " is-active" : ""}`}>
               <StatementBody which="mission" />
             </div>
@@ -243,8 +249,8 @@ function Climb() {
             <svg viewBox="0 0 800 540" className="vm-svg">
               <defs>
                 <linearGradient id="vm-peak" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0" stopColor="#1c5a3d" />
-                  <stop offset="1" stopColor="#0d3323" />
+                  <stop offset="0" stopColor="#dfece3" />
+                  <stop offset="1" stopColor="#f5f9f6" />
                 </linearGradient>
               </defs>
 
@@ -329,8 +335,12 @@ export default function VisionMission(): ReactNode {
       </div>
       <div className="vm-mobile">
         <div className="container">
-          <span className="section-label">VISION &amp; MISSION</span>
-          <h2 className="vm-mobile-title">From mission to vision.</h2>
+          <header className="home-head">
+            <span className="section-label">VISION &amp; MISSION</span>
+            <h2 className="section-heading vm-mobile-title">
+              From mission <span className="green-text">to vision.</span>
+            </h2>
+          </header>
           <StatementCards />
         </div>
       </div>

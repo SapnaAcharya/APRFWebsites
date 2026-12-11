@@ -1,0 +1,102 @@
+/* Centred section headings (.home-head) */
+
+/* =====================================================================
+   CENTRED SECTION HEADINGS (.home-head)
+   Every section between the hero and the footer opens with the same
+   centred block: label → heading → optional intro, then its content.
+   ===================================================================== */
+.home-page .home-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 820px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+.home-page .home-head .section-heading,
+.home-page .home-head h2 {
+  max-width: 820px;
+  margin: 14px auto 0;
+}
+.home-page .home-head p {
+  max-width: 620px;
+  margin: 14px auto 0;
+  color: #4b5a52;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+/* About: heading above the photo + text columns */
+.home-page .about-section .home-head { margin-bottom: 40px; }
+.home-page .about-grid { align-items: center; }
+
+/* Research domains: heading, intro and the "three areas → one purpose"
+   graphic stacked in the centre */
+.home-page .research-domains-heading.home-head { max-width: none; margin-bottom: 0; }
+.home-page .research-domains-heading-content {
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  text-align: center;
+}
+.home-page .rd-intro { display: flex; flex-direction: column; align-items: center; }
+.home-page .rd-intro > p { margin: 14px auto 0; max-width: 620px; }
+
+/* Our Foundation: heading on top, steps + tree side by side below */
+.home-page .ps-sticky { flex-direction: column; justify-content: center; }
+.home-page .ps-head { margin-bottom: 18px; }
+.home-page .ps-left { position: relative; padding-left: 28px; }
+.home-page .ps-progress { left: 0; top: 0; bottom: 0; }
+@media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  .home-page .ps-section { --pin-h: min(100vh, 700px); }
+  .home-page .pt-tree { max-height: 330px; }
+  .home-page .pt-panels { min-height: 140px; }
+}
+
+/* Vision & Mission: heading on top, statements + mountain below */
+.home-page .vm-sticky { flex-direction: column; justify-content: center; }
+.home-page .vm-head { margin-bottom: 20px; }
+@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
+  .home-page .vm-climb { --pin-h: min(100vh, 800px); }
+}
+.home-page .vm-mobile .home-head { margin-bottom: 28px; }
+
+/* Collaborate: heading and intro centred, the picker card centred below */
+.home-page .cn-grid {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 8px;
+}
+.home-page .cn-text.home-head { margin-bottom: 24px; }
+.home-page .cn-statements { max-width: none; }
+.home-page .cn-statement { display: inline; }
+.home-page .cn-statement + .cn-statement::before { content: " "; }
+.home-page .cn-visual { width: min(100%, 760px); }
+
+/* Keep each closing statement on one line ("A better future." never splits) */
+.home-page .cn-statement { white-space: nowrap; }
+
+/* Our Foundation: steps sit close to the tree, the pair centred under the heading */
+@media (min-width: 901px) {
+  .home-page .ps-grid {
+    width: min(1000px, calc(100% - 48px));
+    grid-template-columns: minmax(0, .65fr) minmax(0, 1.35fr);
+    gap: 40px;
+  }
+}
+
+/* Statements wrap between each other, never inside one */
+.home-page .cn-statement { display: inline-block; margin: 0 .12em; }
+.home-page .cn-statement + .cn-statement::before { content: none; }
+.home-page .cn-text.home-head .cn-statements { max-width: 820px; }
+
+/* Wider heading block so one-line headings stay on one line */
+.home-page .home-head,
+.home-page .home-head .section-heading,
+.home-page .home-head h2 { max-width: 980px; }
+
+/* About: room for the "APRF / 01" tag that sits above the photo */
+.home-page .about-section .home-head { margin-bottom: 64px; }
+
+/* "How APRF works" label and caption centred like the section headings */
+.home-page .hw-head { justify-content: center; text-align: center; }

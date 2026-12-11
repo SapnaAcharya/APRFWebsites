@@ -1,0 +1,263 @@
+/* Hero: entrance, bottom row, motion & 3D */
+
+/* Home page: Vision & Mission section (prefix: home-) */
+.home-identity {
+  padding: 80px 0;
+  background: var(--aprf-light);
+}
+
+/* ---------- Hero entrance and scroll storytelling ---------- */
+
+@keyframes hero-content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content > * {
+  animation: hero-content-reveal 700ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.hero-content > :nth-child(1) { animation-delay: 80ms; }
+.hero-content > :nth-child(2) { animation-delay: 180ms; }
+.hero-content > :nth-child(3) { animation-delay: 280ms; }
+.hero-content > :nth-child(4) { animation-delay: 380ms; }
+.hero-content > :nth-child(5) { animation-delay: 480ms; }
+
+/* ---------- Hero bottom row: location + scroll cue ---------- */
+.home-page .hero-bottom {
+  align-items: center;
+}
+
+/* "Based in Kathmandu, Nepal" (HeroLocation.tsx) */
+.hl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.hl-map {
+  width: 78px;
+  height: auto;
+  overflow: visible;
+}
+.hl-land {
+  fill: rgba(113, 212, 155, .16);
+  stroke: rgba(113, 212, 155, .7);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.hl-pin {
+  fill: #d9f5e6;
+  filter: drop-shadow(0 0 30px rgba(113, 212, 155, .9));
+}
+.hl-ping {
+  fill: none;
+  stroke: #71d49b;
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+}
+.hl-text {
+  display: grid;
+  gap: 2px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+.hl-text small {
+  color: #71d49b;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+/* "Scroll to explore": a dot slides down a short track, forever */
+.hero-scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #d2e2d6;
+  font: inherit;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.hero-scroll-link:hover {
+  color: #fff;
+}
+
+.hero-scroll-link:focus-visible {
+  outline: 2px solid #71d49b;
+  outline-offset: 5px;
+}
+
+.hero-scroll-track {
+  position: relative;
+  width: 2px;
+  height: 34px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .22);
+  overflow: hidden;
+}
+.hero-scroll-dot {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 12px;
+  border-radius: 2px;
+  background: #71d49b;
+}
+
+#research-domains {
+  scroll-margin-top: 96px;
+}
+
+/* Slow zoom on the hero photo (inner layer of HeroParallax.tsx) */
+.home-page .hero-image { overflow: hidden; }
+.hero-kb {
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center 48%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hl-ping { animation: hl-ping 2.6s ease-out infinite; }
+  .hero-scroll-dot { animation: hero-scroll-slide 2s cubic-bezier(.65, 0, .35, 1) infinite; }
+  .hero-kb { animation: hero-kb 24s ease-out both; }
+}
+
+@keyframes hl-ping {
+  0% { transform: scale(.5); opacity: .9; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+@keyframes hero-scroll-slide {
+  0% { transform: translateY(-12px); }
+  100% { transform: translateY(34px); }
+}
+
+@keyframes hero-kb {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content > * {
+    animation: none;
+  }
+
+  .hero-scroll-link {
+    transition: none;
+  }
+}
+
+.home-identity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.home-identity-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 36px;
+  background: #fff;
+  border: 1px solid var(--aprf-border);
+  border-top: 3px solid var(--aprf-green);
+  border-radius: 6px;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.home-identity-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 40px rgba(18, 60, 43, .10);
+}
+
+.home-identity-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+  color: var(--aprf-green);
+}
+
+.home-identity-card h3 {
+  margin: 0;
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  line-height: 1.35;
+  color: var(--aprf-dark);
+}
+
+/* Accent words in ScrollWords (marked with *asterisks* in page.tsx) */
+.home-identity-card h3 .is-accent {
+  color: var(--aprf-green);
+}
+
+.home-identity-card .text-link {
+  margin-top: auto;
+}
+
+@media (max-width: 800px) {
+  .home-identity {
+    padding: 56px 0;
+  }
+
+  .home-identity-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-identity-card {
+    padding: 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-identity-card {
+    transition: none;
+  }
+
+  .home-identity-card:hover {
+    transform: none;
+  }
+}
+
+/* ---------- Motion & 3D ---------- */
+
+.tilt-scene {
+  perspective: 1100px;
+}
+
+.tilt-scene .about-visual > img {
+  box-shadow: 0 30px 60px rgba(8, 32, 23, 0.28);
+}
+
+.tilt-scene .about-image-caption {
+  transform: translateZ(60px);
+  box-shadow: 0 18px 40px rgba(8, 32, 23, 0.35);
+}
+
+.tilt-scene .about-image-index {
+  transform: translateZ(40px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-scene .about-image-caption,
+  .tilt-scene .about-image-index {
+    transform: none;
+  }
+}

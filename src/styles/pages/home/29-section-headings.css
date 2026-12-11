@@ -1,0 +1,35 @@
+/* Section headings: label + heading pattern */
+
+/* =====================================================================
+   SECTION HEADINGS: one pattern, as on the policy research and projects
+   pages. Green label → serif heading (dark, ending in a green phrase) →
+   optional grey intro text.
+   ===================================================================== */
+.home-page .section-label { margin: 0; }
+
+.home-page .section-heading,
+.home-page .research-domains-heading h2,
+.home-page .cn-statements {
+  max-width: 700px;
+  margin: 14px 0 18px;
+  color: #0b291e;
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(32px, 3.6vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+/* The green phrase: same colour and style everywhere */
+.home-page .section-heading .green-text,
+.home-page .section-heading .tr-accent,
+.home-page .cn-statement em {
+  color: var(--aprf-green-ink);
+  font-style: normal;
+  font-weight: 500;
+}
+
+/* Keep a little more room where a list or steps follow the heading */
+.home-page .ps-left .section-heading { margin-bottom: 26px; }
+.home-page .vm-section .section-heading { margin-bottom: 22px; }
+.home-page .cn-statements { margin-bottom: 20px; }

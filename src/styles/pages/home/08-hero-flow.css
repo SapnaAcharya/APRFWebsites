@@ -1,0 +1,168 @@
+/* Hero: "From evidence to impact" card (HeroFlow.tsx) */
+
+/* =====================================================================
+   HERO: "From evidence to impact" flow (HeroFlow.tsx)
+   The hero text and the flow card sit in a two-column grid; the bottom
+   bar spans both. On tablets/phones everything stacks.
+   ===================================================================== */
+
+@media (min-width: 1000px) {
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+    grid-template-areas:
+      "eyebrow flow"
+      "title   flow"
+      "text    flow"
+      "actions flow"
+      "bottom  bottom";
+    column-gap: 56px;
+    align-items: start;
+  }
+
+  .hero-content > .hero-eyebrow { grid-area: eyebrow; }
+  .hero-content > h1 { grid-area: title; }
+  .hero-content > p { grid-area: text; }
+  .hero-content > .hero-actions { grid-area: actions; }
+  .hero-content > .hero-bottom { grid-area: bottom; }
+  .hero-content > .hero-flow { grid-area: flow; align-self: center; }
+}
+
+.hero-flow {
+  margin: 0;
+  padding: 24px 24px 26px;
+  background: rgba(8, 32, 23, .62);
+  border: 1px solid rgba(113, 212, 155, .25);
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 30px 60px rgba(0, 0, 0, .25);
+}
+
+.hf-label {
+  margin-bottom: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: #71d49b;
+  text-align: center;
+}
+
+.hf-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.hf-item {
+  position: relative;
+}
+
+.hf-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+}
+
+.hf-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: rgba(57, 201, 121, .1);
+  border: 1px solid rgba(113, 212, 155, .45);
+}
+
+.hf-icon svg {
+  width: 50px;
+  height: 50px;
+  fill: none;
+  stroke: #71d49b;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hf-stage strong {
+  font-family: var(--font-playfair), serif;
+  font-size: 20px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.hf-stage span {
+  max-width: 120px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .72);
+}
+
+/* Arrow between two stages: sits between the icon circles */
+.hf-link {
+  position: absolute;
+  top: 42px;
+  left: calc(50% + 50px);
+  width: calc(100% - 100px);
+  height: 2px;
+}
+
+.hf-link-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(113, 212, 155, .3), rgba(113, 212, 155, .9));
+  transform-origin: left;
+}
+
+/* arrow head */
+.hf-link::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  border-left: 7px solid #71d49b;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* glowing dot travelling along the arrow, forever */
+.hf-dot {
+  position: absolute;
+  top: -3px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #d9f5e6;
+  box-shadow: 0 0 10px 2px rgba(113, 212, 155, .9);
+  opacity: 0;
+  animation: hf-travel 2.4s ease-in-out infinite both;
+}
+
+@keyframes hf-travel {
+  0% { left: 0; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { left: calc(100% - 8px); opacity: 0; }
+}
+
+/* Tablet / phone: card goes under the buttons, smaller icons */
+@media (max-width: 999px) {
+  .hero-flow {
+    margin-top: 28px;
+    max-width: 520px;
+    padding: 18px 14px 20px;
+  }
+
+  .hf-icon { width: 64px; height: 64px; }
+  .hf-icon svg { width: 38px; height: 38px; }
+  .hf-link { top: 32px; left: calc(50% + 40px); width: calc(100% - 80px); }
+  .hf-stage strong { font-size: 17px; }
+  .hf-stage span { font-size: 11px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-dot { display: none; }
+}

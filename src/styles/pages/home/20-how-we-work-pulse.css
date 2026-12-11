@@ -1,0 +1,51 @@
+/* How APRF works: caption and travelling pulse */
+
+/* ---------- How APRF works: caption and travelling pulse ---------- */
+.hw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  margin-bottom: 30px;
+}
+
+.hw-head .hw-label { margin: 0; }
+
+.hw-caption {
+  color: #4b5a52;
+  font-family: var(--font-playfair), serif;
+  font-size: 17px;
+  font-style: italic;
+}
+
+.hw-pulse {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--aprf-mint);
+  box-shadow: 0 0 0 4px rgba(57, 201, 121, .25);
+  animation: hw-travel 3.6s cubic-bezier(.45, 0, .55, 1) 1.6s infinite both;
+}
+
+@keyframes hw-travel {
+  0% { left: 0; opacity: 0; }
+  10%, 85% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@media (max-width: 760px) {
+  .hw-pulse {
+    top: 0;
+    left: 50%;
+    animation-name: hw-travel-down;
+  }
+  @keyframes hw-travel-down {
+    0% { top: 0; opacity: 0; }
+    10%, 85% { opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+}

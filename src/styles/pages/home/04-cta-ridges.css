@@ -1,0 +1,25 @@
+/* Collaborate: ridge lines (RidgeLines.tsx) */
+
+/* ---------- CTA ridge lines (RidgeLines.tsx) ---------- */
+
+.cta-ridges {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 70%;
+  pointer-events: none;
+  fill: none;
+  stroke: rgba(113, 212, 155, .16);
+  stroke-width: 1.2;
+}
+
+.cta-ridges svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cta-ridges g:last-child path {
+  stroke: rgba(113, 212, 155, .26);
+}
