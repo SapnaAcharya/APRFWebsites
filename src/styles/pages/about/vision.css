@@ -1,0 +1,410 @@
+/* About: vision section */
+
+/* =========================================
+   ABOUT US - VISION SECTION
+========================================= */
+
+.vision-section {
+  position: relative;
+  isolation: isolate;
+  padding: 100px 0 85px;
+  overflow: hidden;
+  background: #f3f7f5;
+}
+
+.vision-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("/images/hero/about/intro.jpg");
+  background-position: center;
+  background-size: cover;
+  opacity: 0.13;
+}
+
+.vision-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(248, 251, 249, 0.95),
+    rgba(239, 246, 242, 0.92)
+  );
+}
+
+.vision-container {
+  position: relative;
+}
+
+/* Heading */
+
+.vision-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.vision-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: var(--aprf-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vision-eyebrow span {
+  width: 45px;
+  height: 1px;
+  background: #a6b8ac;
+}
+
+.vision-heading h2 {
+  margin: 15px 0 10px;
+  color: #173b52;
+  font-size: clamp(38px, 4.5vw, 54px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.vision-heading h2 em {
+  color: #922c55;
+  font-weight: 500;
+}
+
+.vision-heading > p {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Main vision panel */
+
+.vision-main {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.83);
+  box-shadow: 0 18px 55px rgba(25, 59, 72, 0.09);
+  backdrop-filter: blur(12px);
+}
+
+.vision-statement {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 55px 60px;
+}
+
+.vision-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 25px;
+  border-radius: 50%;
+  background: #e7f0fb;
+  color: #2362a0;
+}
+
+.vision-card-label {
+  color: #8e2852;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.vision-statement h3 {
+  max-width: 620px;
+  margin: 15px 0;
+  color: #173b52;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.vision-statement h3 span {
+  color: #8e2852;
+}
+
+.vision-accent-line {
+  width: 55px;
+  height: 3px;
+  margin: 8px 0 15px;
+  border-radius: 5px;
+  background: var(--aprf-green);
+}
+
+.vision-statement > p {
+  max-width: 460px;
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Visual panel */
+
+.vision-visual {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 390px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(12, 55, 81, 0.28),
+      rgba(8, 76, 64, 0.48)
+    ),
+    url("/images/hero/about/intro.jpg")
+    center / cover;
+}
+
+.vision-visual::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    0deg,
+    rgba(7, 35, 49, 0.72),
+    transparent 65%
+  );
+}
+
+.vision-globe {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 115px;
+  height: 115px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: white;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 50px rgba(255, 255, 255, 0.15);
+}
+
+.vision-orbit {
+  position: absolute;
+  z-index: 1;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+}
+
+.vision-orbit-two {
+  width: 330px;
+  height: 330px;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.vision-visual-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 32px;
+  left: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: white;
+}
+
+.vision-visual-caption span {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.vision-visual-caption strong {
+  font-family: "Playfair Display", serif;
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.vision-visual-tag {
+  position: absolute;
+  z-index: 3;
+  top: 25px;
+  right: 25px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.17);
+  color: white;
+  font-size: 11px;
+  backdrop-filter: blur(8px);
+}
+
+/* Vision impact strip */
+
+.vision-impact {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  align-items: center;
+  gap: 25px;
+  margin-top: 30px;
+  padding: 28px 35px;
+  border: 1px solid #e4ebe6;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 30px rgba(25, 59, 72, 0.05);
+}
+
+.vision-impact-heading {
+  padding-right: 20px;
+  border-right: 1px solid #e2eae5;
+}
+
+.vision-impact-heading span {
+  color: var(--aprf-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.vision-impact-heading h3 {
+  margin: 8px 0 0;
+  color: #173b52;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.vision-impact-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.vision-impact-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.vision-impact-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  border-radius: 50%;
+  background: #eaf2fb;
+  color: #2865a2;
+}
+
+.vision-impact-item:nth-child(2) .vision-impact-icon {
+  background: #f9eaf2;
+  color: #9a3264;
+}
+
+.vision-impact-item:nth-child(3) .vision-impact-icon {
+  background: #e9f5ed;
+  color: #16804d;
+}
+
+.vision-impact-item h4 {
+  margin: 0 0 5px;
+  color: #193d50;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.vision-impact-item p {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .vision-main {
+    grid-template-columns: 1fr 0.8fr;
+  }
+
+  .vision-statement {
+    padding: 35px;
+  }
+
+  .vision-impact {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-impact-heading {
+    padding: 0 0 15px;
+    border-right: 0;
+    border-bottom: 1px solid #e2eae5;
+  }
+}
+
+@media (max-width: 650px) {
+  .vision-section {
+    padding: 70px 0;
+  }
+
+  .vision-heading {
+    margin-bottom: 35px;
+  }
+
+  .vision-main {
+    grid-template-columns: 1fr;
+  }
+
+  .vision-statement {
+    padding: 30px 25px;
+  }
+
+  .vision-statement h3 {
+    font-size: 27px;
+  }
+
+  .vision-visual {
+    min-height: 280px;
+  }
+
+  .vision-impact {
+    padding: 24px;
+  }
+
+  .vision-impact-items {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+}
+
+@media (max-width: 420px) {
+  .vision-heading h2 {
+    font-size: 39px;
+  }
+
+  .vision-statement {
+    padding: 25px 20px;
+  }
+
+  .vision-statement h3 {
+    font-size: 24px;
+  }
+
+  .vision-visual-caption {
+    left: 20px;
+    bottom: 22px;
+  }
+}

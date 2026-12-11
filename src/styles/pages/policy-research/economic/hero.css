@@ -1,0 +1,338 @@
+/* Economic policy: hero */
+
+/* =========================================
+   ECONOMIC POLICY HERO
+========================================= */
+
+.economic-hero {
+  position: relative;
+  min-height: 690px;
+  height: min(780px, calc(100vh - 105px));
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: var(--aprf-deep);
+  color: #ffffff;
+}
+
+/* Background image */
+
+.economic-hero-background {
+  position: absolute;
+  inset: 0;
+  background-image: url("/images/policy-research/economic/economic-hero.jpg");
+  background-size: cover;
+  background-position: center 48%;
+  transform: scale(1.02);
+  animation: economicHeroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes economicHeroZoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+/* Image overlay */
+
+.economic-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 34, 24, 0.96) 0%,
+      rgba(7, 34, 24, 0.88) 42%,
+      rgba(7, 34, 24, 0.48) 75%,
+      rgba(7, 34, 24, 0.25) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7, 34, 24, 0.75),
+      transparent 35%
+    );
+}
+
+/* Decorative grid */
+
+.economic-hero-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 85px 85px;
+  mask-image: linear-gradient(90deg, black, transparent 85%);
+}
+
+.economic-hero-glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  right: 4%;
+  top: 15%;
+  border-radius: 50%;
+  background: rgba(17, 155, 80, 0.14);
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* Main container */
+
+.economic-hero-container {
+  position: relative;
+  z-index: 2;
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 75px;
+  padding-bottom: 35px;
+}
+
+/* Breadcrumb */
+
+.economic-hero-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-bottom: 43px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 12px;
+}
+
+.economic-hero-breadcrumb a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.economic-hero-breadcrumb a:hover {
+  color: #8bd9a9;
+}
+
+.economic-hero-breadcrumb .current {
+  color: #8bd9a9;
+}
+
+/* Section label */
+
+.economic-hero-label {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #91ddb0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  margin-bottom: 23px;
+}
+
+.economic-hero-label-line {
+  display: block;
+  width: 32px;
+  height: 2px;
+  background: #36c875;
+}
+
+/* Heading */
+
+.economic-hero-content {
+  max-width: 780px;
+}
+
+.economic-hero-content h1 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(48px, 6.2vw, 78px);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.economic-hero-content h1 span {
+  color: #8bd9a9;
+  font-style: italic;
+}
+
+/* Description */
+
+.economic-hero-description {
+  max-width: 620px;
+  margin: 26px 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+/* Buttons */
+
+.economic-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.economic-hero-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 21px;
+  border: 1px solid #119b50;
+  border-radius: 5px;
+  background: #119b50;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.economic-hero-primary:hover {
+  background: #18b760;
+  transform: translateY(-3px);
+}
+
+.economic-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.economic-hero-secondary:hover {
+  color: #8bd9a9;
+}
+
+/* Bottom information */
+
+.economic-hero-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.economic-hero-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+}
+
+.economic-hero-bottom-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #45d580;
+  box-shadow: 0 0 12px rgba(69, 213, 128, 0.8);
+}
+
+.economic-hero-bottom-right {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .economic-hero {
+    min-height: 650px;
+    height: auto;
+  }
+
+  .economic-hero-container {
+    padding-top: 65px;
+    padding-bottom: 95px;
+  }
+
+  .economic-hero-content {
+    max-width: 680px;
+  }
+
+  .economic-hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(7, 34, 24, 0.95),
+      rgba(7, 34, 24, 0.68)
+    );
+  }
+}
+
+@media (max-width: 600px) {
+  .economic-hero {
+    min-height: 650px;
+  }
+
+  .economic-hero-container {
+    padding-top: 45px;
+    padding-bottom: 110px;
+  }
+
+  .economic-hero-breadcrumb {
+    margin-bottom: 35px;
+    gap: 7px;
+    font-size: 10px;
+  }
+
+  .economic-hero-content h1 {
+    font-size: clamp(42px, 11vw, 58px);
+    letter-spacing: -1.4px;
+  }
+
+  .economic-hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .economic-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .economic-hero-bottom {
+    min-height: 75px;
+    align-items: flex-start;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .economic-hero-bottom-left,
+  .economic-hero-bottom-right {
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .economic-hero-background {
+    animation: none;
+  }
+}

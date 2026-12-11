@@ -1,0 +1,225 @@
+/* Projects: categories */
+
+/* ================================
+   PROJECT CATEGORIES
+================================ */
+
+.project-categories {
+  position: relative;
+  padding: 110px 0;
+  background: #f6f9f6;
+  overflow: hidden;
+}
+
+.project-categories-heading {
+  max-width: 680px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.project-categories-heading .section-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--aprf-green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.project-categories-heading h2 {
+  margin: 0 0 18px;
+  color: var(--aprf-deep);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.project-categories-heading h2 span {
+  color: var(--aprf-green);
+}
+
+.project-categories-heading p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.project-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.project-category-card {
+  position: relative;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 35px;
+  overflow: hidden;
+  border: 1px solid var(--aprf-border);
+  border-radius: 12px;
+  background: #ffffff;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.project-category-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(17, 155, 80, 0.35);
+  box-shadow: 0 18px 45px rgba(18, 60, 43, 0.09);
+}
+
+.project-category-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.project-category-number {
+  color: #a3b1a7;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+}
+
+.project-category-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--aprf-green);
+  background: var(--aprf-light);
+}
+
+.project-category-content {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+  margin-top: 45px;
+}
+
+.project-category-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--aprf-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.project-category-content h3 {
+  margin: 0 0 14px;
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 3vw, 32px);
+  font-weight: 600;
+}
+
+.project-category-content p {
+  max-width: 420px;
+  margin: 0 0 25px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.project-category-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--aprf-green);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.25s ease;
+}
+
+.project-category-link:hover {
+  gap: 16px;
+}
+
+.project-category-decoration {
+  position: absolute;
+  right: -75px;
+  bottom: -110px;
+  width: 250px;
+  height: 250px;
+  border: 1px solid rgba(17, 155, 80, 0.09);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.project-category-decoration::before,
+.project-category-decoration::after {
+  position: absolute;
+  content: "";
+  border: 1px solid rgba(17, 155, 80, 0.08);
+  border-radius: 50%;
+}
+
+.project-category-decoration::before {
+  inset: 25px;
+}
+
+.project-category-decoration::after {
+  inset: 55px;
+}
+
+/* Completed category variation */
+.project-category-card.completed .project-category-icon {
+  color: #ffffff;
+  background: var(--aprf-dark);
+}
+
+.project-category-card.completed .project-category-eyebrow,
+.project-category-card.completed .project-category-link {
+  color: var(--aprf-dark);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .project-categories {
+    padding: 75px 0;
+  }
+
+  .project-categories-heading {
+    margin-bottom: 38px;
+  }
+
+  .project-categories-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .project-category-card {
+    min-height: 300px;
+    padding: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .project-categories-heading h2 {
+    font-size: 32px;
+  }
+
+  .project-category-card {
+    padding: 24px;
+  }
+
+  .project-category-content h3 {
+    font-size: 26px;
+  }
+}

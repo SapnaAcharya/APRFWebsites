@@ -1,0 +1,182 @@
+/* Economic policy: overview */
+
+/* =========================================
+   ECONOMIC POLICY OVERVIEW
+========================================= */
+
+.economic-overview {
+  background: #ffffff;
+  padding-top: 110px;
+  padding-bottom: 110px;
+}
+
+.economic-overview-heading {
+  max-width: 790px;
+  margin-bottom: 65px;
+}
+
+.economic-overview-heading .section-heading {
+  margin-top: 18px;
+  max-width: 740px;
+}
+
+.economic-overview-heading .section-description {
+  max-width: 700px;
+  margin-top: 22px;
+}
+
+.economic-overview-content {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.economic-overview-main {
+  position: sticky;
+  top: 120px;
+  padding: 35px;
+  background: var(--aprf-light);
+  border-radius: 18px;
+  border: 1px solid var(--aprf-border);
+}
+
+.economic-overview-eyebrow {
+  display: inline-block;
+  margin-bottom: 22px;
+  color: var(--aprf-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.economic-overview-main h3 {
+  margin-bottom: 22px;
+  color: var(--aprf-dark);
+  font-family: var(--font-playfair);
+  font-size: clamp(27px, 3vw, 38px);
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.economic-overview-main p {
+  margin-bottom: 17px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.economic-overview-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 15px;
+  color: var(--aprf-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.25s ease, gap 0.25s ease;
+}
+
+.economic-overview-link:hover {
+  color: var(--aprf-green);
+  gap: 18px;
+}
+
+.economic-overview-link span {
+  font-size: 20px;
+}
+
+.economic-overview-themes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.economic-overview-theme {
+  min-height: 230px;
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid var(--aprf-border);
+  border-radius: 15px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.economic-overview-theme:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  min-height: auto;
+}
+
+.economic-overview-theme:hover {
+  transform: translateY(-5px);
+  border-color: rgba(17, 155, 80, 0.4);
+  box-shadow: 0 14px 35px rgba(18, 60, 43, 0.07);
+}
+
+.economic-overview-theme-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+  color: var(--aprf-green);
+}
+
+.economic-overview-theme-top span {
+  color: #9ba99f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.economic-overview-theme h4 {
+  margin-bottom: 12px;
+  color: var(--aprf-dark);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.economic-overview-theme p {
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .economic-overview-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .economic-overview-main {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .economic-overview {
+    padding-top: 75px;
+    padding-bottom: 75px;
+  }
+
+  .economic-overview-heading {
+    margin-bottom: 40px;
+  }
+
+  .economic-overview-themes {
+    grid-template-columns: 1fr;
+  }
+
+  .economic-overview-theme {
+    min-height: auto;
+  }
+
+  .economic-overview-main {
+    padding: 25px;
+  }
+}

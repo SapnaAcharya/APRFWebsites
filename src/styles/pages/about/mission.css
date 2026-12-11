@@ -1,0 +1,460 @@
+/* About: mission section */
+
+/* =========================================
+   ABOUT US - MISSION SECTION
+========================================= */
+
+.mission-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 100px 0 85px;
+  background: #edf4f1;
+}
+
+.mission-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/images/hero/about/intro.jpg") center / cover;
+  opacity: 0.12;
+}
+
+.mission-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 250, 247, 0.96),
+    rgba(235, 244, 238, 0.94)
+  );
+}
+
+.mission-container {
+  position: relative;
+}
+
+/* Heading */
+
+.mission-heading {
+  margin-bottom: 50px;
+  text-align: center;
+}
+
+.mission-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13px;
+  color: var(--aprf-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.mission-eyebrow span {
+  width: 45px;
+  height: 1px;
+  background: #a6b8ac;
+}
+
+.mission-heading h2 {
+  margin: 15px 0 10px;
+  color: #173b52;
+  font-size: clamp(38px, 4.5vw, 54px);
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.mission-heading h2 em {
+  color: #922c55;
+  font-weight: 500;
+}
+
+.mission-heading > p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* Mission feature */
+
+.mission-feature {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  min-height: 390px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.87);
+  box-shadow: 0 18px 55px rgba(25, 59, 72, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.mission-feature-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 55px;
+}
+
+.mission-target-icon {
+  display: grid;
+  place-items: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+  background: #f8eaf0;
+  color: #9a3264;
+}
+
+.mission-card-label {
+  color: #8e2852;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.mission-feature-content h3 {
+  max-width: 610px;
+  margin: 15px 0;
+  color: #173b52;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.mission-feature-content h3 span {
+  color: #8e2852;
+}
+
+.mission-accent-line {
+  width: 55px;
+  height: 3px;
+  margin: 8px 0 15px;
+  border-radius: 5px;
+  background: var(--aprf-green);
+}
+
+.mission-feature-content > p {
+  max-width: 470px;
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.mission-scroll-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+  color: #8e2852;
+  font-size: 12px;
+  font-weight: 700;
+  transition: gap 0.25s ease;
+}
+
+.mission-scroll-link:hover {
+  gap: 13px;
+}
+
+/* Visual panel */
+
+.mission-feature-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 390px;
+  overflow: hidden;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(13, 59, 77, 0.40),
+      rgba(12, 79, 58, 0.48)
+    ),
+    url("/images/hero/about/intro.jpg")
+    center / cover;
+}
+
+.mission-feature-visual::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    0deg,
+    rgba(7, 35, 49, 0.76),
+    transparent 70%
+  );
+}
+
+.mission-visual-symbol {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 120px;
+  height: 120px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.17);
+  color: white;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 45px rgba(255, 255, 255, 0.15);
+}
+
+.mission-visual-ring {
+  position: absolute;
+  z-index: 1;
+  width: 245px;
+  height: 245px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+}
+
+.mission-ring-two {
+  width: 330px;
+  height: 330px;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.mission-visual-caption {
+  position: absolute;
+  z-index: 3;
+  bottom: 30px;
+  left: 30px;
+  color: white;
+}
+
+.mission-visual-caption span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.mission-visual-caption h3 {
+  margin: 9px 0 0;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+/* Three mission commitments */
+
+.mission-principles {
+  margin-top: 55px;
+}
+
+.mission-principles-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.mission-principles-heading span {
+  color: var(--aprf-green);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.mission-principles-heading h3 {
+  margin: 10px 0;
+  color: #173b52;
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.mission-principles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.mission-principle-card {
+  position: relative;
+  min-height: 205px;
+  padding: 26px;
+  overflow: hidden;
+  border: 1px solid #e2ebe5;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.90);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mission-principle-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(25, 59, 72, 0.08);
+}
+
+.mission-principle-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  color: #2163a3;
+}
+
+.mission-principle-top span {
+  color: #89988f;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.mission-innovation .mission-principle-top {
+  color: #a52c64;
+}
+
+.mission-sustainability .mission-principle-top {
+  color: #16804d;
+}
+
+.mission-principle-card h4 {
+  margin: 0 0 9px;
+  color: #193d50;
+  font-family: "DM Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.mission-principle-card > p {
+  max-width: 300px;
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.mission-principle-line {
+  width: 35px;
+  height: 3px;
+  margin-top: 20px;
+  border-radius: 5px;
+  background: #2865a2;
+}
+
+.mission-innovation .mission-principle-line {
+  background: #a52c64;
+}
+
+.mission-sustainability .mission-principle-line {
+  background: #16804d;
+}
+
+/* Bottom statement */
+
+.mission-bottom-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.mission-bottom-message span {
+  width: 65px;
+  height: 1px;
+  background: #a6b8ac;
+}
+
+.mission-bottom-message p {
+  margin: 0;
+  color: #274b48;
+  font-family: "Playfair Display", serif;
+  font-size: 15px;
+  font-style: italic;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .mission-feature {
+    grid-template-columns: 1fr 0.8fr;
+  }
+
+  .mission-feature-content {
+    padding: 35px;
+  }
+
+  .mission-principles-grid {
+    gap: 12px;
+  }
+
+  .mission-principle-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .mission-section {
+    padding: 70px 0;
+  }
+
+  .mission-heading {
+    margin-bottom: 35px;
+  }
+
+  .mission-feature {
+    grid-template-columns: 1fr;
+  }
+
+  .mission-feature-content {
+    padding: 30px 25px;
+  }
+
+  .mission-feature-content h3 {
+    font-size: 27px;
+  }
+
+  .mission-feature-visual {
+    min-height: 280px;
+  }
+
+  .mission-principles {
+    margin-top: 40px;
+  }
+
+  .mission-principles-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .mission-principle-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 420px) {
+  .mission-heading h2 {
+    font-size: 39px;
+  }
+
+  .mission-feature-content {
+    padding: 25px 20px;
+  }
+
+  .mission-feature-content h3 {
+    font-size: 24px;
+  }
+
+  .mission-bottom-message {
+    gap: 9px;
+  }
+
+  .mission-bottom-message span {
+    width: 25px;
+  }
+
+  .mission-bottom-message p {
+    font-size: 12px;
+  }
+}

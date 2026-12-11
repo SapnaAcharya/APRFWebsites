@@ -1,0 +1,164 @@
+/* Contact: introduction */
+
+/* =====================================
+   CONTACT INTRODUCTION
+===================================== */
+
+.contact-introduction {
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.contact-intro-heading {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: end;
+  gap: 70px;
+  margin-bottom: 55px;
+}
+
+.contact-intro-main {
+  max-width: 650px;
+}
+
+.contact-intro-main .section-label {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.contact-intro-main .section-heading {
+  max-width: 650px;
+  margin-bottom: 0;
+  line-height: 1.25;
+}
+
+.contact-intro-description {
+  max-width: 470px;
+  margin: 0 0 5px;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.contact-intro-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.contact-intro-card {
+  position: relative;
+  min-height: 285px;
+  display: flex;
+  flex-direction: column;
+  padding: 30px;
+  border: 1px solid var(--aprf-border);
+  background: #ffffff;
+  transition:
+    transform 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.contact-intro-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(17, 155, 80, 0.4);
+  box-shadow: 0 16px 40px rgba(18, 60, 43, 0.07);
+}
+
+.contact-intro-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 34px;
+}
+
+.contact-intro-number {
+  color: #a0aaa3;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contact-intro-icon {
+  width: 49px;
+  height: 49px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--aprf-green);
+  background: var(--aprf-light);
+  border-radius: 50%;
+}
+
+.contact-intro-card h3 {
+  margin: 0 0 13px;
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.contact-intro-card p {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.contact-intro-card-line {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 25px;
+  color: var(--aprf-green);
+}
+
+.contact-intro-card-line span {
+  width: 34px;
+  height: 1px;
+  background: var(--aprf-green);
+  transition: width 0.3s ease;
+}
+
+.contact-intro-card:hover .contact-intro-card-line span {
+  width: 55px;
+}
+
+/* CONTACT INTRO RESPONSIVE */
+
+@media (max-width: 900px) {
+  .contact-intro-heading {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .contact-intro-description {
+    max-width: 650px;
+  }
+
+  .contact-intro-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-intro-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-intro-card {
+    min-height: 260px;
+    padding: 25px;
+  }
+
+  .contact-intro-heading {
+    margin-bottom: 35px;
+  }
+
+  .contact-intro-card-top {
+    margin-bottom: 25px;
+  }
+}

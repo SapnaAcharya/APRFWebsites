@@ -1,0 +1,563 @@
+/* Publications: landing page */
+
+/* ================================
+   PUBLICATIONS HERO
+================================ */
+
+.publications-hero {
+  position: relative;
+  min-height: 590px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #ffffff;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 36, 25, 0.94) 0%,
+      rgba(7, 36, 25, 0.82) 52%,
+      rgba(7, 36, 25, 0.42) 100%
+    ),
+    url("/images/publications/publications-hero.jpg") center/cover no-repeat,
+    var(--aprf-deep);
+}
+
+.publications-hero-container {
+  position: relative;
+  z-index: 1;
+  padding-top: 85px;
+  padding-bottom: 75px;
+}
+
+.publications-hero-content {
+  max-width: 780px;
+}
+
+.publications-hero-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 42px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+}
+
+.publications-hero-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.publications-hero-breadcrumb a:hover {
+  color: #9ee0b6;
+}
+
+.publications-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 22px;
+  color: #9ee0b6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.publications-hero-content h1 {
+  margin: 0 0 22px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 70px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+
+.publications-hero-content h1 span {
+  display: block;
+  color: #9ee0b6;
+}
+
+.publications-hero-content > p {
+  max-width: 620px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.publications-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 25px;
+  margin-top: 34px;
+}
+
+.publications-hero-actions .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.publications-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.publications-hero-secondary:hover {
+  color: #9ee0b6;
+}
+
+.publications-hero-caption {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 75px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.publications-caption-line {
+  width: 30px;
+  height: 1px;
+  background: #9ee0b6;
+}
+
+@media (max-width: 768px) {
+  .publications-hero {
+    min-height: 560px;
+  }
+
+  .publications-hero-container {
+    padding-top: 65px;
+    padding-bottom: 55px;
+  }
+
+  .publications-hero-breadcrumb {
+    margin-bottom: 32px;
+  }
+
+  .publications-hero-content h1 {
+    font-size: clamp(39px, 9vw, 55px);
+  }
+
+  .publications-hero-caption {
+    margin-top: 55px;
+    gap: 8px;
+    font-size: 9px;
+  }
+
+  .publications-caption-line {
+    width: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .publications-hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+
+/* ================================
+   PUBLICATIONS INTRODUCTION
+================================ */
+
+.publications-intro {
+  padding: 105px 0;
+  background: #ffffff;
+}
+
+.publications-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 75px;
+  align-items: start;
+}
+
+.publications-intro-heading .section-label {
+  display: block;
+  margin-bottom: 20px;
+  color: var(--aprf-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+.publications-intro-heading h2 {
+  max-width: 540px;
+  margin: 0;
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4vw, 47px);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.publications-intro-heading h2 span {
+  color: var(--aprf-green);
+}
+
+.publications-intro-description {
+  padding-top: 24px;
+}
+
+.publications-intro-description p {
+  margin: 0 0 18px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.publications-intro-themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  margin-top: 75px;
+  padding-top: 38px;
+  border-top: 1px solid var(--aprf-border);
+}
+
+.publications-intro-theme {
+  padding-right: 20px;
+}
+
+.publications-intro-theme-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  color: var(--aprf-green);
+  background: var(--aprf-light);
+}
+
+.publications-intro-theme h3 {
+  margin: 0 0 10px;
+  color: var(--aprf-dark);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.publications-intro-theme p {
+  max-width: 300px;
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .publications-intro {
+    padding: 75px 0;
+  }
+
+  .publications-intro-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .publications-intro-description {
+    padding-top: 0;
+  }
+
+  .publications-intro-themes {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 45px;
+    padding-top: 30px;
+  }
+
+  .publications-intro-theme {
+    padding-right: 0;
+  }
+}
+
+
+/* ================================
+   PUBLICATION CATEGORIES
+================================ */
+
+.publication-categories {
+  padding: 105px 0;
+  background: #f5f8f5;
+}
+
+.publication-categories-heading {
+  max-width: 680px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.publication-categories-heading .section-label {
+  display: block;
+  margin-bottom: 17px;
+  color: var(--aprf-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.publication-categories-heading h2 {
+  margin: 0 0 15px;
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4vw, 46px);
+  font-weight: 600;
+}
+
+.publication-categories-heading h2 span {
+  color: var(--aprf-green);
+}
+
+.publication-categories-heading p {
+  max-width: 570px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.publication-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.publication-category-card {
+  position: relative;
+  min-height: 270px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 27px;
+  overflow: hidden;
+  border: 1px solid var(--aprf-border);
+  border-radius: 10px;
+  background: #ffffff;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.publication-category-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(17, 155, 80, 0.35);
+  box-shadow: 0 15px 35px rgba(18, 60, 43, 0.08);
+}
+
+.publication-category-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.publication-category-number {
+  color: #a3b1a7;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+}
+
+.publication-category-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--aprf-green);
+  background: var(--aprf-light);
+  transition:
+    color 0.3s ease,
+    background 0.3s ease;
+}
+
+.publication-category-card:hover .publication-category-icon {
+  color: #ffffff;
+  background: var(--aprf-dark);
+}
+
+.publication-category-content {
+  margin-top: 35px;
+}
+
+.publication-category-content h3 {
+  margin: 0 0 11px;
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.publication-category-content p {
+  min-height: 66px;
+  margin: 0 0 20px;
+  color: var(--aprf-muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.publication-category-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--aprf-green);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: gap 0.25s ease;
+}
+
+.publication-category-link:hover {
+  gap: 14px;
+}
+
+@media (max-width: 950px) {
+  .publication-categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .publication-categories {
+    padding: 75px 0;
+  }
+
+  .publication-categories-heading {
+    margin-bottom: 38px;
+  }
+
+  .publication-categories-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .publication-category-card {
+    min-height: 245px;
+    padding: 24px;
+  }
+
+  .publication-category-content p {
+    min-height: auto;
+  }
+}
+
+
+/* ================================
+   PUBLICATIONS CLOSING
+================================ */
+
+.publications-closing {
+  position: relative;
+  padding: 95px 0;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(38, 130, 77, 0.25),
+      transparent 35%
+    ),
+    var(--aprf-deep);
+}
+
+.publications-closing-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.publications-closing-label {
+  display: block;
+  margin-bottom: 20px;
+  color: #9ee0b6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.publications-closing-content h2 {
+  margin: 0 0 20px;
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(35px, 4.5vw, 51px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.publications-closing-content h2 span {
+  display: block;
+  color: #9ee0b6;
+}
+
+.publications-closing-content > p {
+  max-width: 590px;
+  margin: 0 auto;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.publications-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 32px;
+}
+
+.publications-closing-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 21px;
+  border-radius: 5px;
+  color: var(--aprf-deep);
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s ease;
+}
+
+.publications-closing-button:hover {
+  background: #9ee0b6;
+}
+
+.publications-closing-secondary {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.publications-closing-secondary:hover {
+  color: #9ee0b6;
+}
+
+@media (max-width: 600px) {
+  .publications-closing {
+    padding: 75px 0;
+  }
+
+  .publications-closing-actions {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

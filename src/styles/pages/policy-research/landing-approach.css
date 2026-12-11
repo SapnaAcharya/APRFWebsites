@@ -1,0 +1,450 @@
+/* Policy research: research approach */
+
+/* =========================================
+   RESEARCH APPROACH
+========================================= */
+
+.research-approach {
+  background: #f5f8f5;
+  padding: 110px 0;
+  overflow: hidden;
+}
+
+.research-approach-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* HEADING */
+
+.research-approach-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--aprf-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.research-approach-label span {
+  width: 32px;
+  height: 2px;
+  background: var(--aprf-green);
+}
+
+.research-approach-heading-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 45px;
+}
+
+.research-approach-heading h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 4.5vw, 57px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1.5px;
+  color: var(--aprf-dark);
+  margin: 0;
+}
+
+.research-approach-heading h2 span {
+  color: var(--aprf-green);
+}
+
+.research-approach-heading-grid > p {
+  max-width: 390px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 5px;
+}
+
+/* JOURNEY */
+
+.research-journey {
+  margin-top: 85px;
+}
+
+/* JOURNEY TRACK */
+
+.research-journey-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  padding-bottom: 45px;
+}
+
+.research-journey-progress {
+  position: absolute;
+  top: 30px;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: #d5e3d8;
+}
+
+.research-journey-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 13px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--aprf-muted);
+  font-family: inherit;
+}
+
+.research-journey-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  border: 1px solid #d5e3d8;
+  border-radius: 50%;
+  background: white;
+  color: var(--aprf-muted);
+  transition: all 0.3s ease;
+}
+
+.research-journey-step:hover .research-journey-icon,
+.research-journey-step.active .research-journey-icon {
+  color: white;
+  background: var(--aprf-dark);
+  border-color: var(--aprf-dark);
+  box-shadow: 0 8px 25px rgba(18, 60, 43, 0.16);
+}
+
+.research-journey-step.completed .research-journey-icon {
+  color: white;
+  background: var(--aprf-green);
+  border-color: var(--aprf-green);
+}
+
+.research-journey-number {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.research-journey-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.research-journey-step.active .research-journey-title {
+  color: var(--aprf-green);
+}
+
+/* DETAIL PANEL */
+
+.research-approach-detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border: 1px solid var(--aprf-border);
+  box-shadow: 0 12px 40px rgba(18, 60, 43, 0.04);
+}
+
+.research-approach-detail-left {
+  padding: 45px;
+  background: var(--aprf-dark);
+  color: white;
+}
+
+.research-approach-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  color: #a9dfb9;
+  margin-bottom: 35px;
+}
+
+.research-approach-detail-number {
+  color: #a9dfb9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.research-approach-detail-left h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 15px 0;
+}
+
+.research-approach-detail-left p {
+  max-width: 440px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.research-approach-detail-right {
+  padding: 45px;
+}
+
+.research-approach-detail-label {
+  color: var(--aprf-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.research-approach-detail-right > p {
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin: 20px 0 25px;
+}
+
+.research-approach-detail-right ul {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.research-approach-detail-right li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--aprf-dark);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.research-approach-detail-right li svg {
+  flex-shrink: 0;
+  color: var(--aprf-green);
+  margin-top: 1px;
+}
+
+/* NAVIGATION */
+
+.research-approach-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 25px;
+}
+
+.research-approach-navigation > span {
+  color: var(--aprf-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.research-approach-navigation-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.research-approach-navigation-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 17px;
+  border: 1px solid var(--aprf-border);
+  background: white;
+  color: var(--aprf-dark);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.research-approach-navigation-actions button:hover:not(:disabled) {
+  color: white;
+  background: var(--aprf-dark);
+  border-color: var(--aprf-dark);
+}
+
+.research-approach-navigation-actions button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* CLOSING STATEMENT */
+
+.research-approach-statement {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 85px;
+  padding: 35px 40px;
+  border-left: 3px solid var(--aprf-green);
+  background: white;
+}
+
+.research-approach-statement span {
+  color: var(--aprf-green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.research-approach-statement h3 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(21px, 3vw, 29px);
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--aprf-dark);
+  margin: 12px 0 0;
+}
+
+.research-approach-statement > svg {
+  flex-shrink: 0;
+  color: var(--aprf-green);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+  .research-approach {
+    padding: 80px 0;
+  }
+
+  .research-approach-heading-grid {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .research-approach-detail-left,
+  .research-approach-detail-right {
+    padding: 32px;
+  }
+
+  .research-approach-detail-left h3 {
+    font-size: 29px;
+  }
+
+  .research-journey-track {
+    gap: 5px;
+  }
+
+  .research-journey-title {
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .research-approach {
+    padding: 65px 0;
+  }
+
+  .research-approach-container {
+    width: calc(100% - 36px);
+  }
+
+  .research-approach-heading h2 {
+    font-size: 38px;
+  }
+
+  .research-journey {
+    margin-top: 55px;
+  }
+
+  .research-journey-track {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding-bottom: 25px;
+  }
+
+  .research-journey-progress {
+    top: 30px;
+    bottom: 30px;
+    left: 30px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .research-journey-step {
+    display: grid;
+    grid-template-columns: 62px 1fr;
+    grid-template-rows: auto auto;
+    justify-items: start;
+    column-gap: 18px;
+    row-gap: 3px;
+    min-height: 88px;
+  }
+
+  .research-journey-icon {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+
+  .research-journey-number {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .research-journey-title {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: left;
+    align-self: start;
+    font-size: 12px;
+  }
+
+  .research-approach-detail {
+    grid-template-columns: 1fr;
+  }
+
+  .research-approach-detail-left,
+  .research-approach-detail-right {
+    padding: 28px 23px;
+  }
+
+  .research-approach-detail-icon {
+    margin-bottom: 25px;
+  }
+
+  .research-approach-navigation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .research-approach-statement {
+    margin-top: 55px;
+    padding: 25px 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .research-approach-navigation-actions button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .research-approach-statement h3 {
+    font-size: 20px;
+  }
+}

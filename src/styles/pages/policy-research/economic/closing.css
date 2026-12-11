@@ -1,0 +1,192 @@
+/* Economic policy: closing */
+
+/* =========================================
+   ECONOMIC POLICY CLOSING
+========================================= */
+
+.economic-closing {
+  position: relative;
+  min-height: 390px;
+  padding: 70px 0;
+  overflow: hidden;
+  color: #ffffff;
+  background: #0b291e;
+}
+
+.economic-closing-background {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(11, 41, 30, 0.99) 0%,
+      rgba(11, 41, 30, 0.95) 48%,
+      rgba(11, 41, 30, 0.75) 100%
+    ),
+    url("/images/policy-research/economic/economic-hero.jpg")
+      center 45% / cover no-repeat;
+  opacity: 0.75;
+  transform: scale(1.02);
+}
+
+.economic-closing-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    black 45%,
+    black
+  );
+}
+
+.economic-closing-glow {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  pointer-events: none;
+  background: rgba(17, 155, 80, 0.15);
+  border-radius: 50%;
+  filter: blur(100px);
+}
+
+.economic-closing-glow-one {
+  top: -180px;
+  right: 5%;
+}
+
+.economic-closing-glow-two {
+  bottom: -230px;
+  left: 25%;
+  background: rgba(17, 155, 80, 0.1);
+}
+
+.economic-closing-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+}
+
+.economic-closing-content {
+  max-width: 760px;
+  text-align: center;
+}
+
+.economic-closing-label {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #b7d9c2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.economic-closing-content h2 {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-family: var(--font-playfair);
+  font-size: clamp(37px, 5vw, 58px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -1px;
+}
+
+.economic-closing-content h2 span {
+  display: block;
+  color: #8bd6a6;
+}
+
+.economic-closing-content > p {
+  max-width: 560px;
+  margin: 0 auto;
+  color: #d0e0d5;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.economic-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 25px;
+}
+
+.economic-closing-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 50px;
+  padding: 0 22px;
+  color: #103b28;
+  background: #a9e2ba;
+  border: 1px solid #a9e2ba;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.economic-closing-primary:hover {
+  transform: translateY(-3px);
+  background: #c4edcf;
+}
+
+.economic-closing-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.economic-closing-secondary:hover {
+  color: #8bd6a6;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+  .economic-closing {
+    padding: 65px 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .economic-closing {
+    padding-top: 70px;
+    padding-bottom: 25px;
+  }
+
+  .economic-closing-content h2 {
+    font-size: 39px;
+  }
+
+  .economic-closing-actions {
+    align-items: center;
+    flex-direction: column;
+    gap: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .economic-closing-primary,
+  .economic-closing-secondary {
+    transition: none;
+  }
+}

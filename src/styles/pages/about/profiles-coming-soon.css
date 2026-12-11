@@ -1,0 +1,48 @@
+/* About: profiles placeholder (Advisory Board / Team of Experts) */
+
+/* =====================================================================
+   profiles-  Advisory Board / Team of Experts before real profiles exist
+   (components/about/ProfilesComingSoon.tsx)
+   ===================================================================== */
+.profiles-hero-art {
+  display: grid;
+  place-items: center;
+  height: 420px;
+  border-radius: 12px;
+  background: radial-gradient(circle at 50% 45%, #1d5a3f, var(--aprf-dark) 70%);
+  overflow: hidden;
+}
+.profiles-hero-art svg { width: 100%; height: 100%; }
+.profiles-art-table { fill: #f4faf6; }
+.profiles-art-table-side { fill: #9cc8ab; }
+.profiles-art-mark { fill: #71d49b; }
+.profiles-art-mark-text { fill: var(--aprf-dark); font-size: 15px; font-weight: 800; letter-spacing: .12em; }
+.profiles-art-seat circle, .profiles-art-seat path { fill: #71d49b; }
+.profiles-art-seat.is-alt circle, .profiles-art-seat.is-alt path { fill: #cfeedd; }
+
+.profiles-soon-section { padding: 80px 0; }
+.profiles-soon-card {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 44px 32px;
+  border: 1px dashed #b9d8c4;
+  border-radius: 14px;
+  background: #f4faf6;
+  text-align: center;
+}
+.profiles-soon-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #dff1e6;
+  color: var(--aprf-green);
+}
+.profiles-soon-card h2 { margin: 0; color: var(--aprf-dark); font-size: clamp(24px, 3vw, 32px); }
+.profiles-soon-card p { max-width: 480px; margin: 0; color: #5b6b63; line-height: 1.7; }
+.profiles-soon-link { display: inline-flex; align-items: center; gap: 6px; margin-top: 6px; color: var(--aprf-green); font-weight: 600; text-decoration: none; }
+.profiles-soon-link:hover { text-decoration: underline; text-underline-offset: 4px; }

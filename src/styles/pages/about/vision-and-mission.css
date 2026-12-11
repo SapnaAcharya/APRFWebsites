@@ -1,0 +1,379 @@
+/* About: vision & mission */
+
+/* =========================================
+   ABOUT US - VISION & MISSION
+========================================= */
+
+.about-vision-section {
+  position: relative;
+  isolation: isolate;
+  padding: 100px 0 85px;
+  overflow: hidden;
+  background: #edf3f6;
+}
+
+.about-vision-background {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=2000&q=85");
+  background-position: center;
+  background-size: cover;
+}
+
+.about-vision-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(245, 249, 250, 0.96) 0%,
+      rgba(235, 243, 247, 0.84) 45%,
+      rgba(224, 237, 242, 0.94) 100%
+    );
+}
+
+.about-vision-container {
+  position: relative;
+}
+
+/* Heading */
+
+.about-vision-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.about-section-eyebrow {
+  display: inline-block;
+  padding: 7px 19px;
+  border: 1px solid rgba(23, 60, 83, 0.25);
+  border-radius: 30px;
+  color: #173c53;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.about-vision-heading h2 {
+  margin: 17px 0 9px;
+  color: #14364d;
+  font-size: clamp(38px, 5vw, 57px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.about-vision-heading h2 span {
+  color: #922d57;
+}
+
+.about-vision-heading p {
+  margin: 0;
+  color: #63757d;
+  font-size: 15px;
+}
+
+/* Vision and mission cards */
+
+.about-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.about-purpose-card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 23px;
+  min-height: 265px;
+  padding: 37px 32px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.79);
+  box-shadow: 0 15px 40px rgba(28, 64, 82, 0.08);
+  backdrop-filter: blur(12px);
+  transition: 0.3s ease;
+}
+
+.about-purpose-card:hover {
+  box-shadow: 0 20px 48px rgba(28, 64, 82, 0.14);
+  transform: translateY(-4px);
+}
+
+.about-purpose-icon {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  background: #e5f0fb;
+  color: #1764a5;
+}
+
+.about-mission-card .about-purpose-icon {
+  background: #f8eaf0;
+  color: #a52c62;
+}
+
+.about-purpose-content {
+  position: relative;
+  z-index: 1;
+  max-width: 410px;
+}
+
+.about-purpose-label {
+  color: #71828a;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.about-purpose-content h3 {
+  margin: 8px 0 12px;
+  color: #163c53;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+.about-purpose-content p {
+  margin: 0;
+  color: #526871;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.about-purpose-line {
+  display: block;
+  width: 45px;
+  height: 2px;
+  margin-top: 23px;
+  background: #922d57;
+}
+
+.about-vision-card .about-purpose-line {
+  background: #1764a5;
+}
+
+.about-purpose-decoration {
+  position: absolute;
+  right: -8px;
+  bottom: -17px;
+  color: rgba(22, 60, 83, 0.035);
+  font-size: 75px;
+  font-weight: 800;
+  letter-spacing: -3px;
+  pointer-events: none;
+}
+
+/* Shared purpose statement */
+
+.about-shared-purpose {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin: 45px 0 55px;
+}
+
+.about-shared-purpose h3 {
+  margin: 0;
+  color: #173c53;
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 500;
+  text-align: center;
+}
+
+.about-shared-purpose h3 em {
+  color: #922d57;
+  font-weight: 600;
+}
+
+.about-shared-line {
+  width: 85px;
+  height: 1px;
+  background: rgba(23, 60, 83, 0.35);
+}
+
+/* Impact section */
+
+.about-impact-section {
+  padding: 30px 32px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 12px 35px rgba(28, 64, 82, 0.07);
+  backdrop-filter: blur(12px);
+}
+
+.about-impact-heading {
+  margin-bottom: 27px;
+  text-align: center;
+}
+
+.about-impact-heading > span {
+  color: #7a8a8d;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+}
+
+.about-impact-heading h3 {
+  margin: 7px 0 0;
+  color: #173c53;
+  font-size: 30px;
+}
+
+.about-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-impact-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 110px;
+  padding: 15px 22px;
+  border-right: 1px solid #dce5e4;
+}
+
+.about-impact-card:last-child {
+  border-right: 0;
+}
+
+.about-impact-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 53px;
+  height: 53px;
+  border-radius: 50%;
+  background: #e7f0fb;
+  color: #2368a3;
+}
+
+.about-impact-card.community .about-impact-icon {
+  background: #f8eaf1;
+  color: #a52c62;
+}
+
+.about-impact-card.planet .about-impact-icon {
+  background: #e5f4eb;
+  color: #16804d;
+}
+
+.about-impact-content > span {
+  color: #8b999b;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.about-impact-content h4 {
+  margin: 5px 0;
+  color: #183d53;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.about-impact-content p {
+  margin: 0;
+  color: #718078;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.about-impact-arrow {
+  flex-shrink: 0;
+  margin-left: auto;
+  color: #8e2852;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .about-vision-grid {
+    gap: 18px;
+  }
+
+  .about-purpose-card {
+    gap: 16px;
+    padding: 28px 22px;
+  }
+
+  .about-purpose-content h3 {
+    font-size: 25px;
+  }
+
+  .about-impact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-impact-card {
+    border-right: 0;
+    border-bottom: 1px solid #dce5e4;
+  }
+
+  .about-impact-card:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 650px) {
+  .about-vision-section {
+    padding: 70px 0 60px;
+  }
+
+  .about-vision-heading {
+    margin-bottom: 35px;
+  }
+
+  .about-vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-purpose-card {
+    min-height: 220px;
+    padding: 27px 22px;
+  }
+
+  .about-shared-purpose {
+    gap: 10px;
+    margin: 35px 0;
+  }
+
+  .about-shared-line {
+    width: 30px;
+  }
+
+  .about-impact-section {
+    padding: 25px 15px;
+  }
+
+  .about-impact-card {
+    padding: 15px 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .about-purpose-card {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .about-purpose-content h3 {
+    font-size: 25px;
+  }
+
+  .about-impact-content h4 {
+    font-size: 13px;
+  }
+}

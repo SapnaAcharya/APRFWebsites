@@ -1,0 +1,1375 @@
+/* Social & environmental: research areas, landscapes, approach, closing */
+
+/* =========================================
+   SOCIAL POLICY RESEARCH AREAS
+========================================= */
+
+.social-areas {
+  padding: 110px 0;
+  background: #f5f8f5;
+}
+
+.social-areas-heading {
+  max-width: 760px;
+  margin: 0 auto 60px;
+  text-align: center;
+}
+
+.social-areas-heading .section-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: var(--aprf-green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  margin-bottom: 20px;
+}
+
+.social-areas-heading h2 {
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 4.5vw, 51px);
+  line-height: 1.2;
+  margin: 0 0 18px;
+}
+
+.social-areas-heading h2 span {
+  display: block;
+  color: var(--aprf-green);
+}
+
+.social-areas-heading p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.social-areas-list {
+  max-width: 950px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.social-area-card {
+  overflow: hidden;
+  border: 1px solid #e2ebe3;
+  border-radius: 15px;
+  background: #fff;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.social-area-card.expanded {
+  border-color: rgba(17, 155, 80, 0.5);
+  box-shadow: 0 15px 40px rgba(18, 60, 43, 0.06);
+}
+
+.social-area-card-trigger {
+  width: 100%;
+  min-height: 112px;
+  display: grid;
+  grid-template-columns: 55px 60px 1fr 45px;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 30px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+}
+
+.social-area-number {
+  color: #9ba99e;
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+}
+
+.social-area-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: #eaf5ed;
+  color: var(--aprf-green);
+}
+
+.social-area-title {
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.social-area-toggle {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #e2ebe3;
+  border-radius: 50%;
+  color: var(--aprf-green);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.social-area-toggle svg {
+  transition: transform 0.3s ease;
+}
+
+.social-area-toggle svg.rotated {
+  transform: rotate(180deg);
+}
+
+.social-area-card.expanded .social-area-toggle {
+  background: #edf7ef;
+  border-color: #d4e9d9;
+}
+
+.social-area-card-content {
+  overflow: hidden;
+}
+
+.social-area-card-inner {
+  padding: 0 40px 32px 163px;
+}
+
+.social-area-card-inner > p {
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 25px;
+}
+
+.social-area-focus h4 {
+  color: var(--aprf-dark);
+  font-size: 13px;
+  margin: 0 0 15px;
+}
+
+.social-area-focus-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 20px;
+}
+
+.social-area-focus-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: #58675d;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.social-area-focus-item span {
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf6ef;
+  color: var(--aprf-green);
+}
+
+/* Social development landscape */
+
+.social-landscape {
+  padding: 105px 0;
+  background: #fff;
+}
+
+.social-landscape-heading {
+  max-width: 760px;
+  margin: 0 auto 50px;
+  text-align: center;
+}
+
+.social-landscape-heading .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--aprf-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.social-landscape-heading h2 {
+  margin: 0 0 16px;
+  color: var(--aprf-dark);
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.2;
+}
+
+.social-landscape-heading > p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.social-landscape-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.social-landscape-card {
+  padding: 30px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 12px 35px rgba(18, 60, 43, 0.05);
+}
+
+.social-landscape-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.social-landscape-number {
+  color: #98a69c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.social-landscape-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 14px;
+  background: #edf6ef;
+  color: var(--aprf-green);
+}
+
+.social-landscape-card h3 {
+  margin: 0 0 12px;
+  color: var(--aprf-dark);
+  font-size: 23px;
+}
+
+.social-landscape-card > p {
+  min-height: 82px;
+  margin: 0 0 25px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.social-landscape-focus {
+  padding-top: 20px;
+  border-top: 1px solid var(--aprf-border);
+}
+
+.social-landscape-focus h4 {
+  margin: 0 0 13px;
+  color: var(--aprf-dark);
+  font-size: 13px;
+}
+
+.social-landscape-focus ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  color: #58675d;
+  font-size: 12px;
+  line-height: 1.65;
+  list-style: none;
+}
+
+.social-landscape-focus li {
+  position: relative;
+  padding-left: 17px;
+}
+
+.social-landscape-focus li::before {
+  position: absolute;
+  top: 0.55em;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aprf-green);
+  content: "";
+}
+
+/* Environmental policy landscape */
+
+.environmental-landscape {
+  padding: 105px 0 90px;
+  background: #f4f8f4;
+}
+
+.environmental-landscape-heading {
+  max-width: 760px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.environmental-landscape-heading .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--aprf-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.environmental-landscape-heading h2 {
+  margin: 0 0 18px;
+  color: var(--aprf-dark);
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+}
+
+.environmental-landscape-heading h2 span {
+  display: block;
+  color: var(--aprf-green);
+}
+
+.environmental-landscape-heading > p {
+  max-width: 650px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.environmental-landscape-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 0.85fr);
+  align-items: center;
+  gap: 55px;
+}
+
+.environmental-landscape-visual {
+  position: relative;
+  width: min(100%, 540px);
+  aspect-ratio: 1;
+  justify-self: center;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 31%, #e9f4e9 31.3% 58%, #f4f8f4 58.3%);
+}
+
+.environmental-landscape-orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid rgba(17, 155, 80, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.environmental-landscape-orbit-outer {
+  width: 82%;
+  height: 82%;
+}
+
+.environmental-landscape-orbit-inner {
+  width: 57%;
+  height: 57%;
+  border-style: dashed;
+}
+
+.environmental-landscape-center {
+  z-index: 1;
+  width: 42%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.environmental-landscape-center-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 17px;
+  background: var(--aprf-green);
+  color: #fff;
+}
+
+.environmental-landscape-center > span {
+  color: var(--aprf-green);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.environmental-landscape-center > strong {
+  margin-top: 5px;
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(16px, 2vw, 22px);
+}
+
+.environmental-landscape-center > small {
+  margin-top: 8px;
+  color: var(--aprf-muted);
+  font-size: 10px;
+}
+
+.environmental-landscape-node {
+  position: absolute;
+  z-index: 2;
+  width: 140px;
+  min-height: 112px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--aprf-dark);
+  box-shadow: 0 10px 28px rgba(18, 60, 43, 0.09);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.environmental-landscape-node:hover,
+.environmental-landscape-node.active {
+  transform: translateY(-4px);
+  border-color: var(--aprf-green);
+  box-shadow: 0 14px 32px rgba(17, 155, 80, 0.15);
+}
+
+.environmental-landscape-node:focus-visible {
+  outline: 3px solid rgba(17, 155, 80, 0.35);
+  outline-offset: 3px;
+}
+
+.environmental-landscape-node-1 {
+  top: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.environmental-landscape-node-1:hover,
+.environmental-landscape-node-1.active {
+  transform: translate(-50%, -4px);
+}
+
+.environmental-landscape-node-2 {
+  right: 0;
+  bottom: 11%;
+}
+
+.environmental-landscape-node-3 {
+  bottom: 11%;
+  left: 0;
+}
+
+.environmental-landscape-node-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 11px;
+  background: #edf6ef;
+  color: var(--aprf-green);
+}
+
+.environmental-landscape-node-number {
+  color: #89988d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.environmental-landscape-node > strong {
+  font-size: 12px;
+  text-align: center;
+}
+
+.environmental-landscape-bottom-note {
+  position: absolute;
+  bottom: 1%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--aprf-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.environmental-landscape-bottom-note > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aprf-green);
+}
+
+.environmental-landscape-details {
+  min-width: 0;
+}
+
+.environmental-landscape-detail-content {
+  padding: 34px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(18, 60, 43, 0.07);
+}
+
+.environmental-landscape-detail-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.environmental-landscape-detail-number {
+  color: var(--aprf-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.environmental-landscape-detail-label {
+  color: var(--aprf-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.environmental-landscape-detail-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 17px;
+  place-items: center;
+  border-radius: 16px;
+  background: #edf6ef;
+  color: var(--aprf-green);
+}
+
+.environmental-landscape-detail-content h3 {
+  margin: 0 0 13px;
+  color: var(--aprf-dark);
+  font-size: 27px;
+}
+
+.environmental-landscape-detail-content > p {
+  margin: 0 0 25px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.environmental-landscape-focus {
+  margin-bottom: 25px;
+}
+
+.environmental-landscape-focus h4 {
+  margin: 0 0 13px;
+  color: var(--aprf-dark);
+  font-size: 13px;
+}
+
+.environmental-landscape-focus-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  color: #58675d;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.environmental-landscape-focus-item > span {
+  flex: 0 0 25px;
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf6ef;
+  color: var(--aprf-green);
+}
+
+.environmental-landscape-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--aprf-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.environmental-landscape-disclaimer {
+  max-width: 730px;
+  margin: 34px auto 0;
+  color: #7b887f;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+/* Environmental policy research approach */
+
+.environmental-approach {
+  padding: 105px 0;
+  background: #fff;
+}
+
+.environmental-approach-heading {
+  max-width: 780px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.environmental-approach-heading .section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 18px;
+  color: var(--aprf-green);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.environmental-approach-heading h2 {
+  margin: 0 0 17px;
+  color: var(--aprf-dark);
+  font-size: clamp(32px, 4vw, 46px);
+  line-height: 1.2;
+}
+
+.environmental-approach-heading h2 span {
+  display: block;
+  color: var(--aprf-green);
+}
+
+.environmental-approach-heading > p {
+  max-width: 670px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.environmental-approach-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(350px, 0.85fr);
+  align-items: start;
+  gap: 42px;
+}
+
+.environmental-approach-timeline {
+  position: relative;
+  padding-top: 4px;
+}
+
+.environmental-approach-timeline-line {
+  position: absolute;
+  top: 30px;
+  right: 10%;
+  left: 10%;
+  height: 3px;
+  border-radius: 3px;
+  background: #e4ece5;
+}
+
+.environmental-approach-timeline-progress {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--aprf-green);
+}
+
+.environmental-approach-stages {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.environmental-approach-stage {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding: 0 7px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--aprf-dark);
+  text-align: center;
+  cursor: pointer;
+}
+
+.environmental-approach-stage:focus-visible {
+  outline: 3px solid rgba(17, 155, 80, 0.35);
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+.environmental-approach-stage-icon {
+  z-index: 1;
+  display: grid;
+  width: 60px;
+  height: 60px;
+  place-items: center;
+  border: 3px solid #e4ece5;
+  border-radius: 50%;
+  background: #fff;
+  color: #84948a;
+  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.environmental-approach-stage.active .environmental-approach-stage-icon,
+.environmental-approach-stage.completed .environmental-approach-stage-icon {
+  border-color: var(--aprf-green);
+  background: var(--aprf-green);
+  color: #fff;
+}
+
+.environmental-approach-stage-number {
+  color: #89988d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.environmental-approach-stage strong {
+  max-width: 140px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.environmental-approach-stage.active strong {
+  color: var(--aprf-green);
+}
+
+.environmental-approach-detail {
+  min-width: 0;
+}
+
+.environmental-approach-detail-inner {
+  padding: 32px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 20px;
+  background: #f8faf8;
+  box-shadow: 0 14px 38px rgba(18, 60, 43, 0.06);
+}
+
+.environmental-approach-detail-top {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 22px;
+}
+
+.environmental-approach-detail-top > span {
+  color: var(--aprf-green);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.environmental-approach-detail-top > div {
+  width: 28px;
+  height: 1px;
+  background: #b9c9bd;
+}
+
+.environmental-approach-detail-top small {
+  color: var(--aprf-muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.environmental-approach-detail-icon {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 17px;
+  place-items: center;
+  border-radius: 16px;
+  background: #e8f4ea;
+  color: var(--aprf-green);
+}
+
+.environmental-approach-subtitle {
+  color: var(--aprf-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.environmental-approach-detail-inner h3 {
+  margin: 7px 0 12px;
+  color: var(--aprf-dark);
+  font-size: 25px;
+  line-height: 1.25;
+}
+
+.environmental-approach-description {
+  margin: 0 0 23px;
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.environmental-approach-activities h4 {
+  margin: 0 0 13px;
+  color: var(--aprf-dark);
+  font-size: 13px;
+}
+
+.environmental-approach-activity {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 10px;
+  color: #58675d;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.environmental-approach-activity svg {
+  flex: 0 0 17px;
+  margin-top: 1px;
+  color: var(--aprf-green);
+}
+
+.environmental-approach-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 19px;
+  border-top: 1px solid var(--aprf-border);
+}
+
+.environmental-approach-navigation button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border: 1px solid #dce7de;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--aprf-dark);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.environmental-approach-navigation button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.environmental-approach-navigation button:not(:disabled):hover {
+  border-color: var(--aprf-green);
+  color: var(--aprf-green);
+}
+
+.environmental-approach-navigation > span {
+  color: var(--aprf-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.environmental-approach-note {
+  max-width: 760px;
+  margin: 35px auto 0;
+  color: #7b887f;
+  font-size: 11px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .environmental-approach-content {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .environmental-approach-detail {
+    width: min(100%, 680px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 620px) {
+  .environmental-approach {
+    padding: 75px 0;
+  }
+
+  .environmental-approach-heading {
+    margin-bottom: 38px;
+    text-align: left;
+  }
+
+  .environmental-approach-heading > p {
+    margin: 0;
+  }
+
+  .environmental-approach-timeline-line {
+    top: 23px;
+    right: 8%;
+    left: 8%;
+  }
+
+  .environmental-approach-stages {
+    gap: 2px;
+  }
+
+  .environmental-approach-stage {
+    gap: 8px;
+    padding-inline: 2px;
+  }
+
+  .environmental-approach-stage-icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .environmental-approach-stage-icon svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .environmental-approach-stage-number {
+    font-size: 7px;
+    letter-spacing: 0.3px;
+  }
+
+  .environmental-approach-stage strong {
+    font-size: 9px;
+    overflow-wrap: anywhere;
+  }
+
+  .environmental-approach-detail-inner {
+    padding: 24px;
+  }
+}
+
+@media (max-width: 380px) {
+  .environmental-approach-stage-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .environmental-approach-stage strong {
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .environmental-approach-stage-icon {
+    transition: none;
+  }
+}
+
+/* Environmental policy closing call to action */
+
+.environmental-closing {
+  position: relative;
+  min-height: 560px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--aprf-deep);
+  color: #fff;
+}
+
+.environmental-closing-background,
+.environmental-closing-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.environmental-closing-background {
+  z-index: -2;
+  background-image: url("/images/research/environmental-policy.jpeg");
+  background-position: center 48%;
+  background-size: cover;
+  transform: scale(1.02);
+}
+
+.environmental-closing-overlay {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(7, 35, 25, 0.97) 0%, rgba(7, 35, 25, 0.9) 52%, rgba(7, 35, 25, 0.58) 100%),
+    linear-gradient(0deg, rgba(7, 35, 25, 0.45), transparent);
+}
+
+.environmental-closing-container {
+  position: relative;
+  width: min(1180px, calc(100% - 48px));
+  padding-top: 90px;
+  padding-bottom: 35px;
+}
+
+.environmental-closing-content {
+  max-width: 790px;
+  padding-bottom: 35px;
+}
+
+.environmental-closing-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 24px;
+  color: #c4e7d0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.environmental-closing-decoration {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 22px;
+  place-items: center;
+  border: 1px solid rgba(196, 231, 208, 0.35);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #bce8ca;
+}
+
+.environmental-closing-content h2 {
+  max-width: 760px;
+  margin: 0 0 22px;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5.3vw, 66px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1px;
+}
+
+.environmental-closing-content h2 span {
+  display: block;
+  color: #9bd8b0;
+}
+
+.environmental-closing-content > p {
+  max-width: 650px;
+  margin: 0 0 30px;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+.environmental-closing-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 40px;
+}
+
+.environmental-closing-primary,
+.environmental-closing-secondary {
+  min-height: 50px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 21px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.environmental-closing-primary {
+  border: 1px solid #a9e2ba;
+  background: #a9e2ba;
+  color: #103b28;
+}
+
+.environmental-closing-primary:hover {
+  transform: translateY(-2px);
+  border-color: #c4edcf;
+  background: #c4edcf;
+}
+
+.environmental-closing-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  color: #fff;
+}
+
+.environmental-closing-secondary:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.environmental-closing-bottom {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.environmental-closing-bottom > span {
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: #9bd8b0;
+}
+
+.environmental-closing-bottom p {
+  margin: 0;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+@media (max-width: 600px) {
+  .environmental-closing {
+    min-height: auto;
+  }
+
+  .environmental-closing-container {
+    padding-top: 75px;
+    padding-bottom: 28px;
+  }
+
+  .environmental-closing-content h2 {
+    font-size: 40px;
+  }
+
+  .environmental-closing-content > p {
+    font-size: 14px;
+  }
+
+  .environmental-closing-actions {
+    align-items: stretch;
+    flex-direction: column;
+    margin-bottom: 32px;
+  }
+
+  .environmental-closing-primary,
+  .environmental-closing-secondary {
+    width: 100%;
+  }
+
+  .environmental-closing-bottom p {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .environmental-closing-primary,
+  .environmental-closing-secondary {
+    transition: none;
+  }
+
+  .environmental-closing-primary:hover {
+    transform: none;
+  }
+}
+
+@media (max-width: 850px) {
+  .environmental-landscape-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .environmental-landscape-visual {
+    width: min(100%, 500px);
+  }
+
+  .environmental-landscape-details {
+    width: min(100%, 620px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 560px) {
+  .environmental-landscape {
+    padding: 75px 0;
+  }
+
+  .environmental-landscape-heading {
+    margin-bottom: 38px;
+    text-align: left;
+  }
+
+  .environmental-landscape-heading > p {
+    margin: 0;
+  }
+
+  .environmental-landscape-visual {
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .environmental-landscape-node {
+    width: 112px;
+    min-height: 100px;
+    padding: 10px;
+  }
+
+  .environmental-landscape-node-2,
+  .environmental-landscape-node-3 {
+    bottom: 12%;
+  }
+
+  .environmental-landscape-node > strong {
+    font-size: 10px;
+  }
+
+  .environmental-landscape-center > small {
+    font-size: 8px;
+  }
+
+  .environmental-landscape-bottom-note {
+    font-size: 7px;
+  }
+
+  .environmental-landscape-detail-content {
+    padding: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .environmental-landscape-node {
+    transition: none;
+  }
+
+  .environmental-landscape-node:hover,
+  .environmental-landscape-node.active,
+  .environmental-landscape-node-1:hover,
+  .environmental-landscape-node-1.active {
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .social-landscape-grid {
+    grid-template-columns: 1fr;
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .social-landscape-card > p {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .social-landscape {
+    padding: 75px 0;
+  }
+
+  .social-landscape-heading {
+    margin-bottom: 35px;
+    text-align: left;
+  }
+
+  .social-landscape-heading > p {
+    margin: 0;
+  }
+
+  .social-landscape-card {
+    padding: 24px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .social-areas {
+    padding: 80px 0;
+  }
+
+  .social-areas-heading {
+    margin-bottom: 40px;
+  }
+
+  .social-area-card-trigger {
+    min-height: 95px;
+    grid-template-columns: 35px 45px 1fr 35px;
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .social-area-number {
+    font-size: 19px;
+  }
+
+  .social-area-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 12px;
+  }
+
+  .social-area-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .social-area-title {
+    font-size: 17px;
+  }
+
+  .social-area-toggle {
+    width: 33px;
+    height: 33px;
+  }
+
+  .social-area-card-inner {
+    padding: 0 20px 25px;
+  }
+
+  .social-area-focus-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .social-area-card-trigger {
+    grid-template-columns: 25px 38px 1fr 30px;
+    gap: 9px;
+    padding: 15px 12px;
+  }
+
+  .social-area-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .social-area-title {
+    font-size: 15px;
+  }
+}

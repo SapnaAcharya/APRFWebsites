@@ -1,0 +1,322 @@
+/* Environmental policy: hero */
+
+/* =========================================
+   ENVIRONMENTAL POLICY HERO
+========================================= */
+
+.environmental-hero {
+  position: relative;
+  min-height: 720px;
+  height: min(850px, 90vh);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--aprf-deep);
+  color: #ffffff;
+}
+
+.environmental-hero-background {
+  position: absolute;
+  inset: 0;
+  background-image: url(
+    "/images/policy-research/environmental/environmental-hero.jpg"
+  );
+  background-size: cover;
+  background-position: center 48%;
+  transform: scale(1.02);
+  animation: environmentalHeroImage 1.2s ease-out forwards;
+}
+
+.environmental-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7, 35, 25, 0.94) 0%,
+      rgba(7, 35, 25, 0.82) 43%,
+      rgba(7, 35, 25, 0.43) 100%
+    ),
+    linear-gradient(
+      0deg,
+      rgba(7, 35, 25, 0.48),
+      transparent 45%
+    );
+}
+
+.environmental-hero-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100%;
+  padding-top: 100px;
+  padding-bottom: 42px;
+}
+
+.environmental-hero-content {
+  max-width: 850px;
+  padding-top: 35px;
+}
+
+.environmental-hero-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 42px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+}
+
+.environmental-hero-breadcrumb a {
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.environmental-hero-breadcrumb a:hover {
+  color: #ffffff;
+}
+
+.environmental-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  color: #b6e5a9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+}
+
+.environmental-hero h1 {
+  max-width: 900px;
+  margin: 0;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(43px, 6.2vw, 76px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -2px;
+}
+
+.environmental-hero h1 span {
+  color: #b6e5a9;
+}
+
+.environmental-hero-description {
+  max-width: 620px;
+  margin: 26px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.environmental-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+.environmental-hero-primary,
+.environmental-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 24px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease,
+    border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.environmental-hero-primary {
+  border: 1px solid #119b50;
+  background: #119b50;
+  color: #ffffff;
+}
+
+.environmental-hero-primary:hover {
+  background: #0d8543;
+  transform: translateY(-3px);
+}
+
+.environmental-hero-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+.environmental-hero-secondary:hover {
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-3px);
+}
+
+.environmental-hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: auto;
+  padding-top: 65px;
+}
+
+.environmental-hero-bottom > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.environmental-hero-bottom-label {
+  color: #b6e5a9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.environmental-hero-bottom-text {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.environmental-hero-scroll {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+}
+
+@keyframes environmentalHeroImage {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.02);
+  }
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+  .environmental-hero {
+    min-height: 680px;
+    height: auto;
+  }
+
+  .environmental-hero-container {
+    padding-top: 125px;
+    padding-bottom: 30px;
+  }
+
+  .environmental-hero-content {
+    padding-top: 15px;
+  }
+
+  .environmental-hero-breadcrumb {
+    margin-bottom: 32px;
+  }
+
+  .environmental-hero h1 {
+    font-size: clamp(42px, 8vw, 60px);
+    letter-spacing: -1.5px;
+  }
+
+  .environmental-hero-description {
+    font-size: 15px;
+  }
+
+  .environmental-hero-bottom {
+    padding-top: 70px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  .environmental-hero {
+    min-height: 720px;
+  }
+
+  .environmental-hero-overlay {
+    background:
+      linear-gradient(
+        90deg,
+        rgba(7, 35, 25, 0.93),
+        rgba(7, 35, 25, 0.73)
+      ),
+      linear-gradient(
+        0deg,
+        rgba(7, 35, 25, 0.55),
+        transparent
+      );
+  }
+
+  .environmental-hero-container {
+    padding-top: 115px;
+    padding-bottom: 24px;
+  }
+
+  .environmental-hero-breadcrumb {
+    gap: 8px;
+    font-size: 11px;
+  }
+
+  .environmental-hero-label {
+    font-size: 10px;
+    letter-spacing: 1.7px;
+  }
+
+  .environmental-hero h1 {
+    font-size: 42px;
+    line-height: 1.18;
+  }
+
+  .environmental-hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .environmental-hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .environmental-hero-primary,
+  .environmental-hero-secondary {
+    width: 100%;
+  }
+
+  .environmental-hero-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .environmental-hero-background {
+    animation: none;
+  }
+
+  .environmental-hero-primary,
+  .environmental-hero-secondary {
+    transition: none;
+  }
+}

@@ -1,0 +1,201 @@
+/* Design tokens, reset, shared utilities */
+
+:root {
+  --aprf-green: #119b50;
+  --aprf-dark: #123c2b;
+  --aprf-deep: #0b291e;
+  --aprf-light: #edf5ef;
+  --aprf-muted: #68766d;
+  --aprf-border: #e5ebe6;
+  --background: #ffffff;
+  /* Used as var(--font-playfair) across the stylesheets; was never defined */
+  --font-playfair: "Playfair Display";
+
+  /* ---- Colour system (new tokens; existing variables above are unchanged) ----
+     Contrast ratios measured against white / deep green (#0b291e).        */
+  --aprf-green-ink: #0b7a3e;        /* green for small text & buttons: 5.4:1 on white */
+  --aprf-mint: #39c979;             /* lines, dots, icons on dark */
+  --aprf-mint-soft: #71d49b;        /* text on dark green: 8.6:1 */
+
+  /* Research-domain colour coding (navy & crimson = Nepal's flag colours) */
+  --domain-economic: #173b52;       /* 11.8:1 on white */
+  --domain-economic-tint: #8fc1e3;  /* for dark backgrounds: 8.1:1 */
+  --domain-social: #8e2852;         /* 8.2:1 on white */
+  --domain-social-tint: #f0a6c0;    /* for dark backgrounds: 8.1:1 */
+  --domain-environmental: #0b7a3e;  /* 5.4:1 on white */
+  --domain-environmental-tint: #71d49b; /* for dark backgrounds: 8.6:1 */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lenis handles smoothing when active; native smooth scroll would fight it. */
+html.lenis {
+  scroll-behavior: auto;
+}
+
+/* Auto text reveal (components/motion/TextReveal.tsx) */
+/* Full sentence for screen readers, visually hidden */
+.tr-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.tr-inner {
+  display: inline-block;
+}
+
+.tr-word.is-masked {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* room for descenders inside the mask */
+  padding-bottom: .12em;
+  margin-bottom: -.12em;
+}
+
+.tr-accent {
+  color: var(--aprf-green);
+}
+
+/* Reading progress bar (components/motion/ScrollProgress.tsx) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  height: 3px;
+  background: var(--aprf-green);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: #24342b;
+  font-family: "DM Sans", sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Playfair Display", serif;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.section {
+  padding: 100px 0;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--aprf-green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.section-label::before {
+  content: "";
+  width: 28px;
+  height: 2px;
+  background: var(--aprf-green);
+}
+
+.section-heading {
+  max-width: 700px;
+  margin: 15px 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.17;
+  font-weight: 500;
+  letter-spacing: -1px;
+}
+
+.section-description {
+  max-width: 640px;
+  color: var(--aprf-muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.green-text {
+  color: var(--aprf-green);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--aprf-green);
+  color: white;
+  padding: 15px 23px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 3px;
+  transition: 0.25s ease;
+}
+
+.primary-button:hover {
+  background: var(--aprf-dark);
+  transform: translateY(-2px);
+}
+
+.outline-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255,255,255,.65);
+  color: white;
+  padding: 14px 22px;
+  font-size: 13px;
+  border-radius: 3px;
+  transition: .25s;
+}
+
+.outline-button:hover {
+  background: white;
+  color: var(--aprf-dark);
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(100% - 36px, 1180px);
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+}

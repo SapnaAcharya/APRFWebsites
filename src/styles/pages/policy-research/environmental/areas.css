@@ -1,0 +1,309 @@
+/* Environmental policy: policy areas */
+
+/* =========================================
+   ENVIRONMENTAL POLICY AREAS
+========================================= */
+
+.environmental-areas {
+  position: relative;
+  overflow: hidden;
+  padding-top: 110px;
+  padding-bottom: 110px;
+  background: #f6f9f6;
+}
+
+/* SECTION HEADER */
+
+.environmental-areas-header {
+  max-width: 740px;
+  margin-bottom: 55px;
+}
+
+.environmental-areas-header .section-label {
+  margin-bottom: 20px;
+}
+
+.environmental-areas-header .section-heading {
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.environmental-areas-header .section-description {
+  max-width: 620px;
+  line-height: 1.85;
+}
+
+/* CARDS GRID */
+
+.environmental-areas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 22px;
+}
+
+.environmental-area-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 345px;
+  padding: 30px;
+  border: 1px solid #e3ebe4;
+  border-radius: 5px;
+  background: #ffffff;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.environmental-area-card:hover,
+.environmental-area-card.is-expanded {
+  border-color: rgba(17, 155, 80, 0.45);
+  box-shadow: 0 18px 45px rgba(18, 60, 43, 0.07);
+}
+
+.environmental-area-card:hover {
+  transform: translateY(-5px);
+}
+
+/* CARD TOP */
+
+.environmental-area-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.environmental-area-number {
+  color: #a0aaa2;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.environmental-area-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--aprf-light);
+  color: var(--aprf-green);
+}
+
+/* CARD CONTENT */
+
+.environmental-area-card h3 {
+  margin: 0 0 15px;
+  color: var(--aprf-dark);
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.environmental-area-description {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+/* EXPANDED CONTENT */
+
+.environmental-area-expanded-content {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid var(--aprf-border);
+}
+
+.environmental-area-expanded-content[hidden] {
+  display: none;
+}
+
+.environmental-area-focus-label {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--aprf-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.environmental-area-expanded-content > p {
+  margin: 0 0 15px;
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.environmental-area-expanded-content ul {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.environmental-area-expanded-content li {
+  position: relative;
+  padding-left: 19px;
+  color: var(--aprf-dark);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.environmental-area-expanded-content li::before {
+  position: absolute;
+  top: 7px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aprf-green);
+  content: "";
+}
+
+/* EXPAND BUTTON */
+
+.environmental-area-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding: 22px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--aprf-dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.environmental-area-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 50%;
+  color: var(--aprf-green);
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.environmental-area-toggle:hover .environmental-area-toggle-icon {
+  background: var(--aprf-green);
+  color: #ffffff;
+  transform: translate(2px, -2px);
+}
+
+.environmental-area-arrow-up {
+  transform: rotate(180deg);
+}
+
+/* BOTTOM NOTE */
+
+.environmental-areas-note {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 750px;
+  margin: 55px auto 0;
+}
+
+.environmental-areas-note-line {
+  flex-shrink: 0;
+  width: 45px;
+  height: 2px;
+  background: var(--aprf-green);
+}
+
+.environmental-areas-note p {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 950px) {
+  .environmental-areas {
+    padding-top: 85px;
+    padding-bottom: 85px;
+  }
+
+  .environmental-areas-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .environmental-area-card:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .environmental-areas {
+    padding-top: 70px;
+    padding-bottom: 75px;
+  }
+
+  .environmental-areas-header {
+    margin-bottom: 35px;
+  }
+
+  .environmental-areas-header .section-heading {
+    font-size: 34px;
+  }
+
+  .environmental-areas-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .environmental-area-card:last-child {
+    grid-column: auto;
+  }
+
+  .environmental-area-card {
+    min-height: 320px;
+    padding: 25px;
+  }
+
+  .environmental-area-card h3 {
+    font-size: 22px;
+  }
+
+  .environmental-areas-note {
+    align-items: flex-start;
+    margin-top: 40px;
+  }
+
+  .environmental-areas-note-line {
+    margin-top: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .environmental-area-card,
+  .environmental-area-toggle-icon {
+    transition: none;
+  }
+
+  .environmental-area-card:hover {
+    transform: none;
+  }
+}

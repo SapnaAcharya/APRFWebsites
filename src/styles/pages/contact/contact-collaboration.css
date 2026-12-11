@@ -1,0 +1,231 @@
+/* Contact: collaboration */
+
+/* ========================================
+   CONTACT COLLABORATION
+======================================== */
+
+.contact-collaboration-section {
+  padding: 105px 0;
+  background: #f5f8f5;
+}
+
+.contact-collaboration-heading {
+  max-width: 760px;
+  margin: 0 auto 55px;
+  text-align: center;
+}
+
+.contact-collaboration-heading h2 {
+  margin: 18px 0;
+  color: var(--aprf-dark);
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1.2;
+}
+
+.contact-collaboration-heading p {
+  max-width: 680px;
+  margin: 0 auto;
+  color: var(--aprf-muted);
+  font-size: 1rem;
+  line-height: 1.85;
+}
+
+.contact-collaboration-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.contact-collaboration-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 330px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid var(--aprf-border);
+  border-radius: 14px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.contact-collaboration-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(17, 155, 80, 0.35);
+  box-shadow: 0 18px 40px rgba(18, 60, 43, 0.08);
+}
+
+.contact-collaboration-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.contact-collaboration-number {
+  color: #a0aaa3;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.contact-collaboration-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  color: var(--aprf-green);
+  background: var(--aprf-light);
+  border-radius: 12px;
+}
+
+.contact-collaboration-card h3 {
+  margin: 0 0 14px;
+  color: var(--aprf-dark);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.contact-collaboration-card p {
+  margin: 0 0 25px;
+  color: var(--aprf-muted);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.contact-collaboration-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: auto;
+  color: var(--aprf-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    color 0.25s ease,
+    gap 0.25s ease;
+}
+
+.contact-collaboration-link:hover {
+  gap: 14px;
+  color: var(--aprf-green);
+}
+
+.contact-collaboration-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  margin-top: 55px;
+  padding: 42px 48px;
+  color: #ffffff;
+  background: var(--aprf-dark);
+  border-radius: 16px;
+}
+
+.contact-collaboration-banner-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #a9d9b8;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.contact-collaboration-banner h3 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.contact-collaboration-banner p {
+  max-width: 620px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 0.94rem;
+  line-height: 1.8;
+}
+
+.contact-collaboration-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 23px;
+  color: var(--aprf-dark);
+  background: #ffffff;
+  border-radius: 7px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.contact-collaboration-button:hover {
+  background: #e7f3e9;
+  transform: translateY(-2px);
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .contact-collaboration-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contact-collaboration-card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .contact-collaboration-banner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 600px) {
+  .contact-collaboration-section {
+    padding: 75px 0;
+  }
+
+  .contact-collaboration-heading {
+    margin-bottom: 38px;
+    text-align: left;
+  }
+
+  .contact-collaboration-heading p {
+    margin-left: 0;
+  }
+
+  .contact-collaboration-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .contact-collaboration-card:last-child {
+    grid-column: auto;
+  }
+
+  .contact-collaboration-card {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .contact-collaboration-banner {
+    margin-top: 35px;
+    padding: 30px 24px;
+  }
+
+  .contact-collaboration-button {
+    width: 100%;
+  }
+}

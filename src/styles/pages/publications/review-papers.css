@@ -1,0 +1,742 @@
+/* Publications: review papers */
+
+/* =========================================
+   REVIEW PAPERS - HERO
+========================================= */
+
+.review-hero {
+  min-height: 620px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  background:
+    linear-gradient(90deg, rgba(7, 35, 25, 0.94), rgba(7, 35, 25, 0.52)),
+    url("/images/publications/review-papers/review-hero.jpg")
+      center/cover no-repeat;
+}
+
+.review-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(5, 27, 19, 0.35),
+    transparent 55%
+  );
+}
+
+.review-hero-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.review-hero-content > div {
+  max-width: 760px;
+}
+
+.review-hero-label,
+.review-hero-bottom,
+.review-text-link {
+  display: flex;
+  align-items: center;
+}
+
+.review-hero-label {
+  gap: 10px;
+  color: #bce5c9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.review-hero h1 {
+  margin: 26px 0 20px;
+  font-size: clamp(42px, 6vw, 72px);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.review-hero h1 span {
+  color: #a9dbb8;
+}
+
+.review-hero-content p {
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.review-hero-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 34px;
+}
+
+.review-hero .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-text-link {
+  gap: 9px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.review-hero-bottom {
+  position: absolute;
+  z-index: 1;
+  bottom: 25px;
+  left: 50%;
+  width: min(1180px, calc(100% - 48px));
+  transform: translateX(-50%);
+  justify-content: space-between;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   REVIEW PAPERS - INTRODUCTION
+========================================= */
+
+.review-intro {
+  background: #fff;
+}
+
+.review-intro-heading {
+  max-width: 760px;
+  margin-bottom: 45px;
+}
+
+.review-intro-heading .section-description {
+  margin-top: 20px;
+}
+
+.review-principles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.review-principle-card {
+  padding: 30px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 12px;
+  background: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.review-principle-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(18, 60, 43, 0.07);
+}
+
+.review-principle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 35px;
+  color: var(--aprf-green);
+}
+
+.review-principle-top span {
+  color: #91a197;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review-principle-card h3 {
+  margin-bottom: 12px;
+  color: var(--aprf-dark);
+  font-size: 21px;
+}
+
+.review-principle-card p {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.review-editorial-note {
+  margin-top: 25px;
+  color: #7b877f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   REVIEW PAPERS - THEMES
+========================================= */
+
+.review-themes {
+  background: #f5f8f5;
+}
+
+.review-themes-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 35px;
+  margin-bottom: 40px;
+}
+
+.review-themes-heading > div {
+  max-width: 620px;
+}
+
+.review-themes-heading .section-description {
+  max-width: 400px;
+}
+
+.review-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.review-theme-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid #e3eae4;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.review-theme-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  color: var(--aprf-green);
+}
+
+.review-theme-top span {
+  color: #89978d;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.review-theme-card h3 {
+  margin-bottom: 12px;
+  color: var(--aprf-dark);
+  font-size: 22px;
+}
+
+.review-theme-card > p {
+  min-height: 95px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.review-theme-topics {
+  margin-top: 12px;
+  padding-top: 20px;
+  border-top: 1px solid var(--aprf-border);
+}
+
+.review-theme-topics > span {
+  color: #849187;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.review-theme-topics ul {
+  display: grid;
+  gap: 11px;
+  margin: 17px 0 24px;
+  padding-left: 18px;
+  color: #46574c;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.review-theme-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  color: var(--aprf-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.review-theme-link:hover {
+  color: var(--aprf-green);
+}
+
+/* =========================================
+   REVIEW PAPERS - PROCESS
+========================================= */
+
+.review-process {
+  background: #fff;
+}
+
+.review-process-heading {
+  max-width: 720px;
+  margin-bottom: 45px;
+}
+
+.review-process-heading .section-description {
+  margin-top: 18px;
+}
+
+.review-process-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.review-process-stages {
+  display: grid;
+  gap: 10px;
+}
+
+.review-stage {
+  display: grid;
+  grid-template-columns: 38px 25px 1fr 20px;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 19px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 9px;
+  background: #fff;
+  color: #607066;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.review-stage:hover,
+.review-stage.active {
+  border-color: #a8cdb4;
+  background: #f0f7f1;
+  color: var(--aprf-dark);
+}
+
+.review-stage-number {
+  color: #8b9a90;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.review-stage-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.review-stage-arrow {
+  opacity: 0;
+}
+
+.review-stage.active .review-stage-arrow {
+  opacity: 1;
+  color: var(--aprf-green);
+}
+
+.review-process-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 390px;
+  padding: 38px;
+  border-radius: 12px;
+  background: var(--aprf-deep);
+  color: #fff;
+}
+
+.review-detail-label {
+  color: #a8d7b6;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.review-detail-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin: 25px 0;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #b8e4c5;
+}
+
+.review-process-detail h3 {
+  margin-bottom: 15px;
+  font-size: 25px;
+  line-height: 1.35;
+}
+
+.review-process-detail > p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.review-detail-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.review-detail-navigation > span {
+  color: #b8c9bd;
+  font-size: 12px;
+}
+
+.review-detail-navigation > div {
+  display: flex;
+  gap: 9px;
+}
+
+.review-detail-navigation button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.review-detail-navigation button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   REVIEW PAPERS - LIBRARY
+========================================= */
+
+.review-library {
+  background: #f5f8f5;
+}
+
+.review-library-heading {
+  max-width: 700px;
+  margin-bottom: 35px;
+}
+
+.review-library-heading .section-description {
+  margin-top: 15px;
+}
+
+.review-library-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.review-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(480px, 100%);
+  padding: 13px 16px;
+  border: 1px solid #dfe7e0;
+  border-radius: 8px;
+  background: white;
+  color: #7a897f;
+}
+
+.review-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--aprf-dark);
+  font: inherit;
+  font-size: 14px;
+}
+
+.review-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #66756a;
+  font-size: 13px;
+}
+
+.review-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.review-filter-list button {
+  padding: 9px 17px;
+  border: 1px solid #dce5dd;
+  border-radius: 30px;
+  background: white;
+  color: #5e6d62;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.review-filter-list button.active,
+.review-filter-list button:hover {
+  border-color: var(--aprf-dark);
+  background: var(--aprf-dark);
+  color: white;
+}
+
+.review-library-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 350px;
+  margin-top: 30px;
+  padding: 40px 24px;
+  border: 1px dashed #cbd9cd;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  text-align: center;
+}
+
+.review-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 75px;
+  height: 75px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: #eaf3ec;
+  color: var(--aprf-green);
+}
+
+.review-empty-label {
+  color: #87958a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.review-library-empty h3 {
+  margin: 12px 0;
+  color: var(--aprf-dark);
+  font-size: 25px;
+}
+
+.review-library-empty p {
+  max-width: 490px;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.review-clear-filters {
+  margin-top: 15px;
+  padding: 10px 16px;
+  border: 1px solid #d6e2d8;
+  border-radius: 6px;
+  background: white;
+  color: var(--aprf-dark);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.review-library-disclaimer {
+  margin-top: 18px;
+  color: #7b887e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   REVIEW PAPERS - CLOSING
+========================================= */
+
+.review-closing {
+  padding: 100px 0;
+  background: var(--aprf-deep);
+  color: white;
+  text-align: center;
+}
+
+.review-closing-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.review-closing-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 65px;
+  height: 65px;
+  margin-bottom: 25px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: #b4dfc0;
+}
+
+.review-closing .section-label {
+  color: #a8d7b6;
+}
+
+.review-closing h2 {
+  max-width: 760px;
+  margin: 20px 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.25;
+}
+
+.review-closing h2 span {
+  display: block;
+  color: #a9dbb8;
+}
+
+.review-closing p {
+  max-width: 620px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.review-closing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.review-closing-actions .primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.review-closing-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* =========================================
+   REVIEW PAPERS - RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .review-principles,
+  .review-theme-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .review-process-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .review-themes-heading {
+    display: block;
+  }
+
+  .review-themes-heading .section-description {
+    margin-top: 15px;
+  }
+}
+
+@media (max-width: 600px) {
+  .review-hero {
+    min-height: 570px;
+  }
+
+  .review-hero h1 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+  }
+
+  .review-hero-content p {
+    font-size: 15px;
+  }
+
+  .review-hero-bottom {
+    align-items: flex-start;
+    gap: 8px;
+    flex-direction: column;
+  }
+
+  .review-principles,
+  .review-theme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .review-principle-card {
+    padding: 25px;
+  }
+
+  .review-theme-card > p {
+    min-height: auto;
+  }
+
+  .review-stage {
+    grid-template-columns: 28px 22px 1fr 16px;
+    gap: 9px;
+    padding: 15px 12px;
+  }
+
+  .review-stage-title {
+    font-size: 12px;
+  }
+
+  .review-process-detail {
+    min-height: 350px;
+    padding: 27px;
+  }
+
+  .review-library-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .review-search {
+    width: 100%;
+  }
+
+  .review-closing {
+    padding: 75px 0;
+  }
+
+  .review-closing-actions {
+    flex-direction: column;
+  }
+}

@@ -1,0 +1,162 @@
+/* Header / homepage / footer breakpoints */
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 900px) {
+  .pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-grid {
+    gap: 40px;
+  }
+
+  .research-grid,
+  .publications-grid {
+    gap: 15px;
+  }
+
+  .research-card-content {
+    padding: 19px;
+  }
+
+  .footer-main {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width: 650px) {
+  .hero-section {
+    min-height: 460px;
+  }
+
+  .hero-content {
+    padding-top: 36px;
+  }
+
+  .hero-content h1 {
+    font-size: 48px;
+    letter-spacing: -1.5px;
+  }
+
+  .hero-bottom {
+    margin-top: 65px;
+    font-size: 8px;
+    gap: 15px;
+  }
+
+  .hero-side-label {
+    display: none;
+  }
+
+  .pillars-grid,
+  .about-grid,
+  .research-grid,
+  .publications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pillars-grid {
+    gap: 25px;
+  }
+
+  .pillar-card {
+    padding-left: 20px;
+  }
+
+  .about-visual {
+    height: 380px;
+  }
+
+  .about-content {
+    margin-top: 15px;
+  }
+
+  .section-topline {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .research-image {
+    height: 230px;
+  }
+
+  .research-card-content > p,
+  .publication-content h3 {
+    min-height: unset;
+  }
+
+  .research-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .development-content {
+    padding-top: 75px;
+  }
+
+  .development-topics {
+    flex-direction: column;
+    gap: 17px;
+    margin-top: 45px;
+  }
+
+  .event-card {
+    gap: 15px;
+    padding-inline: 0;
+  }
+
+  .event-info h3 {
+    font-size: 17px;
+  }
+
+  .event-date {
+    width: 58px;
+    height: 68px;
+  }
+
+  .event-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .cta-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 35px 20px;
+  }
+
+  .footer-bottom {
+    padding-top: 20px;
+    padding-bottom: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media(max-width: 390px) {
+  .brand-mark {
+    font-size: 32px;
+  }
+
+  .brand-details strong {
+    font-size: 10px;
+  }
+
+  .brand-details small {
+    font-size: 8px;
+  }
+
+  .hero-content h1 {
+    font-size: 41px;
+  }
+
+  .footer-main {
+    grid-template-columns: 1fr;
+  }
+}
