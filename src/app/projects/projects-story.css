@@ -1,0 +1,233 @@
+/*
+ * Ongoing and Completed Projects page styles, shared by both pages
+ * (src/app/projects/ongoing/page.tsx, src/app/projects/completed/page.tsx)
+ * and their components in src/components/projects/story/.
+ * Same look as the policy research pages.
+ *   .oh-*  hero (photo, label, title, subtitle, actions)
+ *   .o-heading  section headings (global .section-label / .section-heading)
+ *   .oi-*  intro: three strands merging into one goal (scroll build)
+ *   .owf-* project workflow (five stages, worded per page)
+ *   .ods-* projects by research domain
+ * Everything is fully visible without JavaScript; dimming applies only once
+ * the script adds .is-anim, and nothing moves with "reduce motion".
+ */
+
+/* ---------- Hero ----------
+   Same pattern as the policy research page heroes (.eh-* on those pages). */
+.oh {
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: clamp(18px, 2.2vw, 28px) 0 clamp(52px, 7vw, 88px);
+  background: radial-gradient(ellipse 60% 90% at 85% 0%, rgba(57, 201, 121, 0.12), transparent 70%), linear-gradient(180deg, #0b291e 0%, #0d3324 100%);
+  border-bottom: 1px solid rgba(139, 217, 169, 0.18);
+  color: #ffffff;
+}
+.oh-photo { position: absolute; inset: 0; z-index: 0; }
+/* framed on the terraces and river, below the hazy sky */
+.oh-photo img { object-fit: cover; } /* framing set per page (projectPages.ts) */
+.oh-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 41, 30, 0.8) 0%, rgba(11, 41, 30, 0.6) 32%, rgba(11, 41, 30, 0.22) 56%, rgba(11, 41, 30, 0) 74%),
+    linear-gradient(0deg, rgba(11, 41, 30, 0.3) 0%, transparent 26%);
+}
+.oh-container { position: relative; z-index: 1; }
+.oh-breadcrumb { margin-bottom: clamp(36px, 5.5vw, 72px); font-size: 12px; }
+.oh-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.oh-breadcrumb li { color: rgba(255, 255, 255, 0.65); }
+.oh-breadcrumb li + li::before { content: "/"; margin-right: 10px; color: rgba(255, 255, 255, 0.35); }
+.oh-breadcrumb a { color: rgba(255, 255, 255, 0.72); text-decoration: none; transition: color 0.2s ease; }
+.oh-breadcrumb a:hover { color: #8bd9a9; }
+.oh-breadcrumb [aria-current] { color: #8bd9a9; }
+.oh-label {
+  display: flex; align-items: center; gap: 11px; margin: 0 0 14px;
+  color: #91ddb0; font-size: 11px; font-weight: 700; letter-spacing: 2.2px; text-transform: uppercase;
+}
+.oh-label span { display: block; width: 32px; height: 2px; background: #36c875; }
+.oh h1 {
+  max-width: 900px; margin: 0; color: #ffffff; font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(36px, 4.6vw, 60px); font-weight: 600; line-height: 1.08; letter-spacing: -1px; text-wrap: balance;
+  text-shadow: 0 2px 22px rgba(6, 26, 18, 0.55), 0 1px 3px rgba(6, 26, 18, 0.35);
+}
+.oh-subtitle {
+  max-width: 620px; margin: 16px 0 0; color: #8bd9a9;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(16px, 1.35vw, 19px); font-style: italic; line-height: 1.55; text-wrap: balance;
+  text-shadow: 0 1px 14px rgba(6, 26, 18, 0.7), 0 1px 2px rgba(6, 26, 18, 0.5);
+}
+.oh-breadcrumb, .oh-label, .oh-secondary { text-shadow: 0 1px 10px rgba(6, 26, 18, 0.6); }
+.oh-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 30px; }
+.oh-primary {
+  display: inline-flex; align-items: center; gap: 12px; padding: 15px 21px; border-radius: 5px; background: #119b50;
+  color: #ffffff; font-size: 13px; font-weight: 600; text-decoration: none; transition: background 0.25s ease, transform 0.25s ease;
+}
+.oh-primary:hover { background: #18b760; transform: translateY(-3px); }
+.oh-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: #ffffff; font-size: 13px; font-weight: 600; text-decoration: none; transition: color 0.25s ease;
+}
+.oh-secondary:hover { color: #8bd9a9; }
+.oh-primary:focus-visible, .oh-secondary:focus-visible { outline: 2px solid #8bd9a9; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .oh-primary:hover { transform: none; } }
+.oh h1 [data-ra], .oh-subtitle [data-ra] { color: inherit; font-style: inherit; }
+@media (max-width: 760px) {
+  .oh-photo::after { background: linear-gradient(180deg, rgba(11, 41, 30, 0.5) 0%, rgba(11, 41, 30, 0.62) 55%, rgba(11, 41, 30, 0.72) 100%); }
+}
+@media (max-width: 600px) { .oh-actions { flex-direction: column; align-items: flex-start; gap: 18px; } }
+
+/* ---------- Section headings (as on the policy research pages) ---------- */
+/* every content section uses the same vertical rhythm */
+.oi.section, .owf, .ods { padding: clamp(36px, 4vw, 56px) 0; }
+.o-heading { max-width: 780px; margin: 0 auto clamp(22px, 2.5vw, 30px); text-align: center; }
+.o-heading .section-heading { margin-left: auto; margin-right: auto; color: var(--aprf-dark); }
+.o-heading p { max-width: 640px; margin: 0 auto; color: var(--aprf-muted); font-size: 16px; line-height: 1.8; }
+
+/* ---------- About our work (.oi-*): three strands merging into one goal ---------- */
+.oi.section { background: #ffffff; }
+.owf + .oi.section { border-top: 1px solid var(--aprf-border); } /* intro after the workflow (Ongoing) */
+.oi-figure:last-child { margin-bottom: 0; }
+.oi-step {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 16px;
+  color: var(--aprf-dark); font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(22px, 2.2vw, 28px); font-weight: 600; line-height: 1.2;
+}
+.oi-step > span {
+  display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--aprf-green); color: #ffffff; font-family: "DM Sans", sans-serif; font-size: 15px; font-weight: 700;
+}
+.oi-step-link { width: fit-content; margin-top: 8px; text-decoration: none; transition: color 0.2s ease; }
+.oi-step-link:hover, .oi-step-link:focus-visible { color: var(--aprf-green); }
+.oi-figure { margin: 0 0 32px; }
+.oi-card {
+  padding: clamp(20px, 3vw, 32px); border: 1px solid var(--aprf-border); border-radius: 22px;
+  background: linear-gradient(180deg, #f6fbf8 0%, #ffffff 100%); text-align: center;
+}
+.oi-caption {
+  max-width: 760px; margin: 22px auto 0; padding-top: 18px; border-top: 1px solid var(--aprf-border);
+  color: #3d4b43; font-size: 16.5px; line-height: 1.8; text-align: center; text-wrap: balance;
+}
+.oi-nodes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin: 0 auto; padding: 0; list-style: none; }
+.oi-nodes li { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--aprf-dark); }
+.oi-tile {
+  display: grid; place-items: center; width: 120px; height: 104px; margin-bottom: 6px; border-radius: 18px;
+  background: #e6f5ec; color: var(--aprf-green); box-shadow: 0 12px 26px -18px rgba(17, 155, 80, 0.6);
+}
+.oi-nodes strong { font-size: 16px; line-height: 1.35; }
+.oi-nodes small { max-width: 250px; color: var(--aprf-muted); font-size: 14px; line-height: 1.55; }
+.oi-merge { display: block; width: 100%; max-width: 900px; height: 60px; margin: 10px auto 0; overflow: visible; }
+.oi-merge path { fill: none; stroke: var(--aprf-green); stroke-width: 2; stroke-dasharray: 5 5; }
+.oi-goal {
+  display: inline-flex; align-items: center; gap: 12px; margin: 0; padding: 14px 26px; border-radius: 999px;
+  background: var(--aprf-dark); color: #ffffff; text-align: left;
+  font-family: var(--font-playfair), Georgia, serif; font-size: 22px; font-weight: 600;
+}
+.oi-goal svg { color: #8bd9a9; }
+.oi-goal small { display: block; color: #8bd9a9; font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+.oi-nodes li, .oi-merge path, .oi-goal { transition: opacity 0.45s ease, transform 0.45s ease; }
+.oi-flow.is-anim .oi-nodes li:not(.is-lit) { opacity: 0.4; }
+.oi-flow.is-anim .oi-merge path:not(.is-lit) { opacity: 0.15; }
+.oi-flow.is-anim .oi-goal:not(.is-lit) { opacity: 0.35; transform: scale(0.96); }
+
+/* ---------- Project workflow (.owf-*, both pages) ----------
+   Same light look as the rest of the page: white section, stages inside a
+   card like the intro's; across on desktop, down the left on smaller screens. */
+.owf { background: #ffffff; border-top: 1px solid var(--aprf-border); }
+
+/* a dot per stage on one line, an equal-height card under each dot */
+.owf-path { position: relative; --dot: 60px; }
+.owf-line {
+  position: absolute; top: calc(var(--dot) / 2 - 1.5px);
+  left: calc(100% / var(--n) / 2); right: calc(100% / var(--n) / 2);
+  height: 3px; border-radius: 3px; background: #dbe6de;
+}
+.owf-fill { position: absolute; inset: 0; border-radius: 3px; background: var(--aprf-green); transform-origin: left; }
+.owf-stages { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.owf-stage { display: flex; flex-direction: column; align-items: center; }
+.owf-dot {
+  position: relative; z-index: 1; flex: none; display: grid; place-items: center; width: var(--dot); height: var(--dot); margin-bottom: 16px;
+  border-radius: 50%; background: #ffffff; color: var(--aprf-green); border: 2px solid var(--aprf-green);
+  box-shadow: 0 0 0 6px #ffffff, 0 10px 22px -12px rgba(17, 155, 80, 0.55);
+}
+/* small pointer from the card up to its dot */
+.owf-card {
+  position: relative; display: flex; flex-direction: column; flex: 1; width: 100%; padding: 20px 18px 16px;
+  border: 1px solid var(--aprf-border); border-radius: 16px; text-align: center;
+  background: linear-gradient(180deg, #f6fbf8 0%, #ffffff 100%);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.owf-card::before {
+  content: ""; position: absolute; top: -7px; left: 50%; width: 12px; height: 12px; transform: translateX(-50%) rotate(45deg);
+  background: #f6fbf8; border-top: 1px solid var(--aprf-border); border-left: 1px solid var(--aprf-border);
+}
+.owf-num { display: block; margin-bottom: 6px; color: var(--aprf-green); font-size: 11px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.owf-card h3 { margin: 0 0 8px; color: var(--aprf-dark); font-family: "DM Sans", sans-serif; font-size: 16.5px; font-weight: 700; line-height: 1.3; }
+.owf-card p { margin: 0 0 16px; color: var(--aprf-muted); font-size: 14px; line-height: 1.6; }
+/* output pinned to the bottom so all five line up */
+.owf-produces { margin-top: auto; min-height: 74px; padding-top: 12px; border-top: 1px dashed #cfe0d5; } /* room for a two-line output */
+.owf-produces small { display: block; margin-bottom: 6px; color: #7a8a80; font-size: 10.5px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; }
+.owf-produces span { display: inline-flex; align-items: center; gap: 6px; color: #0b7a3e; font-size: 13.5px; font-weight: 700; line-height: 1.35; }
+.owf-produces svg { flex: none; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .owf-card:hover { transform: translateY(-4px); border-color: rgba(17, 155, 80, 0.45); box-shadow: 0 18px 34px -22px rgba(17, 155, 80, 0.7); }
+}
+
+/* finish: same dark pill as the intro's goal */
+.owf-finish { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 28px; text-align: center; }
+.owf-finish-badge {
+  display: inline-flex; align-items: center; gap: 10px; padding: 12px 24px; border-radius: 999px;
+  background: var(--aprf-dark); color: #fff; font-family: var(--font-playfair), Georgia, serif; font-size: 20px; font-weight: 600;
+}
+.owf-finish-badge svg { color: #8bd9a9; }
+.owf-finish p { margin: 0; color: #3d4b43; font-size: 15.5px; }
+.owf-finish a { color: var(--aprf-green); font-weight: 700; text-underline-offset: 3px; }
+.owf-finish a:hover { color: #0b7a3e; }
+
+/* scroll build: line fills, stages light up in turn (only once JS runs) */
+.owf-path.is-anim .owf-fill { transform: scaleX(0); transition: transform 1.8s ease 0.2s; }
+.owf-path.is-anim.is-in .owf-fill { transform: scaleX(1); }
+.owf-path.is-anim .owf-stage, .owf-path.is-anim .owf-finish { opacity: 0.25; transform: translateY(12px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.owf-path.is-anim.is-in .owf-stage, .owf-path.is-anim.is-in .owf-finish { opacity: 1; transform: none; transition-delay: calc(0.25s + var(--i) * 0.35s); }
+
+@media (max-width: 900px) {
+  .owf-path { --dot: 48px; }
+  .owf-line { top: calc(var(--dot) / 2); bottom: 140px; left: calc(var(--dot) / 2 - 1.5px); right: auto; width: 3px; height: auto; }
+  .owf-fill { transform-origin: top; }
+  .owf-path.is-anim .owf-fill { transform: scaleY(0); }
+  .owf-path.is-anim.is-in .owf-fill { transform: scaleY(1); }
+  .owf-stages { grid-template-columns: 1fr; gap: 18px; }
+  .owf-stage { flex-direction: row; align-items: flex-start; gap: 16px; }
+  .owf-dot { margin: 6px 0 0; }
+  .owf-card { text-align: left; }
+  .owf-card::before { top: 22px; left: -7px; transform: rotate(-45deg); }
+}
+
+/* ---------- Projects by research domain (.ods-*) ---------- */
+.ods { background: #fff; }
+.ods-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ods-card { --c: #0b7a3e; display: flex; flex-direction: column; overflow: hidden; border-radius: 18px; background: #fff; border: 1px solid var(--aprf-border); box-shadow: 0 12px 32px rgba(18, 60, 43, 0.07); }
+.ods-card.is-economic { --c: var(--domain-economic, #173b52); }
+.ods-card.is-social { --c: var(--domain-social, #8e2852); }
+.ods-card.is-environmental { --c: var(--domain-environmental, #0b7a3e); }
+.ods-photo { position: relative; height: 190px; overflow: hidden; border-bottom: 4px solid var(--c); }
+.ods-photo img { object-fit: cover; }
+.ods-body { display: flex; flex-direction: column; flex: 1; padding: 24px; }
+.ods-body h3 { margin: 0 0 16px; color: var(--aprf-dark); font-family: "DM Sans", sans-serif; font-size: 18px; font-weight: 700; line-height: 1.3; }
+.ods-slot { display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; min-height: 96px; padding: 16px; border-radius: 12px; border: 2px dashed #c5d3c9; background: #f8fbf9; text-align: center; }
+.ods-slot strong { color: var(--c); font-size: 15px; }
+.ods-slot small { color: #5a6a61; font-size: 13px; }
+.ods-link { display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; margin-top: auto; padding-top: 20px; color: var(--c); font-weight: 700; font-size: 15px; text-decoration: none; }
+.ods-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.ods-note { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 32px 0 0; padding-top: 24px; border-top: 1px solid var(--aprf-border); color: #4f5f55; font-size: 15px; text-align: center; }
+.ods-note svg { flex: none; color: #119b50; }
+.ods-note a { color: #0b7a3e; font-weight: 600; }
+
+.ods-link:focus-visible { outline: 2px solid #119b50; outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .ods-grid { grid-template-columns: 1fr; }
+  .ods-photo { height: 210px; }
+}
+@media (max-width: 760px) {
+  .oi-nodes { grid-template-columns: 1fr; gap: 28px; }
+  .oi-merge { display: none; }
+  .oi-goal { margin-top: 24px; font-size: 19px; }
+}

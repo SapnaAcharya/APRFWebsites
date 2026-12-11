@@ -1,8 +1,8 @@
-
-import OngoingProjectsHero from "@/components/projects/OngoingProjectsHero";
-import OngoingProjectsIntroduction from "@/components/projects/OngoingProjectsIntroduction";
-import OngoingProjectList from "@/components/projects/OngoingProjectList";
-import OngoingProjectsClosing from "@/components/projects/OngoingProjectsClosing";
+import ProjectsHero from "@/components/projects/story/ProjectsHero";
+import ProjectDomains from "@/components/projects/story/ProjectDomains";
+import ProjectWorkflow from "@/components/projects/story/ProjectWorkflow";
+import ProjectsIntro from "@/components/projects/story/ProjectsIntro";
+import "../projects-story.css";
 
 export const metadata = {
   title: "Ongoing Projects | APRF",
@@ -10,13 +10,18 @@ export const metadata = {
     "Explore ongoing research projects and initiatives of Apex Policy Research Foundation.",
 };
 
+/*
+ * Projects first, then context: hero, project portfolio, how we carry out
+ * each project, about our ongoing work. Shares its sections with the
+ * Completed Projects page; content in projectPages.ts.
+ */
 export default function OngoingProjectsPage() {
   return (
     <>
-      <OngoingProjectsHero />
-      <OngoingProjectsIntroduction />
-      <OngoingProjectList />
-      <OngoingProjectsClosing />
+      <ProjectsHero page="ongoing" />
+      <ProjectDomains page="ongoing" />
+      <ProjectWorkflow page="ongoing" />
+      <ProjectsIntro page="ongoing" />
     </>
   );
 }
