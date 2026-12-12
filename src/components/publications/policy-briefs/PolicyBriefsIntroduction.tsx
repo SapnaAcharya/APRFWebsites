@@ -1,27 +1,18 @@
-import { BookOpen, Lightbulb, Target } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { InsightsScene, PerspectivesScene, DecisionsScene } from "./PolicyBriefScenes";
 
-const themes = [
-  {
-    icon: BookOpen,
-    number: "01",
-    title: "Research-Based Insights",
-    description:
-      "Presenting research and evidence in a concise format to help readers understand important policy issues.",
-  },
-  {
-    icon: Lightbulb,
-    number: "02",
-    title: "Policy Perspectives",
-    description:
-      "Highlighting relevant perspectives and considerations around economic, social, and environmental policy.",
-  },
-  {
-    icon: Target,
-    number: "03",
-    title: "Informed Decisions",
-    description:
-      "Making research knowledge more accessible to policymakers, institutions, practitioners, and interested readers.",
-  },
+/*
+ * About Policy Briefs: three parts, each a drawn scene beside its existing
+ * title and description. Everything is visible at once: no scroll steps,
+ * numbering or animation, so it does not suggest a fixed APRF process.
+ * Styles: .pb-* and .ps-* in src/styles/pages/publications/policy-briefs.css.
+ */
+
+const domains = [
+  { name: "Economic", href: "/policy-research/economic", tone: "economic" },
+  { name: "Social", href: "/policy-research/social", tone: "social" },
+  { name: "Environmental", href: "/policy-research/environmental", tone: "environmental" },
 ];
 
 export default function PolicyBriefsIntroduction() {
@@ -45,22 +36,49 @@ export default function PolicyBriefsIntroduction() {
           </p>
         </div>
 
-        <div className="policy-briefs-themes">
-          {themes.map((theme) => {
-            const Icon = theme.icon;
+        <div className="pb-scenes fam-policy">
+          <article className="pb-scene-card">
+            <div className="pb-scene-art">
+              <InsightsScene />
+            </div>
+            <h3>Research-Based Insights</h3>
+            <p>
+              Presenting research and evidence in a concise format to help
+              readers understand important policy issues.
+            </p>
+          </article>
 
-            return (
-              <article className="policy-brief-theme" key={theme.number}>
-                <div className="policy-brief-theme-top">
-                  <span>{theme.number}</span>
-                  <Icon size={25} strokeWidth={1.6} />
-                </div>
+          <article className="pb-scene-card">
+            <div className="pb-scene-art">
+              <PerspectivesScene />
+            </div>
+            <h3>Policy Perspectives</h3>
+            <p>
+              Highlighting relevant perspectives and considerations around
+              economic, social, and environmental policy.
+            </p>
+            <ul className="pb-scene-links">
+              {domains.map(({ name, href, tone }) => (
+                <li key={name}>
+                  <Link href={href} className={`tone-${tone}`}>
+                    {name}
+                    <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </article>
 
-                <h3>{theme.title}</h3>
-                <p>{theme.description}</p>
-              </article>
-            );
-          })}
+          <article className="pb-scene-card">
+            <div className="pb-scene-art">
+              <DecisionsScene />
+            </div>
+            <h3>Informed Decisions</h3>
+            <p>
+              Making research knowledge more accessible to policymakers,
+              institutions, practitioners, and interested readers.
+            </p>
+          </article>
         </div>
       </div>
     </section>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, FileSearch, Library } from "lucide-react";
+import PublicationListing from "@/components/publications/PublicationListing";
 
 export default function RecommendationLibrary() {
   return (
@@ -26,6 +27,10 @@ export default function RecommendationLibrary() {
           </div>
         </div>
 
+        <PublicationListing
+          categories="policy-recommendations"
+          searchLabel="Search policy recommendations"
+        >
         <div className="policy-rec-library-empty">
           <div className="policy-rec-library-empty-icon">
             <FileSearch size={35} strokeWidth={1.4} />
@@ -42,6 +47,7 @@ export default function RecommendationLibrary() {
             <ArrowRight size={17} />
           </Link>
         </div>
+        </PublicationListing>
 
         <div className="policy-rec-library-footer">
           <span>APRF PUBLICATIONS</span>

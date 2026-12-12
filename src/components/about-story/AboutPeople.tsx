@@ -217,7 +217,7 @@ export default function AboutPeople() {
         />
 
         <div className="pg-flow" ref={flowRef}>
-          <Link href="/about/advisory-board" className={`pg-node is-board${on(1)}`}>
+          <Link href="/about/advisory-board" id="advisory-board" className={`pg-node is-board${on(1)}`}>
             <span className="pg-visual"><BoardScene /></span>
             <span className="pg-kicker">Governance</span>
             <span className="pg-title">Advisory Board</span>
@@ -227,7 +227,7 @@ export default function AboutPeople() {
 
           <Arrow word="guides" arrowRef={arrow1} />
 
-          <Link href="/about/team" className={`pg-node is-team${on(2)}`}>
+          <Link href="/about/team" id="team" className={`pg-node is-team${on(2)}`}>
             <span className="pg-visual"><TeamScene /></span>
             <span className="pg-kicker">Research team</span>
             <span className="pg-title">Team of Experts</span>

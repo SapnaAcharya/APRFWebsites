@@ -1,0 +1,200 @@
+/* ==========================================================================
+   Publication hero breadcrumb (src/components/publications/PublicationsBreadcrumb)
+   Same look as the policy research and projects breadcrumbs (.eh-, .ph-, .oh-).
+   ========================================================================== */
+
+/* Pinned to the top edge of the hero (same offset as .eh-breadcrumb's hero
+   padding), so the rest of the hero keeps its position */
+.pub-breadcrumb {
+  position: absolute;
+  z-index: 3;
+  top: clamp(18px, 2.2vw, 28px);
+  right: 0;
+  left: 0;
+  font-size: 12px;
+  text-shadow: 0 1px 10px rgba(6, 26, 18, 0.6);
+}
+
+.pub-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-breadcrumb li {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.pub-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.pub-breadcrumb a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.pub-breadcrumb a:hover {
+  color: #8bd9a9;
+}
+
+.pub-breadcrumb [aria-current] {
+  color: #8bd9a9;
+}
+
+/* --------------------------------------------------------------------------
+   Hero size: every publication hero (they all start with the breadcrumb)
+   uses the same spacing and type scale as the Policy Research and Projects
+   heroes (.eh / .ph / .oh), so all hero banners share one height.
+   -------------------------------------------------------------------------- */
+section:has(> .pub-breadcrumb) {
+  display: block;
+  min-height: 0;
+  /* breadcrumb offset + its line + the gap below it, as on .eh */
+  padding: calc(clamp(18px, 2.2vw, 28px) + 18px + clamp(36px, 5.5vw, 72px)) 0 clamp(52px, 7vw, 88px);
+}
+
+section:has(> .pub-breadcrumb) :is([class*="-hero-container"], [class*="-hero-content"], [class*="-hero-text"]) {
+  display: block;
+  min-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* The old per-page wrappers were narrow (two-column layouts); let the
+   title use the full container width so it sits on one line on desktop,
+   as the policy titles do */
+section:has(> .pub-breadcrumb) :is([class*="-hero-content"], [class*="-hero-text"]):not(.container),
+section:has(> .pub-breadcrumb) .container[class*="-hero-content"] > div {
+  width: auto;
+  max-width: none;
+}
+
+section:has(> .pub-breadcrumb) :is([class*="-eyebrow"], [class*="-hero-label"]) {
+  margin: 0 0 14px;
+}
+
+section:has(> .pub-breadcrumb) h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(30px, 3.1vw, 46px);
+  /* one line takes the same space as the policy title (60px x 1.08) */
+  line-height: max(1.08em, calc(clamp(36px, 4.6vw, 60px) * 1.08));
+  letter-spacing: -1px;
+  text-wrap: balance;
+}
+
+section:has(> .pub-breadcrumb) h1 br {
+  display: none;
+}
+
+section:has(> .pub-breadcrumb) h1 span {
+  display: inline;
+  /* the <br> above is hidden, so keep a space between the two parts */
+  margin-left: 0.25em;
+}
+
+section:has(> .pub-breadcrumb) h1 ~ p {
+  max-width: 860px;
+  margin: 16px 0 0;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.55;
+}
+
+section:has(> .pub-breadcrumb) [class$="-actions"] {
+  margin-top: 30px;
+}
+
+/* --------------------------------------------------------------------------
+   Hero background photo (src/components/publications/graphics/HeroPhoto)
+   Sits above the hero's own dark background and below everything else,
+   with the same left-side green fade as the Policy Research heroes.
+   -------------------------------------------------------------------------- */
+section:has(> .pub-hero-photo) {
+  isolation: isolate;
+}
+
+.pub-hero-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-position: 65% 45%;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.pub-hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 41, 30, 0.8) 0%, rgba(11, 41, 30, 0.6) 32%, rgba(11, 41, 30, 0.22) 56%, rgba(11, 41, 30, 0) 74%),
+    linear-gradient(0deg, rgba(11, 41, 30, 0.3) 0%, transparent 26%);
+}
+
+/* Clean photo heroes, like the Policy Research heroes: only the photo and
+   its left-side fade. The old full-width dark overlays, the vertical word
+   stacks on the right and the small-caps bottom strip are hidden. */
+section:has(> .pub-hero-photo) > [class$="-hero-overlay"],
+section:has(> .pub-hero-photo) .publications-hero-caption,
+section:has(> .pub-hero-photo) .policy-briefs-hero-note,
+section:has(> .pub-hero-photo) [class$="-hero-side"],
+section:has(> .pub-hero-photo) [class$="-hero-bottom"] {
+  display: none;
+}
+
+/* Soft shadow keeps the text crisp over the lighter parts of the photo */
+section:has(> .pub-hero-photo) :is(h1, p, span, a.text-button, [class*="-secondary"], [class*="-text-"]) {
+  text-shadow: 0 1px 12px rgba(6, 26, 18, 0.55);
+}
+
+section:has(> .pub-hero-photo) :is(.primary-button, [class*="-primary-btn"]) {
+  text-shadow: none;
+}
+
+@media (max-width: 760px) {
+  /* text covers the full width on phones: an even, slightly darker wash */
+  .pub-hero-photo::after {
+    background: linear-gradient(180deg, rgba(11, 41, 30, 0.62) 0%, rgba(11, 41, 30, 0.72) 55%, rgba(11, 41, 30, 0.82) 100%);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Section spacing: every section on the publication pages uses the same
+   tighter spacing as the redesigned Policy Research pages (.ev / .ex / .ej),
+   instead of the site-wide 100px from .section.
+   -------------------------------------------------------------------------- */
+.pub-pages .section {
+  padding-top: clamp(40px, 5vw, 60px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
+
+/* sections that set their own spacing instead of using .section */
+.pub-pages :is(.publications-intro, .publication-categories, .opinions-featured) {
+  padding-top: clamp(40px, 5vw, 60px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
+
+/* closing call-to-action blocks: same as the Policy Research closing */
+.pub-pages :is(
+  .publications-closing, .policy-briefs-closing, .research-articles-closing,
+  .research-journals-closing, .research-reports-closing, .review-closing,
+  .aprf-bulletin-closing, .study-closing,
+  .policy-rec-closing, .opinions-closing, .perspective-closing
+) {
+  padding-top: clamp(36px, 4vw, 48px);
+}
+
+.pub-pages :is(
+  .publications-closing, .policy-briefs-closing, .research-articles-closing,
+  .research-journals-closing, .research-reports-closing, .review-closing,
+  .aprf-bulletin-closing, .study-closing
+) {
+  padding-bottom: clamp(36px, 4vw, 48px);
+}

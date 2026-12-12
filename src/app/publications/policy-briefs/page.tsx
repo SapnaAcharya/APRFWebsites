@@ -1,7 +1,6 @@
 import PolicyBriefsHero from "@/components/publications/policy-briefs/PolicyBriefsHero";
 import PolicyBriefsIntroduction from "@/components/publications/policy-briefs/PolicyBriefsIntroduction";
 import PolicyBriefLibrary from "@/components/publications/policy-briefs/PolicyBriefLibrary";
-import PolicyBriefsClosing from "@/components/publications/policy-briefs/PolicyBriefsClosing";
 
 export const metadata = {
   title: "Policy Briefs | APRF",
@@ -15,7 +14,6 @@ export default function PolicyBriefsPage() {
       <PolicyBriefsHero />
       <PolicyBriefsIntroduction />
       <PolicyBriefLibrary />
-      <PolicyBriefsClosing />
     </>
   );
 }

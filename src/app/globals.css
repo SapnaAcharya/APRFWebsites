@@ -63,6 +63,7 @@
 @import "../styles/pages/publications/publications.css";
 @import "../styles/pages/publications/policy-briefs.css";
 @import "../styles/pages/publications/research-articles.css";
+@import "../styles/pages/publications/research-journals.css";
 @import "../styles/pages/publications/research-reports.css";
 @import "../styles/pages/publications/aprf-bulletin.css";
 @import "../styles/pages/publications/policy-recommendations.css";
@@ -70,11 +71,18 @@
 @import "../styles/pages/publications/perspective-papers.css";
 @import "../styles/pages/publications/review-papers.css";
 @import "../styles/pages/publications/study-reports-and-blogs.css";
+@import "../styles/pages/publications/listing.css";
+@import "../styles/pages/publications/breadcrumb.css";
+@import "../styles/pages/publications/graphics.css";
 @import "../styles/pages/events/events.css";
 @import "../styles/pages/contact/contact-hero.css";
 @import "../styles/pages/contact/contact-introduction.css";
+@import "../styles/pages/contact/contact-information.css";
 @import "../styles/pages/contact/contact-form.css";
 @import "../styles/pages/contact/contact-location.css";
-@import "../styles/pages/contact/contact-collaboration.css";
-@import "../styles/pages/contact/contact-closing.css";
+@import "../styles/pages/contact/contact-diagrams.css";
 @import "../styles/pages/about/profiles-coming-soon.css";
+
+/* Keep homepage styles in the root stylesheet so Next.js emits them in a
+   predictable order with the shared and legacy global styles above. */
+@import "./home.css";

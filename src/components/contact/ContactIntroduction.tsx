@@ -2,31 +2,25 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  BookOpen,
-  Handshake,
-  MessagesSquare,
-  ArrowUpRight,
-} from "lucide-react";
+import { ContactPath, type ContactItem } from "./ContactDiagrams";
 
-const contactAreas = [
+/* The link text below is new wording, pending APRF approval. */
+
+const contactAreas: [ContactItem, ContactItem, ContactItem] = [
   {
-    number: "01",
-    icon: BookOpen,
+    icon: "book-open",
     title: "Research Inquiries",
     description:
       "Connect with us regarding research activities, policy areas, publications, and evidence-based insights.",
   },
   {
-    number: "02",
-    icon: Handshake,
+    icon: "handshake",
     title: "Institutional Collaboration",
     description:
       "Explore opportunities for institutional partnerships, joint research initiatives, and knowledge exchange.",
   },
   {
-    number: "03",
-    icon: MessagesSquare,
+    icon: "messages",
     title: "Policy Dialogue",
     description:
       "Engage with us in conversations, discussions, and initiatives focused on policy and sustainable development.",
@@ -67,44 +61,7 @@ export default function ContactIntroduction() {
           </p>
         </motion.div>
 
-        <div className="contact-intro-grid">
-          {contactAreas.map((area, index) => {
-            const Icon = area.icon;
-
-            return (
-              <motion.article
-                key={area.number}
-                className="contact-intro-card"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{
-                  duration: 0.6,
-                  delay: index * 0.15,
-                }}
-              >
-                <div className="contact-intro-card-top">
-                  <span className="contact-intro-number">
-                    {area.number}
-                  </span>
-
-                  <div className="contact-intro-icon">
-                    <Icon size={23} strokeWidth={1.7} />
-                  </div>
-                </div>
-
-                <h3>{area.title}</h3>
-
-                <p>{area.description}</p>
-
-                <div className="contact-intro-card-line">
-                  <span />
-                  <ArrowUpRight size={18} />
-                </div>
-              </motion.article>
-            );
-          })}
-        </div>
+        <ContactPath items={contactAreas} href="/contact#contact-form" linkText="Write to us about this" />
       </div>
     </section>
   );

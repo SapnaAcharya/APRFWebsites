@@ -175,61 +175,6 @@
   margin-bottom: 5px;
 }
 
-.policy-briefs-themes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--aprf-border);
-  border-bottom: 1px solid var(--aprf-border);
-}
-
-.policy-brief-theme {
-  padding: 32px 30px 35px;
-  border-right: 1px solid var(--aprf-border);
-  transition: background 0.3s ease;
-}
-
-.policy-brief-theme:first-child {
-  padding-left: 0;
-}
-
-.policy-brief-theme:last-child {
-  padding-right: 0;
-  border-right: none;
-}
-
-.policy-brief-theme:hover {
-  background: #f8fbf8;
-}
-
-.policy-brief-theme-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 32px;
-  color: var(--aprf-green);
-}
-
-.policy-brief-theme-top span {
-  color: #9aa99e;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.policy-brief-theme h3 {
-  margin: 0 0 13px;
-  color: var(--aprf-dark);
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 22px;
-  font-weight: 600;
-}
-
-.policy-brief-theme p {
-  margin: 0;
-  color: var(--aprf-muted);
-  font-size: 14px;
-  line-height: 1.8;
-}
-
 /* =========================================
    POLICY BRIEF LIBRARY
 ========================================= */
@@ -522,26 +467,6 @@
     letter-spacing: 0.8px;
   }
 
-  .policy-briefs-themes {
-    grid-template-columns: 1fr;
-  }
-
-  .policy-brief-theme,
-  .policy-brief-theme:first-child,
-  .policy-brief-theme:last-child {
-    padding: 25px 0;
-    border-right: none;
-    border-bottom: 1px solid var(--aprf-border);
-  }
-
-  .policy-brief-theme:last-child {
-    border-bottom: none;
-  }
-
-  .policy-brief-theme-top {
-    margin-bottom: 20px;
-  }
-
   .policy-brief-library-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -579,5 +504,150 @@
 
   .policy-briefs-closing-mark span:last-child {
     font-size: 6px;
+  }
+}
+
+/* About Policy Briefs: three drawn scenes, each with its own text */
+.pb-scenes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.pb-scene-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 20px 26px;
+  border: 1px solid #dbe7ee;
+  border-radius: 18px;
+  background: #fff;
+}
+
+.pb-scene-art {
+  margin-bottom: 20px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--fam-soft), #fff);
+}
+
+.pb-scene-card h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+
+.pb-scene-card p {
+  margin: 0;
+  color: #4d5f55;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.pb-scene-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pb-scene-links a {
+  --tone: var(--fam-ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border: 1px solid color-mix(in srgb, var(--tone) 30%, #ffffff);
+  border-radius: 999px;
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pb-scene-links a.tone-economic { --tone: var(--domain-economic); }
+.pb-scene-links a.tone-social { --tone: var(--domain-social); }
+.pb-scene-links a.tone-environmental { --tone: var(--domain-environmental); }
+
+/* scene drawing (.ps-*) */
+.ps-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ps-page { fill: #fff; stroke: var(--fam-mid); stroke-width: 1.5; }
+.ps-page.is-faint { opacity: 0.7; }
+.ps-page.is-strong { stroke: var(--fam-ink); stroke-width: 1.8; filter: drop-shadow(0 6px 10px rgba(27, 95, 122, 0.18)); }
+.ps-ink { fill: var(--fam-ink); }
+.ps-line { fill: var(--fam-mid); opacity: 0.8; }
+.ps-key { fill: #e9a83a; }
+.ps-tag { fill: var(--fam-ink); }
+.ps-fold { fill: var(--fam-soft); stroke: var(--fam-ink); stroke-width: 1.2; }
+.ps-link { fill: none; stroke: var(--fam-mid); stroke-width: 2; }
+.ps-lens { fill: rgba(233, 168, 58, 0.12); stroke: var(--fam-ink); stroke-width: 3; }
+.ps-lens-handle { stroke: var(--fam-ink); stroke-width: 5; stroke-linecap: round; }
+
+.ps-ray { stroke: var(--fam-mid); stroke-width: 2; stroke-dasharray: 3 5; }
+.ps-lens-group { --tone: var(--fam-ink); color: var(--tone); }
+.ps-lens-fill { fill: color-mix(in srgb, var(--tone) 10%, #ffffff); }
+.ps-lens-ring { fill: none; stroke: var(--tone); stroke-width: 3; }
+.ps-lens-group.tone-economic, .ps-ray.tone-economic { --tone: var(--domain-economic); }
+.ps-lens-group.tone-social, .ps-ray.tone-social { --tone: var(--domain-social); }
+.ps-lens-group.tone-environmental, .ps-ray.tone-environmental { --tone: var(--domain-environmental); }
+.ps-ray { stroke: color-mix(in srgb, var(--tone, #1b5f7a) 45%, #ffffff); }
+
+.ps-person { fill: var(--fam-mid); }
+.ps-badge { fill: #fff; stroke: var(--fam-ink); stroke-width: 1.6; }
+.ps-scene g > svg { color: var(--fam-ink); }
+
+@media (max-width: 1050px) {
+  .pb-scenes {
+    grid-template-columns: 1fr;
+  }
+
+  .pb-scene-art {
+    max-width: 440px;
+  }
+}
+
+.ps-scene .ps-lens-group g > svg { color: var(--tone); }
+
+/* Motion: slow loops. All off for reduced motion (the components also skip them). */
+.ps-scan {
+  animation: ps-scan 5s ease-in-out infinite alternate;
+}
+
+@keyframes ps-scan {
+  from { transform: translateX(-42px); }
+  to { transform: translateX(8px); }
+}
+
+.ps-float {
+  animation: ps-float 5.6s ease-in-out infinite alternate;
+}
+
+@keyframes ps-float {
+  from { transform: translateY(-3px); }
+  to { transform: translateY(4px); }
+}
+
+.ps-flow {
+  animation: ps-flow 2.4s linear infinite;
+}
+
+@keyframes ps-flow {
+  to { stroke-dashoffset: -16; }
+}
+
+.ps-dot {
+  fill: #e9a83a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-scan,
+  .ps-float,
+  .ps-flow {
+    animation: none;
   }
 }

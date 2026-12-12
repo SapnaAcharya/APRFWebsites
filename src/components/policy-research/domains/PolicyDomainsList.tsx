@@ -33,7 +33,7 @@ interface PolicyDomain {
 // Titles and descriptions below are taken from the official
 // "Policy Research Domains" document. Social and Environmental topics
 // are title-only in that document, so no description is shown for them.
-const policyDomains: PolicyDomain[] = [
+export const policyDomains: PolicyDomain[] = [
   {
     id: "economic-domain",
     number: "01",

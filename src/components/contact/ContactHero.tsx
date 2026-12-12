@@ -8,7 +8,22 @@ import { ArrowDown, ArrowRight, Mail } from "lucide-react";
 export default function ContactHero() {
   return (
     <section className="contact-hero">
-      <div className="contact-hero-overlay" />
+      <div
+        className="pub-hero-photo"
+        style={{ backgroundImage: "url(/images/contact/contact-hero.jpg)" }}
+        aria-hidden="true"
+      />
+
+      <nav className="container pub-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li>
+            <span aria-current="page">Contact</span>
+          </li>
+        </ol>
+      </nav>
 
       <div className="container contact-hero-container">
         <motion.div

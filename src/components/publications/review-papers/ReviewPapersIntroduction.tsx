@@ -1,27 +1,20 @@
-import {
-  Search,
-  Layers3,
-  Lightbulb,
-} from "lucide-react";
+import DocAnatomy, { type DocPart } from "@/components/publications/graphics/DocAnatomy";
 
-const reviewPrinciples = [
+const parts: [DocPart, DocPart, DocPart] = [
   {
-    number: "01",
-    icon: Search,
+    icon: "search",
     title: "Explore Existing Research",
     description:
       "Examine relevant studies, publications, and available evidence surrounding a particular subject.",
   },
   {
-    number: "02",
-    icon: Layers3,
+    icon: "layers",
     title: "Connect Different Findings",
     description:
       "Bring together insights from multiple sources to understand common themes, differences, and emerging patterns.",
   },
   {
-    number: "03",
-    icon: Lightbulb,
+    icon: "lightbulb",
     title: "Develop Broader Insights",
     description:
       "Identify what existing knowledge tells us and where further investigation may be valuable.",
@@ -47,22 +40,8 @@ export default function ReviewPapersIntroduction() {
           </p>
         </div>
 
-        <div className="review-principles">
-          {reviewPrinciples.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <article className="review-principle-card" key={item.number}>
-                <div className="review-principle-top">
-                  <span>{item.number}</span>
-                  <Icon size={25} />
-                </div>
-
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            );
-          })}
+        <div className="ra-panel fam-research">
+          <DocAnatomy parts={parts} />
         </div>
 
         <p className="review-editorial-note">

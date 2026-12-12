@@ -1,31 +1,24 @@
 
-import {
-  Search,
-  Scale,
-  Lightbulb,
-} from "lucide-react";
+import DocAnatomy, { type DocPart } from "@/components/publications/graphics/DocAnatomy";
 
-const perspectives = [
+const parts: [DocPart, DocPart, DocPart] = [
   {
-    number: "01",
+    icon: "search",
     title: "Examine Complex Issues",
     description:
       "Explore important policy questions by examining their context, contributing factors, and wider development implications.",
-    icon: Search,
   },
   {
-    number: "02",
+    icon: "scale",
     title: "Consider Different Viewpoints",
     description:
       "Present and examine different perspectives to support a more comprehensive understanding of policy challenges.",
-    icon: Scale,
   },
   {
-    number: "03",
+    icon: "lightbulb",
     title: "Develop New Insights",
     description:
       "Explore ideas and analytical viewpoints that can contribute to informed policy discussions and further research.",
-    icon: Lightbulb,
   },
 ];
 
@@ -55,26 +48,8 @@ export default function PerspectivePapersIntroduction() {
           </p>
         </div>
 
-        <div className="perspective-intro-grid">
-          {perspectives.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <article
-                className="perspective-intro-card"
-                key={item.number}
-              >
-                <div className="perspective-intro-card-top">
-                  <span>{item.number}</span>
-                  <Icon size={26} />
-                </div>
-
-                <h3>{item.title}</h3>
-
-                <p>{item.description}</p>
-              </article>
-            );
-          })}
+        <div className="ra-panel fam-perspectives">
+          <DocAnatomy parts={parts} />
         </div>
 
         <p className="perspective-intro-note">

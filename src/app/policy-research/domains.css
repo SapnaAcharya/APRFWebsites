@@ -7,7 +7,8 @@
 
 .pr-domains-hero {
   position: relative;
-  padding: 130px 0 95px;
+  /* breadcrumb offset + its line + the gap below it, as on the publication heroes */
+  padding: calc(clamp(18px, 2.2vw, 28px) + 18px + clamp(36px, 5.5vw, 72px)) 0 95px;
   overflow: hidden;
   color: #ffffff;
   background: var(--aprf-deep);
@@ -43,26 +44,45 @@
   z-index: 1;
 }
 
+/* Breadcrumb: same as .pub-breadcrumb / .eh-breadcrumb */
 .pr-domains-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 34px;
-  color: rgba(255, 255, 255, 0.6);
+  position: absolute;
+  z-index: 3;
+  top: clamp(18px, 2.2vw, 28px);
+  right: 0;
+  left: 0;
   font-size: 12px;
+  text-shadow: 0 1px 10px rgba(6, 26, 18, 0.6);
+}
+
+.pr-domains-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-domains-breadcrumb li {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.pr-domains-breadcrumb li + li::before {
+  content: "/";
+  margin-right: 10px;
+  color: rgba(255, 255, 255, 0.35);
 }
 
 .pr-domains-breadcrumb a {
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.pr-domains-breadcrumb a:hover {
-  color: #ffffff;
-}
-
-.pr-domains-breadcrumb .current {
-  color: #ffffff;
+.pr-domains-breadcrumb a:hover,
+.pr-domains-breadcrumb [aria-current] {
+  color: #8bd9a9;
 }
 
 .pr-domains-hero-label {
@@ -297,7 +317,7 @@
 
 @media (max-width: 650px) {
   .pr-domains-hero {
-    padding: 100px 0 70px;
+    padding-bottom: 70px;
   }
 
   .pr-domain {
@@ -326,5 +346,154 @@
 
   .pr-topic-card:hover {
     transform: none;
+  }
+}
+
+/* Domains overview hub */
+.pr-hub {
+  padding: 80px 0 30px;
+  background: #fff;
+}
+
+.pr-hub-head {
+  margin-bottom: 36px;
+  text-align: center;
+}
+
+.pr-hub-root {
+  position: relative;
+  width: max-content;
+  margin: 0 auto;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: var(--aprf-green-ink, #0b7a3e);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+/* line down from the root, then a bar across the three domains */
+.pr-hub-root::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 2px;
+  height: 28px;
+  background: #cfe3d6;
+}
+
+.pr-hub-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 28px;
+  padding-top: 28px;
+}
+
+.pr-hub-grid::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 16.6%;
+  right: 16.6%;
+  height: 2px;
+  background: #cfe3d6;
+}
+
+.pr-hub-card {
+  --tone: var(--aprf-green-ink, #0b7a3e);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 24px 24px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, #ffffff);
+  border-top: 4px solid var(--tone);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.pr-hub-card.tone-economic { --tone: var(--domain-economic); }
+.pr-hub-card.tone-social { --tone: var(--domain-social); }
+.pr-hub-card.tone-environmental { --tone: var(--domain-environmental); }
+
+.pr-hub-card::before {
+  content: "";
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  width: 2px;
+  height: 26px;
+  background: #cfe3d6;
+}
+
+.pr-hub-icon {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  margin-bottom: 14px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--tone) 12%, #ffffff);
+  color: var(--tone);
+}
+
+.pr-hub-card h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.pr-hub-count {
+  margin: 4px 0 16px;
+  color: var(--tone);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pr-hub-card ul {
+  display: grid;
+  gap: 8px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-hub-card li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tone) 8%, #ffffff);
+  font-size: 15px;
+}
+
+.pr-hub-card li svg {
+  flex: none;
+  color: var(--tone);
+}
+
+.pr-hub-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--tone);
+  font-weight: 700;
+}
+
+@media (max-width: 950px) {
+  .pr-hub-grid {
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+
+  .pr-hub-grid::before,
+  .pr-hub-card::before,
+  .pr-hub-root::after {
+    display: none;
   }
 }

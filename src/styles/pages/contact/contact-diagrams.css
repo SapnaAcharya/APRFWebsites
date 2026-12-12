@@ -1,0 +1,140 @@
+/* Contact: diagrams (components/contact/ContactDiagrams, ContactLocation map) */
+
+/* --- ContactPath: three cards, three messages travelling into one form --- */
+.cpath {
+  margin-top: 48px;
+}
+
+.cpath-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cpath-card {
+  display: flex;
+  flex-direction: column;
+  padding: 24px;
+  border: 1px solid #dbe9df;
+  border-top: 4px solid var(--door);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.cpath-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--door);
+  box-shadow: 0 0 0 2px var(--door), 0 4px 12px rgba(18, 60, 43, 0.14);
+}
+
+.cpath-card h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+
+.cpath-card p {
+  margin: 0;
+  color: #4d5f55;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.cpath-art { display: block; width: 100%; height: auto; overflow: visible; }
+.cpath-art.is-narrow { display: none; max-width: 320px; margin: 0 auto; }
+
+.cpath-line-base { fill: none; stroke: #d6e6db; stroke-width: 2.5; }
+
+.cpath-flow {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 3 11;
+  opacity: 0.8;
+  animation: cpath-flow 1.4s linear infinite;
+}
+
+.cpath-paper { fill: #fff; stroke: #b9d8c3; stroke-width: 2; }
+.cpath-head { fill: var(--aprf-green, #119b50); }
+.cpath-line { fill: #dbe9df; }
+.cpath-btn { fill: var(--aprf-green, #119b50); opacity: 0.85; }
+
+.cpath-pulse {
+  fill: none;
+  stroke: var(--aprf-green, #119b50);
+  stroke-width: 2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cpath-pulse 5s ease-out infinite;
+}
+
+.cpath-env { fill: currentColor; }
+.cpath-flap { fill: none; stroke: #fff; stroke-width: 1.6; stroke-linejoin: round; }
+
+@keyframes cpath-flow { to { stroke-dashoffset: -14; } }
+
+@keyframes cpath-pulse {
+  0%, 70% { opacity: 0; transform: scale(1); }
+  78% { opacity: 0.55; }
+  100% { opacity: 0; transform: scale(1.18); }
+}
+
+.cpath-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.cpath-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 26px;
+  border-radius: 6px;
+  background: var(--aprf-green, #119b50);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cpath-button:hover,
+.cpath-button:focus-visible {
+  background: #0d8442;
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cpath-flow,
+  .cpath-pulse { animation: none; }
+}
+
+@media (max-width: 950px) {
+  .cpath-cards { grid-template-columns: 1fr; gap: 16px; }
+  .cpath-art.is-wide { display: none; }
+  .cpath-art.is-narrow { display: block; margin-top: 12px; }
+}
+
+/* --- Location: a drawn map placeholder (decorative; not a real place) --- */
+.cmap-art {
+  width: min(360px, 100%);
+  height: auto;
+  margin-bottom: 20px;
+  overflow: visible;
+}
+
+.cmap-bg { fill: #e8f2ea; }
+.cmap-river { fill: none; stroke: #bcdcec; stroke-width: 12; stroke-linecap: round; }
+.cmap-block { fill: #d3e5d8; }
+.cmap-road { fill: none; stroke: #fff; stroke-width: 7; }
+.cmap-ring { fill: none; stroke: var(--aprf-green, #119b50); stroke-width: 2; stroke-dasharray: 4 5; }
+.cmap-pin { fill: var(--aprf-green, #119b50); filter: drop-shadow(0 4px 6px rgba(18, 60, 43, 0.3)); }
+.cmap-pin-dot { fill: #fff; }

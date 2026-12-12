@@ -1,15 +1,19 @@
-import ComingSoonPage from "@/components/ui/ComingSoonPage";
+import PastEventsHero from "@/components/events/past/PastEventsHero";
+import PastEventsIntroduction from "@/components/events/past/PastEventsIntroduction";
+import PastEventsArchive from "@/components/events/past/PastEventsArchive";
 
 export const metadata = {
   title: "Past Events | APRF",
-  description: "Browse past events hosted by Apex Policy Research Foundation.",
+  description:
+    "Explore the archive of completed APRF events, activities, and event documentation.",
 };
 
 export default function PastEventsPage() {
   return (
-    <ComingSoonPage
-      category="Past Events"
-      description="Explore past APRF events, discussions, and related materials."
-    />
+    <>
+      <PastEventsHero />
+      <PastEventsIntroduction />
+      <PastEventsArchive />
+    </>
   );
 }

@@ -22,7 +22,6 @@ import ScrollProgress from "@/components/motion/ScrollProgress";
 import ChapterNav from "@/components/home/ChapterNav";
 import HowWeWork from "@/components/home/HowWeWork";
 import AboutGlance from "@/components/home/AboutGlance";
-import "./home.css";
 
 export default function HomePage() {
   // The hero photo is a CSS background, which browsers find late; start

@@ -7,10 +7,15 @@ import {
   ArrowUpRight,
   Lightbulb,
 } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function PolicyRecommendationsHero() {
   return (
     <section className="policy-rec-hero">
+      <PublicationsBreadcrumb current="Policy Recommendations" />
+      <HeroPhoto name="policy" />
+
       <div className="policy-rec-hero-overlay" />
 
       <div className="container policy-rec-hero-container">
@@ -25,13 +30,10 @@ export default function PolicyRecommendationsHero() {
             <span>APRF POLICY RECOMMENDATIONS</span>
           </div>
 
-          <p className="policy-rec-breadcrumb">
-            Home / Publications / Policy Recommendations
-          </p>
-
           <h1>
             From Research to{" "}
             <span>Recommendations.</span>
+            {" "}
             <br />
             From Ideas to Action.
           </h1>

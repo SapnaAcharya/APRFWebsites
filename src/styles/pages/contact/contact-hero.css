@@ -10,29 +10,20 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  background:
-    linear-gradient(
-      90deg,
-      rgba(7, 35, 24, 0.94) 0%,
-      rgba(7, 35, 24, 0.82) 48%,
-      rgba(7, 35, 24, 0.35) 100%
-    ),
-    url("/images/contact/contact-hero.jpg");
-
-  background-size: cover;
-  background-position: center;
+  background: var(--aprf-deep);
   color: #ffffff;
 }
 
-.contact-hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    0deg,
-    rgba(7, 35, 24, 0.35),
-    transparent 55%
-  );
-  pointer-events: none;
+/* Layout, breadcrumb, photo and fade come from the shared hero rules in
+   publications/breadcrumb.css (.pub-breadcrumb, .pub-hero-photo), so this hero
+   matches the Policy Research, Projects and Publications heroes. */
+
+.contact-primary-button {
+  text-shadow: none;
+}
+
+.contact-hero-scroll {
+  display: none;
 }
 
 .contact-hero-container {

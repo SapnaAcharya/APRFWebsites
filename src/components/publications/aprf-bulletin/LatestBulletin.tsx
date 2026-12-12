@@ -1,9 +1,6 @@
 
-import {
-  BookOpen,
-  FileText,
-  ArrowUpRight,
-} from "lucide-react";
+import { BookOpen, ArrowUpRight } from "lucide-react";
+import PublicationListing from "@/components/publications/PublicationListing";
 
 export default function LatestBulletin() {
   return (
@@ -33,13 +30,27 @@ export default function LatestBulletin() {
           </span>
         </div>
 
+        <PublicationListing
+          categories="aprf-bulletin"
+          limit={1}
+          layout="feature"
+        >
         <div className="aprf-bulletin-featured-empty">
           <div className="aprf-bulletin-document-visual">
             <div className="aprf-bulletin-document">
               <span className="aprf-bulletin-document-logo">
                 APRF
               </span>
-              <FileText size={55} strokeWidth={1.1} />
+              <span className="abd-stripe" aria-hidden="true">
+                <i className="tone-economic" />
+                <i className="tone-social" />
+                <i className="tone-environmental" />
+              </span>
+              <span className="abd-cols" aria-hidden="true">
+                <i className="abd-figure" />
+                <b />
+                <b />
+              </span>
               <span>INSTITUTIONAL BULLETIN</span>
               <div className="aprf-bulletin-document-lines">
                 <i />
@@ -68,6 +79,7 @@ export default function LatestBulletin() {
             </a>
           </div>
         </div>
+        </PublicationListing>
       </div>
     </section>
   );

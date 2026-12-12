@@ -1,27 +1,20 @@
-import {
-  BookOpenText,
-  FileSearch,
-  MessagesSquare,
-} from "lucide-react";
+import DocAnatomy, { type DocPart } from "@/components/publications/graphics/DocAnatomy";
 
-const contentAreas = [
+const parts: [DocPart, DocPart, DocPart] = [
   {
-    number: "01",
-    icon: FileSearch,
+    icon: "file-search",
     title: "Research and Analysis",
     description:
       "Study reports can present detailed investigations, assessments, and analysis of specific development and policy issues.",
   },
   {
-    number: "02",
-    icon: BookOpenText,
+    icon: "book-open-text",
     title: "Knowledge and Evidence",
     description:
       "Research-based publications can organize relevant information and communicate findings in a structured format.",
   },
   {
-    number: "03",
-    icon: MessagesSquare,
+    icon: "messages-square",
     title: "Ideas and Discussions",
     description:
       "Blogs can make complex policy topics easier to understand through accessible explanations and informed discussion.",
@@ -51,25 +44,8 @@ export default function StudyReportsIntroduction() {
           </p>
         </div>
 
-        <div className="study-reports-intro-grid">
-          {contentAreas.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <article
-                className="study-reports-intro-card"
-                key={item.number}
-              >
-                <div className="study-reports-intro-card-top">
-                  <span>{item.number}</span>
-                  <Icon size={26} />
-                </div>
-
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            );
-          })}
+        <div className="ra-panel fam-updates">
+          <DocAnatomy parts={parts} />
         </div>
 
         <p className="study-reports-editorial-note">
