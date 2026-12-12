@@ -12,13 +12,18 @@ export default function PolicyDomainsHero() {
       <div className="pr-domains-hero-grid" aria-hidden="true" />
       <div className="pr-domains-hero-glow" aria-hidden="true" />
 
-      <div className="container pr-domains-hero-container">
-        <nav className="pr-domains-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/">Home</Link>
-          <span>/</span>
-          <span className="current">Policy Research</span>
-        </nav>
+      {/* Same breadcrumb as the publication and domain heroes: pinned to the
+          top edge of the hero, current page in green */}
+      <nav className="container pr-domains-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li aria-current="page">Policy Research</li>
+        </ol>
+      </nav>
 
+      <div className="container pr-domains-hero-container">
         <span className="pr-domains-hero-label">
           <span />
           POLICY RESEARCH

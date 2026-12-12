@@ -3,10 +3,15 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, BookOpenCheck } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function ReviewPapersHero() {
   return (
     <section className="review-hero">
+      <PublicationsBreadcrumb current="Review Papers" />
+      <HeroPhoto name="research" />
+
       <div className="review-hero-overlay" />
 
       <div className="container review-hero-content">
@@ -22,6 +27,7 @@ export default function ReviewPapersHero() {
 
           <h1>
             Understanding Research.
+            {" "}
             <br />
             <span>Connecting Knowledge.</span>
           </h1>

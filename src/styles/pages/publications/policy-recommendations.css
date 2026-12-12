@@ -19,8 +19,6 @@
       rgba(7, 35, 25, 0.82) 48%,
       rgba(7, 35, 25, 0.42) 100%
     ),
-    url("/images/publications/policy-recommendations/policy-rec-hero.jpg")
-      center / cover no-repeat,
     #0b291e;
 }
 
@@ -181,8 +179,6 @@
 ========================================= */
 
 .policy-rec-intro {
-  padding-top: 105px;
-  padding-bottom: 105px;
   background: #ffffff;
 }
 

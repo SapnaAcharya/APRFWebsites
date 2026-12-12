@@ -1,9 +1,8 @@
 import ReviewPapersHero from "@/components/publications/review-papers/ReviewPapersHero";
 import ReviewPapersIntroduction from "@/components/publications/review-papers/ReviewPapersIntroduction";
-import ReviewThemes from "@/components/publications/review-papers/ReviewThemes";
+import DomainStrip from "@/components/publications/graphics/DomainStrip";
 import ReviewPaperProcess from "@/components/publications/review-papers/ReviewPaperProcess";
 import ReviewPaperLibrary from "@/components/publications/review-papers/ReviewPaperLibrary";
-import ReviewPapersClosing from "@/components/publications/review-papers/ReviewPapersClosing";
 
 export const metadata = {
   title: "Review Papers | APRF",
@@ -16,10 +15,14 @@ export default function ReviewPapersPage() {
     <>
       <ReviewPapersHero />
       <ReviewPapersIntroduction />
-      <ReviewThemes />
+      <DomainStrip
+        label="AREAS OF INTEREST"
+        heading="Reviewing Knowledge Across Policy Domains."
+        description="Review papers can help connect existing knowledge across economic, social, and environmental policy issues."
+        categories="review-papers"
+      />
       <ReviewPaperProcess />
       <ReviewPaperLibrary />
-      <ReviewPapersClosing />
     </>
   );
 }

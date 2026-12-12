@@ -1,24 +1,21 @@
 
-import { MessageCircle, Lightbulb, Globe2 } from "lucide-react";
+import DocAnatomy, { type DocPart } from "@/components/publications/graphics/DocAnatomy";
 
-const perspectives = [
+const parts: [DocPart, DocPart, DocPart] = [
   {
-    icon: MessageCircle,
-    number: "01",
+    icon: "message-circle",
     title: "Encourage Dialogue",
     description:
       "Create space for thoughtful discussion on emerging policy questions and important development issues.",
   },
   {
-    icon: Lightbulb,
-    number: "02",
+    icon: "lightbulb",
     title: "Explore New Ideas",
     description:
       "Present different perspectives that can broaden understanding and encourage fresh thinking.",
   },
   {
-    icon: Globe2,
-    number: "03",
+    icon: "globe",
     title: "Connect Perspectives",
     description:
       "Explore how local, national, and global developments influence policy conversations.",
@@ -49,22 +46,8 @@ export default function OpinionsViewsIntroduction() {
           </p>
         </div>
 
-        <div className="opinions-intro-grid">
-          {perspectives.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <article className="opinions-intro-card" key={item.number}>
-                <div className="opinions-intro-card-top">
-                  <span>{item.number}</span>
-                  <Icon size={25} />
-                </div>
-
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </article>
-            );
-          })}
+        <div className="ra-panel fam-perspectives">
+          <DocAnatomy parts={parts} />
         </div>
 
         <p className="opinions-editorial-note">

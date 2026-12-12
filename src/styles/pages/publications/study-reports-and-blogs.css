@@ -12,9 +12,7 @@
   overflow: hidden;
   color: #fff;
   background:
-    linear-gradient(90deg, rgba(7, 35, 25, 0.94), rgba(7, 35, 25, 0.5)),
-    url("/images/publications/study-reports-and-blogs/study-reports-hero.jpg")
-      center/cover no-repeat;
+    linear-gradient(90deg, rgba(7, 35, 25, 0.94), rgba(7, 35, 25, 0.5));
 }
 
 .study-reports-hero-overlay {

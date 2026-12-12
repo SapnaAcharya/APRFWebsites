@@ -13,8 +13,6 @@
   color: #fff;
   background:
     linear-gradient(90deg, rgba(7, 35, 24, 0.96), rgba(7, 35, 24, 0.72)),
-    url("/images/publications/research-reports/research-reports-hero.jpg")
-      center/cover no-repeat,
     var(--aprf-deep);
 }
 

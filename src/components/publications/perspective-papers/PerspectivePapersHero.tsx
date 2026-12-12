@@ -8,10 +8,15 @@ import {
   ArrowUpRight,
   BookOpenText,
 } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function PerspectivePapersHero() {
   return (
     <section className="perspective-hero">
+      <PublicationsBreadcrumb current="Perspective Papers" />
+      <HeroPhoto name="perspectives" />
+
       <div className="perspective-hero-overlay" />
 
       <div className="container perspective-hero-container">
@@ -28,6 +33,7 @@ export default function PerspectivePapersHero() {
 
           <h1>
             Exploring Ideas.
+            {" "}
             <br />
             <span>Understanding Perspectives.</span>
           </h1>

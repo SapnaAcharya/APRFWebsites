@@ -1,0 +1,620 @@
+/* ==========================================================================
+   Shared publication collection (src/components/publications/PublicationListing)
+   Used by every type page once records exist in src/data/publications.ts;
+   until then each page keeps its own empty state.
+     1. Layout and research-area bar (filter)
+     2. Type filters and search
+     3. Cards: cover, chips, action
+     4. Wide (lead / feature) card
+     5. No match, count, sample preview
+   Research-area colours: --tone, from --domain-* (src/styles/base/foundation.css)
+   ========================================================================== */
+
+.pub-listing {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pub-listing .tone-economic { --tone: var(--domain-economic); }
+.pub-listing .tone-social { --tone: var(--domain-social); }
+.pub-listing .tone-environmental { --tone: var(--domain-environmental); }
+.pub-listing .tone-none { --tone: var(--aprf-green-ink, #0b7a3e); }
+
+/* 1. Research-area bar: one segment per area, as wide as its share of the
+      collection, and each segment is the filter for that area */
+.pub-areas {
+  display: flex;
+  gap: 8px;
+}
+
+.pub-area {
+  --tone: var(--aprf-dark);
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 9px;
+  min-width: max-content;
+  min-height: 54px;
+  padding: 0 14px 0 16px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, #ffffff);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--tone) 7%, #ffffff);
+  color: var(--tone);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.pub-area.is-all {
+  flex: 0 0 auto;
+}
+
+.pub-area b {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  margin-left: auto;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  font-size: 12px;
+}
+
+.pub-area:hover {
+  border-color: var(--tone);
+}
+
+.pub-area.active {
+  border-color: var(--tone);
+  background: var(--tone);
+  color: #ffffff;
+}
+
+.pub-area.active b {
+  color: var(--tone);
+}
+
+.pub-area:focus-visible,
+.pub-filters button:focus-visible,
+.pub-action:focus-visible {
+  outline: 2px solid var(--aprf-green);
+  outline-offset: 2px;
+}
+
+/* 2. Type filters (only on pages that mix types) and search */
+.pub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.pub-search {
+  display: flex;
+  flex: 1 1 260px;
+  align-items: center;
+  gap: 10px;
+  max-width: 380px;
+  margin-left: auto;
+  padding: 0 16px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--aprf-muted);
+}
+
+.pub-search:focus-within {
+  border-color: var(--aprf-green);
+}
+
+.pub-search input {
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--aprf-dark);
+  font-size: 14px;
+}
+
+.pub-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pub-filters button {
+  --fam-ink: var(--aprf-green-ink, #0b7a3e);
+  --fam-soft: #e5f2ea;
+  --fam-mid: #a6d5b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--aprf-dark);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.pub-filters button:hover {
+  border-color: var(--aprf-green);
+}
+
+.pub-filters button.active {
+  border-color: var(--aprf-dark);
+  background: var(--aprf-dark);
+  color: #ffffff;
+}
+
+.pub-filters .pub-filter-art {
+  height: 24px;
+}
+
+/* 3. Cards */
+.pub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pub-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--aprf-border);
+  border-radius: 12px;
+  background: #ffffff;
+  animation: pub-in 0.35s ease both;
+  transition: border-color 0.2s, box-shadow 0.25s, transform 0.25s;
+}
+
+@keyframes pub-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.pub-card:hover {
+  border-color: #cbd9ce;
+  box-shadow: 0 14px 32px rgba(11, 41, 30, 0.09);
+  transform: translateY(-3px);
+}
+
+/* the cover: a drawing of the type in its research area's colour, or the
+   real cover image once APRF supplies one (shown whole, never cropped) */
+.pub-cover {
+  --fam-ink: var(--tone);
+  --fam-soft: color-mix(in srgb, var(--tone) 16%, #ffffff);
+  --fam-mid: color-mix(in srgb, var(--tone) 35%, #ffffff);
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid color-mix(in srgb, var(--tone) 16%, #ffffff);
+  background:
+    radial-gradient(circle at 88% 12%, color-mix(in srgb, var(--tone) 13%, transparent) 0 26%, transparent 27%),
+    radial-gradient(circle at 6% 100%, color-mix(in srgb, var(--tone) 9%, transparent) 0 22%, transparent 23%),
+    color-mix(in srgb, var(--tone) 7%, #ffffff);
+}
+
+.pub-cover .pub-cover-art {
+  height: 128px;
+  filter: drop-shadow(0 10px 14px rgba(11, 41, 30, 0.1));
+  transition: transform 0.35s ease;
+}
+
+.pub-card:hover .pub-cover-art {
+  transform: translateY(-5px) rotate(-2deg);
+}
+
+.pub-cover.has-image img {
+  padding: 14px;
+  object-fit: contain;
+}
+
+.pub-cover-area {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 41, 30, 0.08);
+  color: var(--tone);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pub-cover-ribbon {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 3px 10px;
+  border: 1px dashed #d9a441;
+  border-radius: 999px;
+  background: #fff1cf;
+  color: #7a5410;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pub-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+
+.pub-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+  color: var(--aprf-green-ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pub-card h3 {
+  margin: 0 0 8px;
+  color: var(--aprf-dark);
+  font-size: 18px;
+  line-height: 1.35;
+}
+
+.pub-card p {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* date, authors, edition as icon chips */
+.pub-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pub-chips li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #f2f6f3;
+  color: var(--aprf-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pub-chips svg {
+  flex: none;
+  color: var(--aprf-green-ink);
+}
+
+/* read / download: a pill at the bottom of the card */
+.pub-action {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin-top: auto;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--aprf-green);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pub-card-body > :nth-last-child(2) {
+  margin-bottom: 18px;
+}
+
+.pub-action:hover {
+  background: var(--aprf-green-ink);
+  transform: translateY(-1px);
+}
+
+.pub-action.is-disabled {
+  background: #eef2ef;
+  color: var(--aprf-muted);
+  cursor: default;
+  transform: none;
+}
+
+.pub-action small {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+/* 4. Wide card: the newest record at the top of a long list, and the
+      single latest edition on the bulletin page (layout="feature") */
+.pub-grid > .pub-card.is-wide {
+  grid-column: 1 / -1;
+}
+
+.pub-card.is-wide {
+  display: grid;
+  grid-template-columns: minmax(260px, 38%) 1fr;
+}
+
+.pub-card.is-wide .pub-cover {
+  aspect-ratio: auto;
+  min-height: 250px;
+  border-right: 1px solid color-mix(in srgb, var(--tone) 16%, #ffffff);
+  border-bottom: 0;
+}
+
+.pub-card.is-wide .pub-cover-art {
+  height: 160px;
+}
+
+.pub-card.is-wide .pub-card-body {
+  justify-content: center;
+  padding: 30px 36px;
+}
+
+.pub-card.is-wide h3 {
+  font-size: 24px;
+}
+
+.pub-card.is-wide .pub-action {
+  margin-top: 0;
+}
+
+/* 5. No match, count, sample preview */
+.pub-no-match {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 44px 24px;
+  border: 1px dashed #cbd9ce;
+  border-radius: 12px;
+  color: var(--aprf-muted);
+  text-align: center;
+}
+
+.pub-no-match > svg {
+  color: #b8c9bd;
+}
+
+.pub-no-match p {
+  margin: 0;
+}
+
+.pub-no-match button,
+.pub-count button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  background: none;
+  color: var(--aprf-green-ink);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pub-count {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 13px;
+}
+
+.pub-count button {
+  font-size: 13px;
+}
+
+/* Sample (preview) records: see src/data/samplePublications.ts */
+.pub-sample-note {
+  margin: 0;
+  padding: 10px 16px;
+  border: 1px dashed #d9a441;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #7a5410;
+  font-size: 13px;
+}
+
+.pub-card.is-sample {
+  border-style: dashed;
+}
+
+@media (max-width: 1000px) {
+  .pub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  /* the area bar scrolls sideways instead of squeezing */
+  .pub-areas {
+    /* the page gutter is 18px on phones, so bleed by exactly that */
+    margin: 0 -18px;
+    padding: 0 18px 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .pub-area {
+    flex: 0 0 auto !important;
+    min-height: 48px;
+  }
+
+  .pub-search {
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .pub-grid,
+  .pub-card.is-wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pub-card.is-wide .pub-cover {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--tone) 16%, #ffffff);
+  }
+
+  .pub-card.is-wide .pub-card-body {
+    padding: 20px 22px 22px;
+  }
+
+  .pub-card.is-wide h3 {
+    font-size: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-card,
+  .pub-cover-art,
+  .pub-action {
+    animation: none;
+    transition: none;
+  }
+
+  .pub-card:hover,
+  .pub-card:hover .pub-cover-art {
+    transform: none;
+  }
+}
+
+/* "Showing research area …", set from the research-area tree above */
+.pub-area-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 6px 6px 6px 14px;
+  border: 1px solid #cfe3d6;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--aprf-muted);
+  font-size: 13px;
+}
+
+.pub-area-chip strong {
+  color: var(--aprf-dark);
+}
+
+.pub-area-chip button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: #eef4f0;
+  color: var(--aprf-dark);
+  cursor: pointer;
+}
+
+.pub-area-chip button:hover {
+  background: var(--aprf-green);
+  color: #ffffff;
+}
+
+/* 7. Latest spread, chapter shelves and compact cards */
+.pub-cover-latest {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  padding: 5px 12px 5px 14px;
+  border-radius: 0 999px 999px 0;
+  background: #e9a83a;
+  color: #2b1d00;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pub-shelf > .pub-card.is-wide .pub-cover {
+  min-height: 300px;
+}
+
+/* the briefs stand on a shelf */
+.pub-shelf {
+  --tone: var(--aprf-green-ink, #0b7a3e);
+  position: relative;
+  padding: 24px 20px;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, #ffffff);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.pub-card.is-compact {
+  border-color: transparent;
+  box-shadow: none;
+  background: transparent;
+}
+
+.pub-card.is-compact .pub-card-body {
+  padding-top: 14px;
+}
+
+.pub-card.is-compact h3 {
+  font-size: 17px;
+}
+
+/* summary and authors appear on hover or focus; title, date and link stay
+   visible. Touch devices (no hover) always see them. */
+@media (hover: hover) {
+  .pub-card.is-compact .pub-summary,
+  .pub-card.is-compact .pub-authors {
+    display: none;
+  }
+
+  .pub-card.is-compact:hover .pub-summary,
+  .pub-card.is-compact:focus-within .pub-summary,
+  .pub-card.is-compact:focus .pub-summary,
+  .pub-card.is-compact:hover .pub-authors,
+  .pub-card.is-compact:focus-within .pub-authors,
+  .pub-card.is-compact:focus .pub-authors {
+    display: block;
+  }
+
+  .pub-card.is-compact:hover .pub-authors,
+  .pub-card.is-compact:focus-within .pub-authors,
+  .pub-card.is-compact:focus .pub-authors {
+    display: flex;
+  }
+}

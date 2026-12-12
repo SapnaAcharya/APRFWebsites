@@ -1,10 +1,9 @@
 
 import PerspectivePapersHero from "@/components/publications/perspective-papers/PerspectivePapersHero";
 import PerspectivePapersIntroduction from "@/components/publications/perspective-papers/PerspectivePapersIntroduction";
-import PerspectiveThematicArea from "@/components/publications/perspective-papers/PerspectiveThematicArea";
+import DomainStrip from "@/components/publications/graphics/DomainStrip";
 import PerspectivePaperStructure from "@/components/publications/perspective-papers/PerspectivePaperStructure";
 import PerspectivePaperLibrary from "@/components/publications/perspective-papers/PerspectivePaperLibrary";
-import PerspectivePapersClosing from "@/components/publications/perspective-papers/PerspectivePapersClosing";
 
 export const metadata = {
   title: "Perspective Papers | APRF",
@@ -17,10 +16,14 @@ export default function PerspectivePapersPage() {
     <>
       <PerspectivePapersHero />
       <PerspectivePapersIntroduction />
-      <PerspectiveThematicArea />
+      <DomainStrip
+        label="THEMATIC PERSPECTIVES"
+        heading={<>Three Domains. <span className="green-text">Multiple Dimensions.</span></>}
+        description="Perspective papers can explore policy questions across interconnected areas of economic, social, and environmental development."
+        categories="perspective-papers"
+      />
       <PerspectivePaperStructure />
       <PerspectivePaperLibrary />
-      <PerspectivePapersClosing />
     </>
   );
 }

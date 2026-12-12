@@ -1,9 +1,5 @@
 
-import {
-  Newspaper,
-  CalendarDays,
-  ArrowUpRight,
-} from "lucide-react";
+import { CalendarDays } from "lucide-react";
 
 export default function BulletinHighlights() {
   return (
@@ -27,8 +23,14 @@ export default function BulletinHighlights() {
         </div>
 
         <div className="aprf-bulletin-highlights-empty">
-          <div className="aprf-bulletin-highlight-symbol">
-            <Newspaper size={27} />
+          <div className="abh-board" aria-hidden="true">
+            {["economic", "social", "environmental"].map((tone) => (
+              <span key={tone} className={`abh-card tone-${tone}`}>
+                <i />
+                <b />
+                <b />
+              </span>
+            ))}
           </div>
 
           <div>
@@ -44,16 +46,6 @@ export default function BulletinHighlights() {
             <CalendarDays size={16} />
             <span>Institutional Updates</span>
           </div>
-        </div>
-
-        <div className="aprf-bulletin-highlight-footer">
-          <span>
-            Stay connected with APRF&apos;s research and activities.
-          </span>
-
-          <a href="/contact" className="text-button">
-            Contact APRF <ArrowUpRight size={16} />
-          </a>
         </div>
       </div>
     </section>

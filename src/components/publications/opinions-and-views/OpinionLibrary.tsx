@@ -1,56 +1,7 @@
-
-"use client";
-
-import { useMemo, useState } from "react";
-import { Search, BookOpen, SlidersHorizontal } from "lucide-react";
-
-type OpinionDomain = "Economic" | "Social" | "Environmental";
-
-interface OpinionArticle {
-  id: number;
-  title: string;
-  summary: string;
-  domain: OpinionDomain;
-  author: string;
-  date: string;
-  href: string;
-}
-
-const opinionArticles: OpinionArticle[] = [];
-
-const filters = [
-  "All Topics",
-  "Economic",
-  "Social",
-  "Environmental",
-] as const;
-
-type OpinionFilter = (typeof filters)[number];
+import { BookOpen } from "lucide-react";
+import PublicationListing from "@/components/publications/PublicationListing";
 
 export default function OpinionLibrary() {
-  const [activeFilter, setActiveFilter] =
-    useState<OpinionFilter>("All Topics");
-
-  const [search, setSearch] = useState("");
-
-  const filteredArticles = useMemo(() => {
-    const query = search.trim().toLowerCase();
-
-    return opinionArticles.filter((article) => {
-      const matchesFilter =
-        activeFilter === "All Topics" ||
-        article.domain === activeFilter;
-
-      const matchesSearch =
-        !query ||
-        article.title.toLowerCase().includes(query) ||
-        article.summary.toLowerCase().includes(query) ||
-        article.author.toLowerCase().includes(query);
-
-      return matchesFilter && matchesSearch;
-    });
-  }, [activeFilter, search]);
-
   return (
     <section className="section opinions-library" id="opinion-library">
       <div className="container">
@@ -72,57 +23,10 @@ export default function OpinionLibrary() {
           </p>
         </div>
 
-        <div className="opinions-library-toolbar">
-          <div className="opinions-search">
-            <Search size={19} />
-
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search opinions, topics, or authors..."
-              aria-label="Search opinion articles"
-            />
-          </div>
-
-          <div className="opinions-filter-label">
-            <SlidersHorizontal size={17} />
-            <span>Filter by topic</span>
-          </div>
-
-          <div className="opinions-filter-list">
-            {filters.map((filter) => (
-              <button
-                type="button"
-                key={filter}
-                className={activeFilter === filter ? "active" : ""}
-                onClick={() => setActiveFilter(filter)}
-                aria-pressed={activeFilter === filter}
-              >
-                {filter}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {filteredArticles.length > 0 ? (
-          <div className="opinions-article-grid">
-            {filteredArticles.map((article) => (
-              <article className="opinions-article-card" key={article.id}>
-                <span>{article.domain} Policy</span>
-                <h3>{article.title}</h3>
-                <p>{article.summary}</p>
-
-                <div className="opinions-article-meta">
-                  <span>{article.author}</span>
-                  <span>{article.date}</span>
-                </div>
-
-                <a href={article.href}>Read Opinion</a>
-              </article>
-            ))}
-          </div>
-        ) : (
+        <PublicationListing
+          categories="opinions-and-views"
+          searchLabel="Search opinions, topics or authors"
+        >
           <div className="opinions-library-empty">
             <div className="opinions-empty-icon">
               <BookOpen size={30} />
@@ -137,23 +41,11 @@ export default function OpinionLibrary() {
               perspectives will be published here as verified
               contributions become available.
             </p>
-
-            {(search || activeFilter !== "All Topics") && (
-              <button
-                type="button"
-                onClick={() => {
-                  setSearch("");
-                  setActiveFilter("All Topics");
-                }}
-              >
-                Clear Search and Filters
-              </button>
-            )}
           </div>
-        )}
+        </PublicationListing>
 
         <div className="opinions-library-bottom">
-          <span>{filteredArticles.length} contributions displayed</span>
+          <span>APRF PUBLICATIONS</span>
           <span>Economic · Social · Environmental</span>
         </div>
       </div>

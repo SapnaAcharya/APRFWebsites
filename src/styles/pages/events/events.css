@@ -301,15 +301,33 @@
 }
 
 .upcoming-hero {
-  background-image:
-    linear-gradient(90deg, rgba(7, 35, 25, 0.94), rgba(7, 35, 25, 0.5)),
-    url("/images/events/upcoming-events-hero.jpg");
+  background: var(--aprf-deep);
+}
+
+/* The photo is a microphone close-up. On desktop it fills only the right
+   ~60% of the hero and fades into the dark green on its left, so the
+   microphone stays whole and the same size whatever the screen width
+   (a full-width crop would blow it up on wide screens). On phones the shared
+   full-width wash from breadcrumb.css applies. */
+@media (min-width: 761px) {
+  .pub-hero-photo.is-events {
+    left: auto;
+    width: 62%;
+    background-position: 50% 42%;
+    background-size: cover;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  }
+}
+
+@media (max-width: 760px) {
+  .pub-hero-photo.is-events {
+    background-position: 45% 42%;
+  }
 }
 
 .past-hero {
-  background-image:
-    linear-gradient(90deg, rgba(7, 35, 25, 0.94), rgba(7, 35, 25, 0.5)),
-    url("/images/events/past-events-hero.jpg");
+  background: var(--aprf-deep);
 }
 
 .event-breadcrumb {
@@ -503,8 +521,8 @@
 }
 
 .event-empty-label {
-  color: #87958a;
-  font-size: 10px;
+  color: #6f7e73;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -663,4 +681,24 @@
   .event-detail-closing {
     padding: 75px 0;
   }
+}
+
+/* Upcoming events calendar: tighter spacing, as on the Publications and
+   Contact pages */
+#upcoming-events-library,
+#past-events-archive {
+  padding-top: clamp(40px, 5vw, 60px);
+  padding-bottom: clamp(32px, 4vw, 48px);
+}
+
+#upcoming-events-library .event-listing-heading,
+#past-events-archive .event-listing-heading {
+  margin-bottom: 20px;
+}
+
+#upcoming-events-library .event-empty-state,
+#past-events-archive .event-empty-state {
+  min-height: 0;
+  margin-top: 0;
+  padding: 32px 24px;
 }

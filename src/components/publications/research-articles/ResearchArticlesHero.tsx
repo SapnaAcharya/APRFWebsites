@@ -4,14 +4,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowUpRight,
   BookOpenText,
 } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import TypeCover from "@/components/publications/graphics/TypeCover";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function ResearchArticlesHero() {
   return (
     <section className="research-articles-hero">
+      <PublicationsBreadcrumb current="Research Articles" />
+      <HeroPhoto name="research" />
+
       <div className="research-articles-hero-overlay" />
 
       <div className="container research-articles-hero-content">
@@ -21,14 +26,6 @@ export default function ResearchArticlesHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <Link
-            href="/publications"
-            className="research-articles-back"
-          >
-            <ArrowLeft size={15} />
-            Publications
-          </Link>
-
           <span className="research-articles-eyebrow">
             <BookOpenText size={16} />
             APRF RESEARCH & KNOWLEDGE
@@ -70,11 +67,16 @@ export default function ResearchArticlesHero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <span>RESEARCH</span>
-          <div />
-          <span>ANALYSIS</span>
-          <div />
-          <span>KNOWLEDGE</span>
+          <div className="ra-hero-stack fam-research" aria-hidden="true">
+            <TypeCover shape="article" className="ra-hero-page is-back" />
+            <TypeCover shape="article" className="ra-hero-page is-mid" />
+            <TypeCover shape="article" className="ra-hero-page is-front" />
+          </div>
+          <div className="ra-hero-bands" aria-hidden="true">
+            <i className="tone-economic" />
+            <i className="tone-social" />
+            <i className="tone-environmental" />
+          </div>
         </motion.div>
       </div>
 

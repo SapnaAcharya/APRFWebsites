@@ -5,6 +5,7 @@ import {
   FileText,
   Library,
 } from "lucide-react";
+import PublicationListing from "@/components/publications/PublicationListing";
 
 export default function ResearchReportLibrary() {
   return (
@@ -36,6 +37,10 @@ export default function ResearchReportLibrary() {
           </div>
         </div>
 
+        <PublicationListing
+          categories="research-reports"
+          searchLabel="Search research reports"
+        >
         <div className="research-report-empty">
           <div className="research-report-empty-visual">
             <div className="research-report-document">
@@ -74,6 +79,7 @@ export default function ResearchReportLibrary() {
             <ArrowRight size={17} />
           </Link>
         </div>
+        </PublicationListing>
 
         <div className="research-report-library-footer">
           <span>APRF PUBLICATIONS</span>

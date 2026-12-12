@@ -18,7 +18,6 @@
       rgba(7, 36, 25, 0.82) 52%,
       rgba(7, 36, 25, 0.42) 100%
     ),
-    url("/images/publications/publications-hero.jpg") center/cover no-repeat,
     var(--aprf-deep);
 }
 

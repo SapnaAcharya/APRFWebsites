@@ -12,9 +12,7 @@
   overflow: hidden;
   color: #fff;
   background:
-    linear-gradient(90deg, rgba(7, 35, 25, 0.94), rgba(7, 35, 25, 0.52)),
-    url("/images/publications/review-papers/review-hero.jpg")
-      center/cover no-repeat;
+    linear-gradient(90deg, rgba(7, 35, 25, 0.94), rgba(7, 35, 25, 0.52));
 }
 
 .review-hero-overlay {

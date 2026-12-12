@@ -4,14 +4,18 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   ArrowDown,
-  ArrowLeft,
   ArrowUpRight,
   FileText,
 } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function ResearchReportsHero() {
   return (
     <section className="research-reports-hero">
+      <PublicationsBreadcrumb current="Research Reports" />
+      <HeroPhoto name="research" />
+
       <div className="research-reports-hero-overlay" />
 
       <div className="container research-reports-hero-content">
@@ -21,14 +25,6 @@ export default function ResearchReportsHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <Link
-            href="/publications"
-            className="research-reports-back"
-          >
-            <ArrowLeft size={15} />
-            Publications
-          </Link>
-
           <span className="research-reports-eyebrow">
             <FileText size={16} />
             APRF RESEARCH & KNOWLEDGE

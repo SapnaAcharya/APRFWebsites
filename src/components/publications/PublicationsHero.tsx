@@ -8,10 +8,15 @@ import {
   ArrowUpRight,
   BookOpen,
 } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function PublicationsHero() {
   return (
     <section className="publications-hero">
+      <PublicationsBreadcrumb />
+      <HeroPhoto name="library" />
+
       <div className="publications-hero-overlay" />
 
       <div className="container publications-hero-container">
@@ -21,12 +26,6 @@ export default function PublicationsHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <div className="publications-hero-breadcrumb">
-            <Link href="/">Home</Link>
-            <span>/</span>
-            <span>Publications</span>
-          </div>
-
           <div className="publications-hero-label">
             <BookOpen size={16} />
             RESEARCH AND KNOWLEDGE

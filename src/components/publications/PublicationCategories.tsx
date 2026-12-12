@@ -1,122 +1,32 @@
-
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  BookOpen,
-  BookText,
-  FileCheck2,
-  FileText,
-  Lightbulb,
-  MessageSquareText,
-  Newspaper,
-  ScrollText,
-  BookMarked,
-  ClipboardList,
-} from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { EASE } from "@/components/motion/tokens";
+import TypeCover from "./graphics/TypeCover";
+import { families, typesInFamily } from "./graphics/publicationTypes";
 
-const publicationCategories = [
-  {
-    number: "01",
-    title: "Policy Briefs",
-    description:
-      "Concise research-based documents presenting policy issues and relevant insights.",
-    href: "/publications/policy-briefs",
-    icon: FileText,
-  },
-  {
-    number: "02",
-    title: "Research Articles",
-    description:
-      "Articles presenting research, analysis, and perspectives on policy and development.",
-    href: "/publications/research-articles",
-    icon: BookOpen,
-  },
-  {
-    number: "03",
-    title: "Research Journals",
-    description:
-      "A category for research journal publications and scholarly contributions.",
-    href: "/publications/research-journals",
-    icon: BookMarked,
-  },
-  {
-    number: "04",
-    title: "Research Reports",
-    description:
-      "Detailed research documents presenting analysis, evidence, and findings.",
-    href: "/publications/research-reports",
-    icon: ClipboardList,
-  },
-  {
-    number: "05",
-    title: "APRF Bulletin",
-    description:
-      "A dedicated space for APRF bulletin publications and institutional updates.",
-    href: "/publications/aprf-bulletin",
-    icon: Newspaper,
-  },
-  {
-    number: "06",
-    title: "Policy Recommendations",
-    description:
-      "Research-informed recommendations addressing policy questions and priorities.",
-    href: "/publications/policy-recommendations",
-    icon: FileCheck2,
-  },
-  {
-    number: "07",
-    title: "Opinions and Views",
-    description:
-      "Commentary and viewpoints on relevant policy and development issues.",
-    href: "/publications/opinions-and-views",
-    icon: MessageSquareText,
-  },
-  {
-    number: "08",
-    title: "Perspective Papers",
-    description:
-      "Analytical perspectives exploring policy themes and emerging questions.",
-    href: "/publications/perspective-papers",
-    icon: Lightbulb,
-  },
-  {
-    number: "09",
-    title: "Review Papers",
-    description:
-      "A category for review-based research and examination of existing knowledge.",
-    href: "/publications/review-papers",
-    icon: ScrollText,
-  },
-  {
-    number: "10",
-    title: "Study Reports and Blogs",
-    description:
-      "A space for study reports and blog content covering research and policy topics.",
-    href: "/publications/study-reports-and-blogs",
-    icon: BookText,
-  },
-];
-
+/*
+ * Publication categories, grouped by family. Each card shows a drawing of
+ * the type (TypeCover) in its family colour. Titles and descriptions are the
+ * site's existing wording; family names are pending APRF approval.
+ * Styles: .pc-* in src/styles/pages/publications/graphics.css.
+ */
 export default function PublicationCategories() {
+  const reduce = useReducedMotion();
+
   return (
-    <section
-      className="publication-categories"
-      id="publication-categories"
-    >
+    <section className="publication-categories" id="publication-categories">
       <div className="container">
         <motion.div
           className="publication-categories-heading"
-          initial={{ opacity: 0, y: 25 }}
+          initial={reduce ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">
-            EXPLORE THE LIBRARY
-          </span>
+          <span className="section-label">EXPLORE THE LIBRARY</span>
 
           <h2>
             Our Publication <span>Categories</span>
@@ -128,48 +38,45 @@ export default function PublicationCategories() {
           </p>
         </motion.div>
 
-        <div className="publication-categories-grid">
-          {publicationCategories.map((category, index) => {
-            const Icon = category.icon;
+        <div className="pc-families">
+          {families.map((family) => (
+            <div key={family.id} className={`pc-family fam-${family.id}`}>
+              <h3 className="pc-family-name">
+                <span aria-hidden="true" />
+                {family.name}
+              </h3>
 
-            return (
-              <motion.article
-                className="publication-category-card"
-                key={category.number}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{
-                  duration: 0.5,
-                  delay: (index % 3) * 0.1,
-                }}
-              >
-                <div className="publication-category-top">
-                  <span className="publication-category-number">
-                    {category.number}
-                  </span>
-
-                  <div className="publication-category-icon">
-                    <Icon size={23} strokeWidth={1.7} />
-                  </div>
-                </div>
-
-                <div className="publication-category-content">
-                  <h3>{category.title}</h3>
-
-                  <p>{category.description}</p>
-
-                  <Link
-                    href={category.href}
-                    className="publication-category-link"
+              <div className="pc-grid">
+                {typesInFamily(family.id).map((type, index) => (
+                  <motion.article
+                    key={type.slug}
+                    className="pc-card"
+                    initial={reduce ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.5, delay: index * 0.08, ease: EASE }}
                   >
-                    Explore Category
-                    <ArrowUpRight size={17} />
-                  </Link>
-                </div>
-              </motion.article>
-            );
-          })}
+                    <div className="pc-card-cover">
+                      <TypeCover shape={type.cover} />
+                    </div>
+
+                    <div className="pc-card-body">
+                      <h4>
+                        <Link href={type.href} className="pc-card-link">
+                          {type.title}
+                        </Link>
+                      </h4>
+                      <p>{type.description}</p>
+                      <span className="pc-card-more" aria-hidden="true">
+                        Explore Category
+                        <ArrowUpRight size={16} />
+                      </span>
+                    </div>
+                  </motion.article>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

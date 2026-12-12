@@ -4,10 +4,15 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, MessageSquareQuote } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function OpinionsViewsHero() {
   return (
     <section className="opinions-hero">
+      <PublicationsBreadcrumb current="Opinions and Views" />
+      <HeroPhoto name="perspectives" />
+
       <div className="opinions-hero-overlay" />
 
       <div className="container opinions-hero-container">
@@ -24,6 +29,7 @@ export default function OpinionsViewsHero() {
 
           <h1>
             Ideas That Inspire.
+            {" "}
             <br />
             <span>Perspectives That Matter.</span>
           </h1>

@@ -1,31 +1,21 @@
-import {
-  BookMarked,
-  GraduationCap,
-  Lightbulb,
-} from "lucide-react";
+import { Building2, GraduationCap, Users } from "lucide-react";
+import DomainTiles from "@/components/publications/graphics/DomainTiles";
+import ReachRow from "@/components/publications/graphics/ReachRow";
+import JournalAnatomy from "./JournalAnatomy";
 
-const journalThemes = [
-  {
-    number: "01",
-    icon: BookMarked,
-    title: "Research Contributions",
-    description:
-      "A space for presenting scholarly work, research discussions, and contributions to knowledge across relevant disciplines.",
-  },
-  {
-    number: "02",
-    icon: GraduationCap,
-    title: "Academic Perspectives",
-    description:
-      "Connecting academic thinking with important economic, social, environmental, and development-related questions.",
-  },
-  {
-    number: "03",
-    icon: Lightbulb,
-    title: "Knowledge and Innovation",
-    description:
-      "Encouraging the exchange of ideas and research perspectives that can inform wider policy and development discussions.",
-  },
+/*
+ * About Research Journals, as one illustrated panel: the three research
+ * domains as tiles, a drawn journal with a callout for each existing part,
+ * and who journals reach. Heading, paragraph and the three parts are the
+ * site's existing wording. The drawing carries no volume, issue, year or
+ * peer-review claim.
+ * Styles: .ra-* / .rj-* in src/styles/pages/publications/research-articles.css.
+ */
+
+const readers = [
+  { name: "Researchers", Icon: GraduationCap },
+  { name: "Institutions", Icon: Building2 },
+  { name: "Interested readers", Icon: Users },
 ];
 
 export default function ResearchJournalsIntroduction() {
@@ -34,15 +24,11 @@ export default function ResearchJournalsIntroduction() {
       <div className="container">
         <div className="research-journals-intro-heading">
           <div>
-            <span className="section-label">
-              ABOUT RESEARCH JOURNALS
-            </span>
+            <span className="section-label">ABOUT RESEARCH JOURNALS</span>
 
             <h2 className="section-heading">
               Advancing Scholarship.
-              <span className="green-text">
-                {" "}Connecting Knowledge.
-              </span>
+              <span className="green-text"> Connecting Knowledge.</span>
             </h2>
           </div>
 
@@ -55,25 +41,16 @@ export default function ResearchJournalsIntroduction() {
           </p>
         </div>
 
-        <div className="research-journals-themes">
-          {journalThemes.map((theme) => {
-            const Icon = theme.icon;
+        <div className="ra-panel fam-research">
+          <DomainTiles lead="Research journals connect academic thinking with economic, social, and environmental development questions." />
 
-            return (
-              <article
-                className="research-journal-theme"
-                key={theme.number}
-              >
-                <div className="research-journal-theme-top">
-                  <span>{theme.number}</span>
-                  <Icon size={26} strokeWidth={1.6} />
-                </div>
+          <p className="ra-anno-caption">What research journals offer</p>
+          <JournalAnatomy />
 
-                <h3>{theme.title}</h3>
-                <p>{theme.description}</p>
-              </article>
-            );
-          })}
+          <ReachRow readers={readers}>
+            Research journals help make academic knowledge accessible to
+            researchers, institutions, and interested readers.
+          </ReachRow>
         </div>
       </div>
     </section>

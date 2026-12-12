@@ -7,10 +7,15 @@ import {
   ArrowUpRight,
   FileText,
 } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function StudyReportsHero() {
   return (
     <section className="study-reports-hero">
+      <PublicationsBreadcrumb current="Study Reports and Blogs" />
+      <HeroPhoto name="updates" />
+
       <div className="study-reports-hero-overlay" />
 
       <div className="container study-reports-hero-content">
@@ -26,6 +31,7 @@ export default function StudyReportsHero() {
 
           <h1>
             Research That Informs.
+            {" "}
             <br />
             <span>Ideas That Connect.</span>
           </h1>
