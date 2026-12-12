@@ -10,7 +10,7 @@ export default function PublicationsLayout({
   return (
     <>
       <Navbar />
-      {children}
+      <main className="pub-pages">{children}</main>
       <Footer />
     </>
   );

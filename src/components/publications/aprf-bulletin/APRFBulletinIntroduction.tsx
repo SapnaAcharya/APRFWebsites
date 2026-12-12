@@ -1,25 +1,22 @@
 
-import {
-  BookOpen,
-  Lightbulb,
-  Network,
-} from "lucide-react";
+import DocAnatomy, { type DocPart } from "@/components/publications/graphics/DocAnatomy";
+import DomainTiles from "@/components/publications/graphics/DomainTiles";
 
-const themes = [
+const parts: [DocPart, DocPart, DocPart] = [
   {
-    icon: BookOpen,
+    icon: "book-open",
     title: "Research Highlights",
     description:
       "Share accessible updates about research activities and emerging policy discussions.",
   },
   {
-    icon: Lightbulb,
+    icon: "lightbulb",
     title: "Ideas and Perspectives",
     description:
       "Present perspectives and insights on economic, social, and environmental development.",
   },
   {
-    icon: Network,
+    icon: "network",
     title: "Institutional Activities",
     description:
       "Keep readers informed about organizational developments, events, and collaborations.",
@@ -61,28 +58,9 @@ export default function APRFBulletinIntroduction() {
           </div>
         </div>
 
-        <div className="aprf-bulletin-theme-grid">
-          {themes.map((theme, index) => {
-            const Icon = theme.icon;
-
-            return (
-              <article
-                className="aprf-bulletin-theme-card"
-                key={theme.title}
-              >
-                <span className="aprf-bulletin-theme-number">
-                  0{index + 1}
-                </span>
-
-                <div className="aprf-bulletin-theme-icon">
-                  <Icon size={23} />
-                </div>
-
-                <h3>{theme.title}</h3>
-                <p>{theme.description}</p>
-              </article>
-            );
-          })}
+        <div className="ra-panel fam-updates">
+          <DomainTiles lead="The bulletin can share perspectives and insights on economic, social, and environmental development." />
+          <DocAnatomy parts={parts} cover="bulletin" />
         </div>
       </div>
     </section>

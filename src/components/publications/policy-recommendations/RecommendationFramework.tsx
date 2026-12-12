@@ -1,16 +1,22 @@
-
 "use client";
 
-import { useState } from "react";
+import { useRef } from "react";
 import {
   AlertCircle,
   BookOpen,
   Search,
   Lightbulb,
   ClipboardCheck,
-  ArrowRight,
   CheckCircle2,
 } from "lucide-react";
+import { useScrollStep } from "@/components/publications/graphics/useScrollStep";
+
+/*
+ * "From evidence to action" as a staircase: each stage is one step up, and
+ * the steps light up in turn as the section scrolls into view. All wording
+ * is unchanged from the earlier tabbed version.
+ * Styles: .rf-* in src/styles/pages/publications/graphics.css.
+ */
 
 const frameworkSteps = [
   {
@@ -61,18 +67,14 @@ const frameworkSteps = [
 ];
 
 export default function RecommendationFramework() {
-  const [activeStep, setActiveStep] = useState(0);
-
-  const currentStep = frameworkSteps[activeStep];
-  const ActiveIcon = currentStep.icon;
+  const ref = useRef<HTMLOListElement>(null);
+  const { step } = useScrollStep(ref, frameworkSteps.length);
 
   return (
     <section className="section policy-rec-framework">
       <div className="container">
         <div className="policy-rec-framework-heading">
-          <span className="section-label">
-            FROM EVIDENCE TO ACTION
-          </span>
+          <span className="section-label">FROM EVIDENCE TO ACTION</span>
 
           <h2 className="section-heading">
             How Policy Ideas Become{" "}
@@ -85,90 +87,33 @@ export default function RecommendationFramework() {
           </p>
         </div>
 
-        <div className="policy-rec-framework-layout">
-          <div className="policy-rec-framework-steps">
-            {frameworkSteps.map((step, index) => {
-              const Icon = step.icon;
-              const isActive = activeStep === index;
+        <ol className="rf-stairs fam-policy" ref={ref}>
+          {frameworkSteps.map((item, index) => {
+            const Icon = item.icon;
+            const state =
+              index < step ? " is-reached" : index === step ? " is-current" : "";
 
-              return (
-                <button
-                  type="button"
-                  key={step.number}
-                  className={`policy-rec-framework-step ${
-                    isActive ? "active" : ""
-                  }`}
-                  onClick={() => setActiveStep(index)}
-                  aria-pressed={isActive}
-                >
-                  <span className="policy-rec-step-number">
-                    {step.number}
-                  </span>
-
-                  <span className="policy-rec-step-icon">
-                    <Icon size={21} />
-                  </span>
-
-                  <span className="policy-rec-step-text">
-                    <strong>{step.title}</strong>
-                    <small>{step.short}</small>
-                  </span>
-
-                  <ArrowRight
-                    className="policy-rec-step-arrow"
-                    size={18}
-                  />
-                </button>
-              );
-            })}
-          </div>
-
-          <div className="policy-rec-framework-detail" aria-live="polite">
-            <div className="policy-rec-detail-top">
-              <span>FRAMEWORK STAGE {currentStep.number}</span>
-              <span>
-                {String(activeStep + 1).padStart(2, "0")} / 05
-              </span>
-            </div>
-
-            <div className="policy-rec-detail-icon">
-              <ActiveIcon size={30} />
-            </div>
-
-            <h3>{currentStep.title}</h3>
-
-            <p>{currentStep.description}</p>
-
-            <div className="policy-rec-detail-question">
-              <span>KEY QUESTION</span>
-              <strong>{currentStep.question}</strong>
-            </div>
-
-            <div className="policy-rec-framework-navigation">
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveStep((step) => Math.max(0, step - 1))
-                }
-                disabled={activeStep === 0}
+            return (
+              <li
+                key={item.number}
+                className={`rf-step${state}`}
+                style={{ "--i": index } as React.CSSProperties}
               >
-                Previous
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  setActiveStep((step) =>
-                    Math.min(frameworkSteps.length - 1, step + 1)
-                  )
-                }
-                disabled={activeStep === frameworkSteps.length - 1}
-              >
-                Next Stage <ArrowRight size={16} />
-              </button>
-            </div>
-          </div>
-        </div>
+                <div className="rf-text">
+                  <div className="rf-badge">
+                    <span className="rf-icon"><Icon size={20} /></span>
+                    <span className="rf-num">{item.number}</span>
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="rf-short">{item.short}</p>
+                  <p className="rf-desc">{item.description}</p>
+                  <p className="rf-question">{item.question}</p>
+                </div>
+                <div className="rf-stair" aria-hidden="true" />
+              </li>
+            );
+          })}
+        </ol>
 
         <div className="policy-rec-framework-note">
           <CheckCircle2 size={18} />

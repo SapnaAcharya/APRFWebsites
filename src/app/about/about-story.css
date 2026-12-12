@@ -621,7 +621,11 @@
    ===================================================================== */
 /* sticky needs the page wrapper not to be a scroll container */
 .about-page:has(.about-story) { overflow: clip; }
-.about-story [id] { scroll-margin-top: 96px; }
+.about-story [id],
+#introduction,
+#people,
+#advisory-board,
+#team { scroll-margin-top: 96px; }
 
 .st-tag {
   display: flex;

@@ -1,15 +1,6 @@
-"use client";
-
-import { useState } from "react";
-import {
-  CalendarDays,
-  CalendarSearch,
-  Search,
-} from "lucide-react";
+import { CalendarSearch } from "lucide-react";
 
 export default function UpcomingEventsLibrary() {
-  const [search, setSearch] = useState("");
-
   return (
     <section
       id="upcoming-events-library"
@@ -29,25 +20,6 @@ export default function UpcomingEventsLibrary() {
           </p>
         </div>
 
-        <div className="event-listing-toolbar">
-          <div className="event-search">
-            <Search size={19} />
-
-            <input
-              type="search"
-              placeholder="Search upcoming events..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              aria-label="Search upcoming events"
-            />
-          </div>
-
-          <span className="event-listing-type">
-            <CalendarDays size={17} />
-            Upcoming Activities
-          </span>
-        </div>
-
         <div className="event-empty-state">
           <div className="event-empty-icon">
             <CalendarSearch size={35} />
@@ -64,16 +36,6 @@ export default function UpcomingEventsLibrary() {
             revisit this page for future event announcements and
             participation opportunities.
           </p>
-
-          {search && (
-            <button
-              type="button"
-              className="event-clear-button"
-              onClick={() => setSearch("")}
-            >
-              Clear search
-            </button>
-          )}
         </div>
 
         <p className="event-editorial-note">

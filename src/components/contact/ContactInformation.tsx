@@ -1,53 +1,40 @@
-import { MapPin, Mail, Phone, Clock, ExternalLink } from "lucide-react";
-import { FaFacebook, FaLinkedin, FaInstagram, FaYoutube } from "react-icons/fa";
+import { MapPin, Mail, Phone, Globe } from "lucide-react";
 
+/* Details supplied by APRF. "Visit Our Website" is new wording, pending
+   APRF approval. Office hours have not been provided, so there is no hours
+   card until they are. */
 const contactDetails = [
   {
     icon: MapPin,
+    id: "contact-detail-address",
     label: "Office Address",
     title: "Visit Our Office",
-    value: "Official office address to be added",
-    note: "The verified APRF office location will be published here.",
-  },
-  {
-    icon: Mail,
-    label: "Email Address",
-    title: "Send Us an Email",
-    value: "Official email address to be added",
-    note: "A verified organizational email address will be added here.",
+    value: "Shantinagar, Kathmandu, Nepal",
+    href: undefined as string | undefined,
   },
   {
     icon: Phone,
+    id: "contact-detail-phone",
     label: "Phone Number",
     title: "Give Us a Call",
-    value: "Official phone number to be added",
-    note: "The organization's verified contact number will be published here.",
+    value: "+977 – 1 – 4516444",
+    href: "tel:+97714516444",
   },
   {
-    icon: Clock,
-    label: "Office Hours",
-    title: "When to Reach Us",
-    value: "Official office hours to be confirmed",
-    note: "Working days and office hours will be updated once confirmed.",
-  },
-];
-
-const socialPlatforms = [
-  {
-    name: "Facebook",
-    icon: FaFacebook,
+    icon: Mail,
+    id: "contact-detail-email",
+    label: "Email Address",
+    title: "Send Us an Email",
+    value: "info@aprfnepal.org",
+    href: "mailto:info@aprfnepal.org",
   },
   {
-    name: "LinkedIn",
-    icon: FaLinkedin,
-  },
-  {
-    name: "Instagram",
-    icon: FaInstagram,
-  },
-  {
-    name: "YouTube",
-    icon: FaYoutube,
+    icon: Globe,
+    id: "contact-detail-website",
+    label: "Website",
+    title: "Visit Our Website",
+    value: "www.aprfnepal.org",
+    href: "https://www.aprfnepal.org",
   },
 ];
 
@@ -76,87 +63,41 @@ export default function ContactInformation() {
         </div>
 
         <div className="contact-information-layout">
-          <div className="contact-details-grid">
-            {contactDetails.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <article
-                  className="contact-detail-card"
-                  key={item.label}
-                >
-                  <div className="contact-detail-icon">
-                    <Icon size={22} strokeWidth={1.7} />
-                  </div>
-
-                  <span className="contact-detail-label">
-                    {item.label}
-                  </span>
-
-                  <h3>{item.title}</h3>
-
-                  <p className="contact-detail-value">
-                    {item.value}
-                  </p>
-
-                  <p className="contact-detail-note">
-                    {item.note}
-                  </p>
-                </article>
-              );
-            })}
-          </div>
-
-          <aside className="contact-social-panel">
-            <div className="contact-social-decoration">
-              <span />
-              <span />
-              <span />
-            </div>
-
-            <span className="contact-social-eyebrow">
-              STAY CONNECTED
-            </span>
-
-            <h3>
-              Follow Our
-              <br />
-              <span>Journey.</span>
-            </h3>
-
-            <p>
-              Stay connected with APRF for institutional updates,
-              research activities, publications, and opportunities
-              for engagement.
-            </p>
-
-            <div className="contact-social-list">
-              {socialPlatforms.map((platform) => {
-                const Icon = platform.icon;
+          <div className="cinfo-card">
+            <div className="contact-details-grid">
+              {contactDetails.map((item) => {
+                const Icon = item.icon;
 
                 return (
-                  <div
-                    className="contact-social-item"
-                    key={platform.name}
+                  <article
+                    className="contact-detail-card"
+                    key={item.label}
+                    id={item.id}
                   >
-                    <div className="contact-social-name">
-                      <Icon size={19} strokeWidth={1.7} />
-                      <span>{platform.name}</span>
+                    <div className="contact-detail-icon">
+                      <Icon size={22} strokeWidth={1.7} />
                     </div>
 
-                    <span className="contact-social-status">
-                      Official link to be added
-                    </span>
-                  </div>
+                    <div className="contact-detail-body">
+                      <span className="contact-detail-label">
+                        {item.label}
+                      </span>
+
+                      <h3>{item.title}</h3>
+
+                      <p className="contact-detail-value">
+                        {item.href ? (
+                          <a href={item.href}>{item.value}</a>
+                        ) : (
+                          item.value
+                        )}
+                      </p>
+                    </div>
+                  </article>
                 );
               })}
             </div>
-
-            <div className="contact-social-footer">
-              <span>APRF — Apex Policy Research Foundation</span>
-              <ExternalLink size={16} />
-            </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>

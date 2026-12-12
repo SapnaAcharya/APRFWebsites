@@ -12,9 +12,7 @@
   align-items: center;
   color: #fff;
   background:
-    linear-gradient(90deg, rgba(7, 36, 25, 0.95), rgba(7, 36, 25, 0.58)),
-    url("/images/publications/perspective-papers/perspective-hero.jpg")
-      center/cover no-repeat;
+    linear-gradient(90deg, rgba(7, 36, 25, 0.95), rgba(7, 36, 25, 0.58));
 }
 
 .perspective-hero-overlay {

@@ -1,8 +1,8 @@
 
 import PublicationsHero from "@/components/publications/PublicationsHero";
 import PublicationsIntroduction from "@/components/publications/PublicationsIntroduction";
+import LibraryMap from "@/components/publications/graphics/LibraryMap";
 import PublicationCategories from "@/components/publications/PublicationCategories";
-import PublicationsClosing from "@/components/publications/PublicationsClosing";
 
 export const metadata = {
   title: "Publications | APRF",
@@ -15,8 +15,8 @@ export default function PublicationsPage() {
     <>
       <PublicationsHero />
       <PublicationsIntroduction />
+      <LibraryMap />
       <PublicationCategories />
-      <PublicationsClosing />
     </>
   );
 }

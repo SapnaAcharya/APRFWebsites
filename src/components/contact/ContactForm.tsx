@@ -5,9 +5,7 @@ import { useState, type FormEvent } from "react";
 import {
   Send,
   MessageSquare,
-  ShieldCheck,
   CheckCircle2,
-  ArrowRight,
 } from "lucide-react";
 
 const inquiryTypes = [
@@ -329,53 +327,6 @@ export default function ContactForm() {
               </button>
             </form>
           </div>
-
-          <aside className="contact-form-aside">
-            <div className="contact-aside-icon">
-              <ShieldCheck size={27} />
-            </div>
-
-            <span className="contact-aside-label">
-              YOUR INQUIRY MATTERS
-            </span>
-
-            <h3>
-              Every Conversation
-              <br />
-              Can Lead to
-              <span> Meaningful Change.</span>
-            </h3>
-
-            <p>
-              We welcome thoughtful questions, new perspectives,
-              research interests, and opportunities to work together
-              toward evidence-informed policy discussions.
-            </p>
-
-            <div className="contact-aside-divider" />
-
-            <div className="contact-aside-points">
-              <div>
-                <CheckCircle2 size={18} />
-                <span>Research-related inquiries</span>
-              </div>
-
-              <div>
-                <CheckCircle2 size={18} />
-                <span>Institutional partnerships</span>
-              </div>
-
-              <div>
-                <CheckCircle2 size={18} />
-                <span>Policy discussions and engagement</span>
-              </div>
-            </div>
-
-            <a href="#contact-information" className="contact-aside-link">
-              View Contact Information
-              <ArrowRight size={17} />
-            </a>
-          </aside>
         </div>
       </div>
     </section>

@@ -1,23 +1,6 @@
-"use client";
-
-import { useState } from "react";
-import {
-  History,
-  Search,
-} from "lucide-react";
-
-const archiveFilters = [
-  "All Events",
-  "Conferences",
-  "Seminars",
-  "Workshops",
-  "Policy Dialogues",
-];
+import { History } from "lucide-react";
 
 export default function PastEventsArchive() {
-  const [activeFilter, setActiveFilter] = useState("All Events");
-  const [search, setSearch] = useState("");
-
   return (
     <section
       id="past-events-archive"
@@ -37,39 +20,6 @@ export default function PastEventsArchive() {
           </p>
         </div>
 
-        <div className="event-listing-toolbar">
-          <div className="event-search">
-            <Search size={19} />
-
-            <input
-              type="search"
-              placeholder="Search past events..."
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              aria-label="Search past events"
-            />
-          </div>
-
-          <span className="event-listing-type">
-            <History size={17} />
-            Archived Activities
-          </span>
-        </div>
-
-        <div className="past-event-filters">
-          {archiveFilters.map((filter) => (
-            <button
-              type="button"
-              key={filter}
-              className={activeFilter === filter ? "active" : ""}
-              onClick={() => setActiveFilter(filter)}
-              aria-pressed={activeFilter === filter}
-            >
-              {filter}
-            </button>
-          ))}
-        </div>
-
         <div className="event-empty-state">
           <div className="event-empty-icon">
             <History size={35} />
@@ -87,24 +37,7 @@ export default function PastEventsArchive() {
             for future updates.
           </p>
 
-          {(search || activeFilter !== "All Events") && (
-            <button
-              type="button"
-              className="event-clear-button"
-              onClick={() => {
-                setSearch("");
-                setActiveFilter("All Events");
-              }}
-            >
-              Clear search and filters
-            </button>
-          )}
         </div>
-
-        <p className="event-editorial-note">
-          Event categories are proposed archive filters. Actual event
-          categories will depend on APRF&apos;s documented activities.
-        </p>
       </div>
     </section>
   );

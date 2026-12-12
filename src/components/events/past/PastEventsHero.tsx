@@ -11,7 +11,25 @@ import {
 export default function PastEventsHero() {
   return (
     <section className="event-detail-hero past-hero">
-      <div className="event-detail-hero-overlay" />
+      <div
+        className="pub-hero-photo is-events"
+        style={{ backgroundImage: "url(/images/events/past-events-hero.jpg)" }}
+        aria-hidden="true"
+      />
+
+      <nav className="container pub-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li>
+            <Link href="/events">Events</Link>
+          </li>
+          <li>
+            <span aria-current="page">Past Events</span>
+          </li>
+        </ol>
+      </nav>
 
       <div className="container event-detail-hero-content">
         <motion.div
@@ -19,10 +37,6 @@ export default function PastEventsHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <Link href="/events" className="event-breadcrumb">
-            Events <span>/</span> Past Events
-          </Link>
-
           <span className="event-detail-label">
             <History size={17} />
             EVENT ARCHIVE

@@ -4,7 +4,6 @@ import APRFBulletinIntroduction from "@/components/publications/aprf-bulletin/AP
 import LatestBulletin from "@/components/publications/aprf-bulletin/LatestBulletin";
 import BulletinArchive from "@/components/publications/aprf-bulletin/BulletinArchive";
 import BulletinHighlights from "@/components/publications/aprf-bulletin/BulletinHighlights";
-import APRFBulletinClosing from "@/components/publications/aprf-bulletin/APRFBulletinClosing";
 
 export const metadata = {
   title: "APRF Bulletin | APRF",
@@ -20,7 +19,6 @@ export default function APRFBulletinPage() {
       <LatestBulletin />
       <BulletinArchive />
       <BulletinHighlights />
-      <APRFBulletinClosing />
     </>
   );
 }

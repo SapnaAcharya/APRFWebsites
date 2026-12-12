@@ -2,11 +2,16 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowDown, ArrowLeft, ArrowUpRight, FileText } from "lucide-react";
+import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
+import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
+import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
 
 export default function PolicyBriefsHero() {
   return (
     <section className="policy-briefs-hero">
+      <PublicationsBreadcrumb current="Policy Briefs" />
+      <HeroPhoto name="policy" />
+
       <div className="policy-briefs-hero-overlay" />
 
       <div className="container policy-briefs-hero-content">
@@ -16,11 +21,6 @@ export default function PolicyBriefsHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <Link href="/publications" className="policy-briefs-back">
-            <ArrowLeft size={15} />
-            Publications
-          </Link>
-
           <span className="policy-briefs-eyebrow">
             <FileText size={15} />
             APRF KNOWLEDGE RESOURCES

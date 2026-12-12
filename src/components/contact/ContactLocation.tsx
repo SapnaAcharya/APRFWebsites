@@ -71,9 +71,21 @@ export default function ContactLocation() {
               />
             ) : (
               <div className="contact-map-placeholder">
-                <div className="contact-map-placeholder-icon">
-                  <MapPin size={34} />
-                </div>
+                <svg className="cmap-art" viewBox="0 0 360 170" aria-hidden="true" focusable="false">
+                  {/* a stylised map: blocks, roads and a river. Not a real place. */}
+                  <rect className="cmap-bg" x="0" y="0" width="360" height="170" rx="12" />
+                  <path className="cmap-river" d="M-10 120 C 70 90, 120 150, 200 118 S 320 70, 380 96" />
+                  {[
+                    [20, 18, 54, 34], [86, 18, 40, 34], [140, 18, 70, 34], [222, 18, 46, 34], [282, 18, 60, 34],
+                    [20, 130, 60, 28], [96, 140, 48, 22], [236, 134, 50, 26], [300, 130, 44, 30],
+                  ].map(([x, y, w, h]) => (
+                    <rect key={`${x}-${y}`} className="cmap-block" x={x} y={y} width={w} height={h} rx="3" />
+                  ))}
+                  <path className="cmap-road" d="M0 64 H360 M0 106 H360 M130 0 V170 M270 0 V170" />
+                  <ellipse className="cmap-ring" cx="200" cy="82" rx="30" ry="12" />
+                  <path className="cmap-pin" d="M200 30 a14 14 0 0 1 14 14 c0 11 -14 28 -14 28 s-14 -17 -14 -28 a14 14 0 0 1 14 -14 Z" />
+                  <circle className="cmap-pin-dot" cx="200" cy="44" r="5" />
+                </svg>
 
                 <span>OFFICE LOCATION</span>
 

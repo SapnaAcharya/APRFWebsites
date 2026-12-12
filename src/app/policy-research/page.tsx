@@ -1,4 +1,5 @@
 import PolicyDomainsHero from "@/components/policy-research/domains/PolicyDomainsHero";
+import PolicyDomainsHub from "@/components/policy-research/domains/PolicyDomainsHub";
 import PolicyDomainsList from "@/components/policy-research/domains/PolicyDomainsList";
 import "./domains.css";
 
@@ -12,6 +13,7 @@ export default function PolicyResearchPage() {
   return (
     <>
       <PolicyDomainsHero />
+      <PolicyDomainsHub />
       <PolicyDomainsList />
     </>
   );

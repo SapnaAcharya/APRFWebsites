@@ -11,7 +11,25 @@ import {
 export default function UpcomingEventsHero() {
   return (
     <section className="event-detail-hero upcoming-hero">
-      <div className="event-detail-hero-overlay" />
+      <div
+        className="pub-hero-photo is-events"
+        style={{ backgroundImage: "url(/images/events/upcoming-events-hero.jpg)" }}
+        aria-hidden="true"
+      />
+
+      <nav className="container pub-breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li>
+            <Link href="/events">Events</Link>
+          </li>
+          <li>
+            <span aria-current="page">Upcoming Events</span>
+          </li>
+        </ol>
+      </nav>
 
       <div className="container event-detail-hero-content">
         <motion.div
@@ -19,10 +37,6 @@ export default function UpcomingEventsHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7 }}
         >
-          <Link href="/events" className="event-breadcrumb">
-            Events <span>/</span> Upcoming Events
-          </Link>
-
           <span className="event-detail-label">
             <CalendarClock size={17} />
             WHAT&apos;S AHEAD

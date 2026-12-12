@@ -63,7 +63,7 @@ const ZONES = [
 
 export default function AboutIntro() {
   return (
-    <section className="ui-section is-neutral ai" aria-labelledby="ai-title">
+    <section className="ui-section is-neutral ai" id="introduction" aria-labelledby="ai-title">
       <div className="ui-container">
         <div className="ui-heading is-center">
           <span className="ui-label">Who we are</span>

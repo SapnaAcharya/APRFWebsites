@@ -1,0 +1,104 @@
+/* Contact: "Get in touch" (components/contact/ContactInformation)
+   A card with the four contact details. */
+
+.contact-information {
+  background: #f6faf7;
+}
+
+.contact-information-heading {
+  max-width: 720px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.contact-information-intro {
+  margin: 14px 0 0;
+  color: var(--aprf-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.contact-information-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+/* --- the contact card --- */
+.cinfo-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #dbe9df;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(18, 60, 43, 0.08);
+}
+
+.contact-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  height: 100%;
+}
+
+.contact-detail-card {
+  display: flex;
+  gap: 16px;
+  padding: 26px 26px 24px;
+  scroll-margin-top: 90px;
+}
+
+.contact-detail-card:nth-child(odd) { border-right: 1px solid #e4efe7; }
+.contact-detail-card:nth-child(-n + 2) { border-bottom: 1px solid #e4efe7; }
+
+.contact-detail-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #edf6ef;
+  color: var(--aprf-green, #119b50);
+}
+
+.contact-detail-body { min-width: 0; }
+
+.contact-detail-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--aprf-green-ink, #0d6b38);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.contact-detail-card h3 {
+  margin: 0 0 10px;
+  font-size: 19px;
+}
+
+.contact-detail-value {
+  margin: 0;
+  color: #2f4338;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.contact-detail-value a {
+  color: var(--aprf-green-ink, #0d6b38);
+  text-decoration: none;
+}
+
+.contact-detail-value a:hover,
+.contact-detail-value a:focus-visible {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .contact-details-grid { grid-template-columns: 1fr; }
+  .contact-detail-card:nth-child(odd) { border-right: 0; }
+  .contact-detail-card:nth-child(-n + 3) { border-bottom: 1px solid #e4efe7; }
+  .contact-detail-card:nth-child(-n + 2) { border-bottom: 1px solid #e4efe7; }
+}

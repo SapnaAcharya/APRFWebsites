@@ -1,7 +1,6 @@
 import ResearchJournalsHero from "@/components/publications/research-journals/ResearchJournalsHero";
 import ResearchJournalsIntroduction from "@/components/publications/research-journals/ResearchJournalsIntroduction";
 import ResearchJournalLibrary from "@/components/publications/research-journals/ResearchJournalLibrary";
-import ResearchJournalsClosing from "@/components/publications/research-journals/ResearchJournalsClosing";
 
 export const metadata = {
   title: "Research Journals | APRF",
@@ -15,7 +14,6 @@ export default function ResearchJournalsPage() {
       <ResearchJournalsHero />
       <ResearchJournalsIntroduction />
       <ResearchJournalLibrary />
-      <ResearchJournalsClosing />
     </>
   );
 }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import TypeCover from "@/components/publications/graphics/TypeCover";
 import {
   ArrowUpRight,
   FileText,
@@ -20,6 +21,7 @@ const contentTypes = [
       "Findings and conclusions",
     ],
     icon: FileText,
+    cover: "report" as const,
     className: "report",
     href: "#study-reports-library",
   },
@@ -36,6 +38,7 @@ const contentTypes = [
       "Accessible knowledge sharing",
     ],
     icon: Newspaper,
+    cover: "article" as const,
     className: "blog",
     href: "#study-reports-library",
   },
@@ -60,16 +63,15 @@ export default function StudyReportsContentTypes() {
 
         <div className="study-content-grid">
           {contentTypes.map((item) => {
-            const Icon = item.icon;
 
             return (
               <article
-                className={`study-content-card ${item.className}`}
+                className={`study-content-card fam-updates ${item.className}`}
                 key={item.number}
               >
                 <div className="study-content-card-top">
-                  <div className="study-content-icon">
-                    <Icon size={30} />
+                  <div className="study-content-cover">
+                    <TypeCover shape={item.cover} />
                   </div>
 
                   <span>{item.number}</span>

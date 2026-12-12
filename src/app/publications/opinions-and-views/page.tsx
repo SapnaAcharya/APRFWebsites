@@ -2,9 +2,8 @@
 import OpinionsViewsHero from "@/components/publications/opinions-and-views/OpinionsViewsHero";
 import OpinionsViewsIntroduction from "@/components/publications/opinions-and-views/OpinionsViewsIntroduction";
 import FeaturedPerspectives from "@/components/publications/opinions-and-views/FeaturedPerspectives";
-import OpinionTopicAreas from "@/components/publications/opinions-and-views/OpinionTopicAreas";
+import DomainStrip from "@/components/publications/graphics/DomainStrip";
 import OpinionLibrary from "@/components/publications/opinions-and-views/OpinionLibrary";
-import OpinionsViewsClosing from "@/components/publications/opinions-and-views/OpinionsViewsClosing";
 
 export const metadata = {
   title: "Opinions and Views | APRF",
@@ -18,9 +17,13 @@ export default function OpinionsAndViewsPage() {
       <OpinionsViewsHero />
       <OpinionsViewsIntroduction />
       <FeaturedPerspectives />
-      <OpinionTopicAreas />
+      <DomainStrip
+        label="EXPLORE AREAS OF DISCUSSION"
+        heading={<>Perspectives Across <span className="green-text">Policy Domains</span></>}
+        description="Explore the policy research areas that provide context for future opinion pieces and institutional discussions."
+        categories="opinions-and-views"
+      />
       <OpinionLibrary />
-      <OpinionsViewsClosing />
     </>
   );
 }
