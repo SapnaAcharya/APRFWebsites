@@ -1,4 +1,7 @@
 import SocialResearchJourney from "./SocialResearchJourney";
+import { withGreen } from "@/lib/content/accent";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
+import type { ResearchJourneyVisual } from "@/lib/content/research-visual-settings";
 
 /*
  * Our Research Approach: the page's illustrative five-stage research journey,
@@ -9,28 +12,19 @@ import SocialResearchJourney from "./SocialResearchJourney";
  * a fixed method. Keeps the #social-research-approach anchor.
  * Styles: .sj-* in src/app/policy-research/social/social-story.css.
  */
-export default function SocialPolicyApproach() {
+export default function SocialPolicyApproach({ text, visuals }: { text: PolicyResearchText["social"]["approach"]; visuals: ResearchJourneyVisual }) {
   return (
     <section className="sj-section section" id="social-research-approach">
       <div className="container">
         <div className="sj-heading">
-          <span className="section-label">OUR RESEARCH APPROACH</span>
-          <h2 className="section-heading">
-            From Social Challenges to
-            <span className="green-text"> Informed Policy Perspectives.</span>
-          </h2>
-          <p className="section-description">
-            Explore an illustrative journey showing how social development challenges can be examined
-            through evidence, policy analysis and stakeholder engagement.
-          </p>
+          <span className="section-label">{text.label}</span>
+          <h2 className="section-heading">{withGreen(text.heading)}</h2>
+          <p className="section-description">{text.description}</p>
         </div>
 
-        <SocialResearchJourney />
+        <SocialResearchJourney text={text} visuals={visuals} />
 
-        <p className="sj-note">
-          The stages shown offer one way to think about policy research; the methods used depend on the
-          research question and available evidence.
-        </p>
+        <p className="sj-note">{text.note}</p>
       </div>
     </section>
   );

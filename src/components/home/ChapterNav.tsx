@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useLenis } from "lenis/react";
+import type { HomeText } from "@/content/pages/home";
 
 /*
  * The homepage as five chapters. `id` is the section each one jumps to
- * (set in page.tsx or the section's component). Edit labels here.
+ * (set in page.tsx or the section's component). Labels: Admin → Homepage →
+ * Section menu (defaults in src/content/pages/home.ts). They follow the
+ * order of the sections; chapters of hidden sections are left out.
  */
 const CHAPTERS = [
   { id: "overview", label: "Overview" },
@@ -23,7 +26,18 @@ const HEADER_OFFSET = 80;
  * the reader is in the story; the chapter name appears briefly on change and
  * on hover. Hidden on the hero and on narrow screens (see home.css).
  */
-export default function ChapterNav() {
+export default function ChapterNav({ text, order }: { text: HomeText["chapters"]; order?: string[] }) {
+  // labels by position in the full list; then the chapters in page order
+  // (`order`: ids of the sections shown, from page.tsx), hidden ones left out
+  const orderKey = order?.join(",") ?? "";
+  const chapters = useMemo(() => {
+    const all = CHAPTERS.map((c, i) => ({ ...c, label: text.labels[i] ?? c.label }));
+    if (!orderKey) return all;
+    return orderKey
+      .split(",")
+      .map((id) => all.find((c) => c.id === id))
+      .filter((c): c is (typeof all)[number] => !!c);
+  }, [text.labels, orderKey]);
   const lenis = useLenis();
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
@@ -37,7 +51,7 @@ export default function ChapterNav() {
       frame = 0;
       const line = window.innerHeight * 0.4;
       let current = 0;
-      CHAPTERS.forEach((c, i) => {
+      chapters.forEach((c, i) => {
         const el = document.getElementById(c.id);
         if (el && el.getBoundingClientRect().top <= line) current = i;
       });
@@ -52,7 +66,7 @@ export default function ChapterNav() {
       }
 
       // Show after the hero; hide again once the footer comes into view.
-      const hero = document.getElementById(CHAPTERS[0].id);
+      const hero = document.getElementById(chapters[0].id);
       const footer = document.querySelector("footer");
       const pastHero = hero ? hero.getBoundingClientRect().bottom < line : true;
       const atFooter = footer
@@ -72,7 +86,7 @@ export default function ChapterNav() {
       cancelAnimationFrame(frame);
       window.clearTimeout(flashTimer.current);
     };
-  }, []);
+  }, [chapters]);
 
   const go = (id: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
     const el = document.getElementById(id);
@@ -94,10 +108,10 @@ export default function ChapterNav() {
   return (
     <nav
       className={`chapter-nav${visible ? " is-visible" : ""}`}
-      aria-label="Homepage sections"
+      aria-label={text.navLabel}
     >
       <ol>
-        {CHAPTERS.map((c, i) => {
+        {chapters.map((c, i) => {
           const isActive = i === active;
           return (
             <li key={c.id} className={isActive ? "is-active" : undefined}>

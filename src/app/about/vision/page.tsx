@@ -1,7 +1,11 @@
 import VisionSection from "@/components/about/VisionSection";
+import { getAboutText } from "@/lib/db/queries";
+import { pageMetadata } from "@/lib/db/seo";
 
-export const metadata = { title: "Our Vision" };
+export function generateMetadata() {
+  return pageMetadata("/about/vision");
+}
 
-export default function VisionPage() {
-  return <VisionSection />;
+export default async function VisionPage() {
+  return <VisionSection text={await getAboutText()} />;
 }

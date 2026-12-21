@@ -57,42 +57,15 @@ function MiniArt({ id }: { id: PartId }) {
   );
 }
 
-const parts: {
-  id: PartId;
-  side: "left" | "right";
-  title: string;
-  description: string;
-}[] = [
-  {
-    id: "question",
-    side: "left",
-    title: "Research question",
-    description:
-      "May frame a question or issue connected to economic, social, or environmental development.",
-  },
-  {
-    id: "data",
-    side: "left",
-    title: "Approach and data",
-    description:
-      "May describe the structured inquiry: the sources, information, and methods used.",
-  },
-  {
-    id: "evidence",
-    side: "right",
-    title: "Evidence and analysis",
-    description:
-      "May present research-based evidence and analysis to help readers understand a complex issue.",
-  },
-  {
-    id: "finding",
-    side: "right",
-    title: "Findings",
-    description: "May bring analysis together as findings or insights for discussion.",
-  },
+/* Layout of each part; titles and descriptions come from the page wording */
+const layout: { id: PartId; side: "left" | "right" }[] = [
+  { id: "question", side: "left" },
+  { id: "data", side: "left" },
+  { id: "evidence", side: "right" },
+  { id: "finding", side: "right" },
 ];
 
-export default function ArticleAnatomy() {
+export default function ArticleAnatomy({ parts }: { parts: { title: string; description: string }[] }) {
   const reduce = useReducedMotion();
   const rise = (i: number) =>
     reduce
@@ -148,7 +121,9 @@ export default function ArticleAnatomy() {
         </motion.div>
       </div>
 
-      {parts.map(({ id, side, title, description }, i) => (
+      {layout.map(({ id, side }, i) => {
+        const { title, description } = parts[i] ?? { title: "", description: "" };
+        return (
         <motion.div
           key={id}
           className={`ra-callout is-${side} ra-c-${id}`}
@@ -163,7 +138,8 @@ export default function ArticleAnatomy() {
             <p>{description}</p>
           </div>
         </motion.div>
-      ))}
+        );
+      })}
     </div>
   );
 }

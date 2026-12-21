@@ -3,31 +3,17 @@
 
 import { motion } from "framer-motion";
 import { ContactPath, type ContactItem } from "./ContactDiagrams";
+import { renderAccent } from "@/lib/content/accent";
+import type { ContactText } from "@/content/pages/contact";
+import Image from "next/image";
 
-/* The link text below is new wording, pending APRF approval. */
+/* Wording: Admin → Page wording → Contact (src/content/pages/contact.ts).
+   The three areas keep their icons here, in order. */
+const ICONS: ContactItem["icon"][] = ["book-open", "handshake", "messages"];
 
-const contactAreas: [ContactItem, ContactItem, ContactItem] = [
-  {
-    icon: "book-open",
-    title: "Research Inquiries",
-    description:
-      "Connect with us regarding research activities, policy areas, publications, and evidence-based insights.",
-  },
-  {
-    icon: "handshake",
-    title: "Institutional Collaboration",
-    description:
-      "Explore opportunities for institutional partnerships, joint research initiatives, and knowledge exchange.",
-  },
-  {
-    icon: "messages",
-    title: "Policy Dialogue",
-    description:
-      "Engage with us in conversations, discussions, and initiatives focused on policy and sustainable development.",
-  },
-];
+export default function ContactIntroduction({ text, illustration }: { text: ContactText["intro"]; illustration?: string }) {
+  const contactAreas = ICONS.map((icon, i) => ({ icon, ...text.areas[i] })) as [ContactItem, ContactItem, ContactItem];
 
-export default function ContactIntroduction() {
   return (
     <section
       className="contact-introduction section"
@@ -42,26 +28,15 @@ export default function ContactIntroduction() {
           transition={{ duration: 0.7 }}
         >
           <div className="contact-intro-main">
-            <span className="section-label">
-              HOW CAN WE CONNECT?
-            </span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Every Meaningful Connection
-              <span className="green-text"> Starts with a Conversation.</span>
-            </h2>
+            <h2 className="section-heading">{renderAccent(text.heading, (s, k) => <span key={k} className="green-text">{s}</span>)}</h2>
           </div>
 
-          <p className="contact-intro-description">
-            At APRF, we welcome conversations that encourage research,
-            strengthen collaboration, and support informed policy
-            discussions. Whether you represent an institution, work in
-            research, or simply want to learn more about our activities,
-            we invite you to get in touch.
-          </p>
+          <p className="contact-intro-description">{text.description}</p>
         </motion.div>
 
-        <ContactPath items={contactAreas} href="/contact#contact-form" linkText="Write to us about this" />
+        <ContactPath items={contactAreas} href="/contact#contact-form" linkText={text.linkText} illustration={illustration} />
       </div>
     </section>
   );

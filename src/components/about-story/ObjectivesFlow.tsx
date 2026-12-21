@@ -8,7 +8,11 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { StepTag } from "./story";
 import PlayInView from "./PlayInView";
 import ObjectiveScene from "./ObjectiveScenes";
-import { objectives } from "@/components/about/KeyObjectives";
+import type { AboutObjective } from "@/lib/content/about";
+import { withEm } from "@/lib/content/accent";
+import type { AboutText } from "@/content/pages/about";
+import type { AboutObjectivesVisualSettings } from "@/lib/content/about-objectives-visuals";
+import Image from "next/image";
 
 /*
  * The seven key objectives as ONE centred graphic (no second list):
@@ -46,33 +50,48 @@ const NEXT: Record<string, string> = {
    (slightly flattened so the whole graphic fits one screen) */
 const RX = 38;
 const RY = 37;
-const place = (i: number) => {
-  const a = -Math.PI / 2 + (i * 2 * Math.PI) / objectives.length;
+const place = (i: number, count: number) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / Math.max(count, 1);
   return { x: 50 + RX * Math.cos(a), y: 50 + RY * Math.sin(a) };
 };
 
-export default function ObjectivesFlow() {
+export default function ObjectivesFlow({
+  objectives,
+  heading,
+  intro,
+  hubTitle,
+  labels,
+  visuals,
+}: {
+  objectives: AboutObjective[];
+  heading: string;
+  intro: string;
+  hubTitle: string;
+  labels: AboutText["objectives"];
+  visuals: AboutObjectivesVisualSettings;
+}) {
   /* the objective being hovered / focused; its summary shows in the hub */
   const [active, setActive] = useState<string | null>(null);
+
+  if (objectives.length === 0) return null;
 
   return (
     <section className="ui-section ob" id="objectives">
       <div className="ui-container">
         <StepTag ids={["objectives"]} />
         <SectionHeading
-          title="Seven pathways"
-          accent="for lasting impact."
-          intro="Through our key objectives, APRF advances evidence-based research and policy solutions."
+          title={withEm(heading)}
+          intro={intro}
           align="center"
         />
 
-        <PlayInView className="ob-map">
+        <PlayInView className="ob-map" dataAttributes={{ "data-ob-motion": visuals.motion, "data-ob-palette": visuals.palette }}>
           <svg className="ob-spokes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <ellipse cx="50" cy="50" rx={RX} ry={RY} className="ob-orbit" />
-            {objectives.map((o, i) => {
-              const p = place(i);
+            {visuals.showOrbit && <ellipse cx="50" cy="50" rx={RX} ry={RY} className="ob-orbit" />}
+            {visuals.showSpokes && objectives.map((o, i) => {
+              const p = place(i, objectives.length);
               return (
-                <g key={o.id} className={`ob-spoke-g is-${o.id}`}>
+                <g key={o.id} className={`ob-spoke-g is-${o.id}`} data-objective-id={o.id}>
                   <line x1="50" y1="50" x2={p.x} y2={p.y} className="ob-spoke" />
                   <line x1="50" y1="50" x2={p.x} y2={p.y} className="ob-pulse" />
                 </g>
@@ -80,12 +99,12 @@ export default function ObjectivesFlow() {
             })}
           </svg>
 
-          <div className={`ob-hub${active ? " is-showing" : ""}`}>
+          {visuals.showHub && <div className={`ob-hub${active ? " is-showing" : ""}`}>
             <span className="ob-hub-ring" aria-hidden="true" />
             <div className="ob-hub-panel is-default">
               <span className="ob-hub-mark" aria-hidden="true">APRF</span>
-              <h3>APRF’s objectives</h3>
-              <span className="ob-hub-hint" aria-hidden="true">Point to an objective</span>
+              <h3>{hubTitle}</h3>
+              <span className="ob-hub-hint" aria-hidden="true">{labels.hint}</span>
             </div>
             {/* visual echo of the node summary; screen readers get it from the node itself */}
             {objectives.map((o) => (
@@ -98,24 +117,26 @@ export default function ObjectivesFlow() {
                 <span className="ob-hub-desc">{o.detail}</span>
               </div>
             ))}
-          </div>
+          </div>}
 
           <ul className="ob-nodes" onMouseLeave={() => setActive(null)}>
             {objectives.map((o, i) => {
-              const p = place(i);
+              const p = place(i, objectives.length);
+              const artwork = visuals.artwork[o.id];
               return (
                 <li
                   key={o.id}
                   className={`ob-node is-${o.id}`}
+                  data-objective-id={o.id}
                   style={{ "--x": `${p.x}%`, "--y": `${p.y}%` } as React.CSSProperties}
                 >
                   <Link
-                    href={NEXT[o.id]}
+                    href={artwork?.href ?? NEXT[o.id] ?? "/about/objectives"}
                     onMouseEnter={() => setActive(o.id)}
                     onFocus={() => setActive(o.id)}
                     onBlur={() => setActive(null)}
                   >
-                    <span className="ob-node-icon"><ObjectiveScene id={o.id} /></span>
+                    <span className="ob-node-icon">{artwork?.image ? <Image src={artwork.image} alt="" width={88} height={88} /> : <ObjectiveScene id={artwork?.scene ?? o.id} />}</span>
                     <span className="ob-node-label">{o.title}</span>
                     <span className="ob-node-sum">{o.detail}</span>
                   </Link>
@@ -127,7 +148,7 @@ export default function ObjectivesFlow() {
 
         <p className="ob-more">
           <Link href="/about/objectives">
-            Read the full description of each objective <ArrowRight size={16} aria-hidden="true" />
+            {labels.readMore} <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </p>
       </div>

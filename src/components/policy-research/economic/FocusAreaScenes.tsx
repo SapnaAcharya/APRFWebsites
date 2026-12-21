@@ -5,6 +5,7 @@
  * Same palette as PerspectiveIllustrations. Parts with an sc-* class move
  * on hover (styles in economic-story.css).
  */
+import { AREA_ICONS, type AreaIconKey } from "../areaRegistry";
 const C = {
   bg: "#edf5ef",
   pale: "#cfe5d6",
@@ -232,9 +233,32 @@ function FiscalFederalismScene() {
   );
 }
 
+/* An area added in the admin: its icon in a medallion over a small town
+   (same frame and palette as the scenes above) */
+function GenericScene({ icon }: { icon: AreaIconKey }) {
+  const Icon = AREA_ICONS[icon];
+  return (
+    <Frame>
+      {ground(122)}
+      <path className="sc-line" d="M40 52 Q70 34 100 46" fill="none" stroke={C.mint} strokeWidth="4" strokeLinecap="round" />
+      <path className="sc-line" d="M220 46 Q250 34 280 52" fill="none" stroke={C.mint} strokeWidth="4" strokeLinecap="round" />
+      {[34, 70, 230, 266].map((x, i) => (
+        <g key={x}>
+          <rect x={x} y={i % 2 ? 88 : 80} width="26" height={i % 2 ? 34 : 42} rx="2" fill={i % 2 ? C.green : C.dark} />
+          <rect x={x + 7} y={i % 2 ? 96 : 88} width="12" height="8" rx="1" fill={C.mint} />
+        </g>
+      ))}
+      <circle cx="160" cy="76" r="42" fill={C.white} />
+      <circle cx="160" cy="76" r="42" fill="none" stroke={C.mint} strokeWidth="4" />
+      <Icon x={136} y={52} width={48} height={48} color={C.green} strokeWidth={1.7} />
+    </Frame>
+  );
+}
+
 const SCENES = [FiscalMonetaryScene, IndustryTradeScene, LaborMigrationScene, DigitalEconomyScene, FiscalFederalismScene];
 
-export default function FocusAreaScene({ index }: { index: number }) {
-  const Scene = SCENES[index];
-  return Scene ? <Scene /> : null;
+/** The original area's own scene (index), or a generic one with its icon. */
+export default function FocusAreaScene({ index, icon }: { index: number | null; icon: AreaIconKey }) {
+  const Scene = index === null ? undefined : SCENES[index];
+  return Scene ? <Scene /> : <GenericScene icon={icon} />;
 }

@@ -10,26 +10,24 @@ import {
   Globe2,
   ArrowUpRight,
 } from "lucide-react";
+import { highlightPhrase, withEm } from "@/lib/content/accent";
+import { textGetter, type ContentMap } from "@/lib/content/text";
 
-export const visionImpacts = [
-  {
-    icon: Landmark,
-    title: "Informed Policies",
-    description: "Better decisions for a more prosperous Nepal.",
-  },
-  {
-    icon: Users,
-    title: "Empowered Communities",
-    description: "Inclusive growth and improved social well-being.",
-  },
-  {
-    icon: Leaf,
-    title: "Sustainable Planet",
-    description: "A greener and more resilient future.",
-  },
-];
+/* Wording: Admin → About content → Vision page; the vision statement itself
+   is home.vision (Admin → Homepage). Icons stay here, one per aspiration. */
+const IMPACT_ICONS = [Landmark, Users, Leaf];
 
-export default function VisionSection() {
+/* Words of the vision shown in the accent colour (if still in the text). */
+const VISION_HIGHLIGHT = "evidence-based policy innovation";
+
+export default function VisionSection({ text }: { text: ContentMap }) {
+  const t = textGetter(text);
+  const visionImpacts = IMPACT_ICONS.map((icon, i) => ({
+    icon,
+    title: t(`about.visionPage.impact${i + 1}Title`),
+    description: t(`about.visionPage.impact${i + 1}Text`),
+  }));
+
   return (
     <section className="vision-section" id="vision">
       <div className="vision-background" />
@@ -46,18 +44,13 @@ export default function VisionSection() {
         >
           <span className="vision-eyebrow">
             <span />
-            OUR PURPOSE
+            {t("about.visionPage.eyebrow")}
             <span />
           </span>
 
-          <h2>
-            Our <em>Vision</em>
-          </h2>
+          <h2>{withEm(t("about.visionPage.heading"))}</h2>
 
-          <p>
-            A clear direction for research, policy innovation
-            and sustainable development.
-          </p>
+          <p>{t("about.visionPage.introduction")}</p>
         </motion.div>
 
         <motion.div
@@ -73,21 +66,16 @@ export default function VisionSection() {
             </div>
 
             <span className="vision-card-label">
-              THE VISION OF APRF
+              {t("about.visionPage.cardLabel")}
             </span>
 
             <h3>
-              To be the premier center for
-              <span> evidence-based policy innovation</span>,
-              driving sustainable impact both in Nepal and globally.
+              {highlightPhrase(t("home.vision"), VISION_HIGHLIGHT, (s) => <span>{s}</span>)}
             </h3>
 
             <div className="vision-accent-line" />
 
-            <p>
-              Research, knowledge and innovative policy thinking
-              can help shape a more informed and sustainable future.
-            </p>
+            <p>{t("about.visionPage.supporting")}</p>
           </div>
 
           <div className="vision-visual">
@@ -99,13 +87,13 @@ export default function VisionSection() {
             <div className="vision-orbit vision-orbit-two" />
 
             <div className="vision-visual-caption">
-              <span>NEPAL & BEYOND</span>
-              <strong>Local insight. Global perspective.</strong>
+              <span>{t("about.visionPage.visualLabel")}</span>
+              <strong>{t("about.visionPage.visualCaption")}</strong>
             </div>
 
             <div className="vision-visual-tag">
               <ArrowUpRight size={15} />
-              Sustainable impact
+              {t("about.visionPage.visualTag")}
             </div>
           </div>
         </motion.div>
@@ -118,16 +106,16 @@ export default function VisionSection() {
           transition={{ duration: 0.6, delay: 0.1 }}
         >
           <div className="vision-impact-heading">
-            <span>OUR ASPIRATION</span>
-            <h3>A vision for lasting impact</h3>
+            <span>{t("about.visionPage.impactLabel")}</span>
+            <h3>{t("about.visionPage.impactHeading")}</h3>
           </div>
 
           <div className="vision-impact-items">
-            {visionImpacts.map((item) => {
+            {visionImpacts.map((item, i) => {
               const Icon = item.icon;
 
               return (
-                <div className="vision-impact-item" key={item.title}>
+                <div className="vision-impact-item" key={i}>
                   <div className="vision-impact-icon">
                     <Icon size={24} strokeWidth={1.6} />
                   </div>

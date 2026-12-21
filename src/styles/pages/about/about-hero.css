@@ -23,7 +23,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("/images/hero/about/intro.jpg");
+  background-image: url("/images/hero/about/intro.opt.webp");
   background-position: center;
   background-size: cover;
   transform: scale(1.02);
@@ -320,7 +320,7 @@
   padding-top: 15px;
   border-top: 1px solid #e8eeea;
   color: #536b60;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -339,7 +339,7 @@
   right: 35px;
   bottom: 300px;
   color: white;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.4px;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
@@ -370,7 +370,7 @@
 
 .about-journey-intro > span {
   color: var(--aprf-green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -413,7 +413,7 @@
 
 .about-journey-number {
   color: #8e2852;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -449,7 +449,7 @@
 
 .about-hero-bottom p {
   color: #526c62;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -537,7 +537,7 @@
   }
 
   .about-eyebrow {
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 1px;
   }
 
@@ -590,7 +590,7 @@
   }
 
   .about-journey-step p {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .about-hero-bottom {
@@ -602,7 +602,7 @@
   }
 
   .about-hero-bottom p {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1px;
   }
 }

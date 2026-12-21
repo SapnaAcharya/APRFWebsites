@@ -6,10 +6,11 @@ import { useMotionValueEvent, useScroll } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import Button from "@/components/ui/Button";
 import AprfBuilding from "./AprfBuilding";
-import { pillars } from "@/components/about/CorePillars";
-import { values } from "@/components/about/InstitutionalValues";
-import { PILLAR_ICONS, VALUE_ICONS } from "./icons";
-import { objectives } from "@/components/about/KeyObjectives";
+import { PillarIcon, ValueIcon } from "./icons";
+import type { AboutObjective, AboutPillar, AboutValue } from "@/lib/content/about";
+import { withEm } from "@/lib/content/accent";
+import { textGetter, type ContentMap } from "@/lib/content/text";
+import type { AboutText } from "@/content/pages/about";
 
 /*
  * The About banner as text scrollytelling. On desktop the banner stays
@@ -35,9 +36,6 @@ import { objectives } from "@/components/about/KeyObjectives";
  * Styles: .ahs-* in src/app/about/about-story.css.
  */
 
-const INTRO =
-  "The Apex Policy Research Foundation (APRF) is an independent, research-driven think tank committed to resolving the most pressing economic, social, and environmental challenges facing the world.";
-
 /* scroll progress (0-1) at which each stage starts */
 const STARTS = [0, 0.3, 0.44, 0.58, 0.72, 0.86];
 /* where the progress bars jump to, one per part */
@@ -47,15 +45,6 @@ const INK_SPAN = 0.24;
 /* building state per stage: [levels built, level in focus] */
 const BUILD: [number, number][] = [[0, -1], [0, 0], [1, 1], [2, 2], [3, 3], [3, -1]];
 
-const CLAUSES = [
-  { lead: "APRF stands on", key: "core pillars," },
-  { lead: "guided by", key: "its values," },
-  { lead: "delivering", key: "key objectives," },
-  { lead: "toward", key: "its vision." },
-];
-
-const WORDS = INTRO.split(" ");
-
 /**
  * The introduction, one span per word. After layout each word is tagged
  * with the visual line it sits on (--j), and the paragraph with its line
@@ -63,8 +52,9 @@ const WORDS = INTRO.split(" ");
  * the paragraph resizes. Until measured every word counts as line 0,
  * so the text is fully visible before JavaScript runs.
  */
-function LineText() {
+function LineText({ text }: { text: string }) {
   const ref = useRef<HTMLParagraphElement>(null);
+  const words = text.split(/\s+/).filter(Boolean);
   useEffect(() => {
     const p = ref.current;
     if (!p) return;
@@ -83,10 +73,10 @@ function LineText() {
     ro.observe(p);
     document.fonts?.ready.then(measure);
     return () => ro.disconnect();
-  }, []);
+  }, [text]);
   return (
     <p ref={ref} className="ui-hero-intro ahs-lines">
-      {WORDS.map((w, i) => (
+      {words.map((w, i) => (
         <Fragment key={i}>
           {i > 0 && " "}
           <span className="ahs-w">{w}</span>
@@ -96,7 +86,20 @@ function LineText() {
   );
 }
 
-export default function AboutHeroStory() {
+export default function AboutHeroStory({
+  text,
+  pillars,
+  values,
+  objectives,
+  labels,
+}: {
+  text: ContentMap;
+  labels: AboutText["hero"];
+  pillars: AboutPillar[];
+  values: AboutValue[];
+  objectives: AboutObjective[];
+}) {
+  const t = textGetter(text);
   const ref = useRef<HTMLElement>(null);
   const [stage, setStage] = useState(0);
   const [pinned, setPinned] = useState(true);
@@ -152,7 +155,7 @@ export default function AboutHeroStory() {
     `ahs-clause${current >= k + 1 ? " is-lit" : ""}${current === k + 1 ? " is-current" : ""}`;
 
   return (
-    <section ref={ref} className="ui-hero has-aside ahs" aria-label="About APRF">
+    <section ref={ref} className="ui-hero has-aside ahs" id="about-hero" aria-label="About APRF">
       <div className="ahs-sticky">
         <div className="ui-hero-inner">
           <div className="ui-hero-copy ahs-copy">
@@ -166,41 +169,36 @@ export default function AboutHeroStory() {
             <div className="ahs-scenes">
               {/* stage 0: who we are, the introduction inks in */}
               <div className={sceneClass(current === 0, current > 0)}>
-                <span className="ui-label">About APRF</span>
-                <h1>
-                  Bridging research
-                  <em> and real-world policy.</em>
-                </h1>
-                <LineText />
+                <span className="ui-label">{t("about.hero.label")}</span>
+                <h1>{withEm(t("about.hero.heading"))}</h1>
+                <LineText text={t("about.hero.introduction")} />
                 <div className="ui-hero-actions">
-                  <Button href="/policy-research">Explore our research</Button>
-                  <Button href="#mission" variant="ghost">Our mission</Button>
+                  <Button href="/policy-research">{labels.researchButton}</Button>
+                  <Button href="#mission" variant="ghost">{labels.missionButton}</Button>
                 </div>
               </div>
 
               {/* stages 1-5: the sentence that builds with the building */}
               <div className={sceneClass(current > 0, false)}>
-                <span className="ui-label">APRF at a glance</span>
+                <span className="ui-label">{t("about.hero.summaryLabel")}</span>
                 <h2 className={`ahs-sentence${current === 5 ? " is-done" : ""}`}>
-                  {CLAUSES.map((c, k) => (
-                    <span key={c.key} className={clauseClass(k)}>
-                      {c.lead} <b>{c.key}</b>
+                  {labels.clauses.map((c, k) => (
+                    <span key={k} className={clauseClass(k)}>
+                      {c.lead} <b>{c.term}</b>
                     </span>
                   ))}
                 </h2>
 
                 <div className="ahs-details">
                   <ul className={`${detailClass(1)} ahs-chips is-tight`}>
-                    {pillars.map((p) => {
-                      const Icon = PILLAR_ICONS[p.id];
-                      return <li key={p.id}><Icon size={20} />{p.title}</li>;
-                    })}
+                    {pillars.map((p) => (
+                      <li key={p.id}><PillarIcon id={p.id} size={20} />{p.title}</li>
+                    ))}
                   </ul>
                   <ul className={`${detailClass(2)} ahs-chips is-tight`}>
-                    {values.map((v) => {
-                      const Icon = VALUE_ICONS[v.id];
-                      return <li key={v.id}><Icon size={20} />{v.title}</li>;
-                    })}
+                    {values.map((v) => (
+                      <li key={v.id}><ValueIcon id={v.id} size={20} />{v.title}</li>
+                    ))}
                   </ul>
                   {/* the objectives are independent: plain chips, no order implied */}
                   <ul className={`${detailClass(3)} ahs-chips is-tight is-text`}>
@@ -210,11 +208,11 @@ export default function AboutHeroStory() {
                   </ul>
                   {/* the vision itself is shown once, in the Mission & Vision section */}
                   <div className={`${detailClass(4)} ui-hero-actions`}>
-                    <Button href="#mission">Our mission and vision</Button>
+                    <Button href="#mission">{labels.missionVisionButton}</Button>
                   </div>
                   <div className={`${detailClass(5)} ui-hero-actions`}>
-                    <Button href="#mission">Explore the story</Button>
-                    <Button href="/contact" variant="ghost">Partner with us</Button>
+                    <Button href="#mission">{labels.storyButton}</Button>
+                    <Button href="/contact" variant="ghost">{labels.partnerButton}</Button>
                   </div>
                 </div>
               </div>
@@ -233,14 +231,14 @@ export default function AboutHeroStory() {
                 />
               ))}
               <span className="ahs-cue">
-                {current === 0 ? "Scroll to read our story" : current < 5 ? "Keep scrolling to build APRF" : "Scroll on to explore each part"}
+                {current === 0 ? labels.cueStart : current < 5 ? labels.cueBuilding : labels.cueDone}
                 <ChevronDown size={16} aria-hidden="true" />
               </span>
             </div>
           </div>
 
           <div className="ui-hero-aside">
-            <AprfBuilding shown={shown} focus={focus} caption={!pinned} />
+            <AprfBuilding shown={shown} focus={focus} caption={!pinned} captionText={labels.buildingCaption} />
           </div>
         </div>
       </div>

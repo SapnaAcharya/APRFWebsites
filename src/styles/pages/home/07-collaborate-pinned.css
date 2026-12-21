@@ -21,3 +21,17 @@
 .cs-sticky .cta-ridges {
   z-index: 0;
 }
+
+/* Optional photo is animated once by CtaStory, behind the picker. */
+.cs.has-bg { isolation: isolate; }
+.cn-background {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: .3;
+  pointer-events: none;
+  transform-origin: center;
+}

@@ -7,6 +7,7 @@
  * src/app/policy-research/social/social-story.css). Same palette as the
  * other social illustrations.
  */
+import { AREA_ICONS, type AreaIconKey } from "../areaRegistry";
 const C = {
   sky: "#edf5ef",
   pale: "#cfe5d6",
@@ -107,6 +108,24 @@ export function WaterScene() {
         <circle cx="66" cy="114" r="6" fill={C.sun} />
       </g>
       <rect className="ss-flow" x="128" y="139" width="104" height="4" rx="2" fill={C.water} />
+    </Scene>
+  );
+}
+
+/* An area added in the admin: a community hall with its icon over the door */
+export function GenericStreetScene({ icon }: { icon: AreaIconKey }) {
+  const Icon = AREA_ICONS[icon];
+  return (
+    <Scene>
+      <path d="M62 62 L120 30 L178 62Z" fill={C.dark} />
+      <rect x="70" y="62" width="100" height="70" fill={C.white} stroke={C.dark} strokeWidth="2.5" />
+      <circle cx="120" cy="84" r="17" fill={C.sky} />
+      <Icon x={108} y={72} width={24} height={24} color={C.green} strokeWidth={2} />
+      <rect x="108" y="106" width="24" height="26" rx="2" fill={C.green} />
+      <rect x="80" y="104" width="16" height="12" rx="1.5" fill={C.mint} />
+      <rect x="144" y="104" width="16" height="12" rx="1.5" fill={C.mint} />
+      <Person x={34} y={132} body={C.sun} className="ss-walk" />
+      <Person x={206} y={132} body={C.green} className="ss-walk ss-late" />
     </Scene>
   );
 }

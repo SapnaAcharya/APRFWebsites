@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+@import "../styles/base/fonts.css";
 
 @import "tailwindcss";
 
@@ -73,8 +73,11 @@
 @import "../styles/pages/publications/study-reports-and-blogs.css";
 @import "../styles/pages/publications/listing.css";
 @import "../styles/pages/publications/breadcrumb.css";
+@import "../styles/pages/publications/detail.css";
 @import "../styles/pages/publications/graphics.css";
 @import "../styles/pages/events/events.css";
+@import "../styles/pages/events/event-records.css";
+@import "../styles/components/record-detail.css";
 @import "../styles/pages/contact/contact-hero.css";
 @import "../styles/pages/contact/contact-introduction.css";
 @import "../styles/pages/contact/contact-information.css";

@@ -1,12 +1,15 @@
 import Link from "next/link";
+import { renderAccent } from "@/lib/content/accent";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
 
-const domainLinks = [
-  { label: "Economic Policy Research", href: "#economic-domain" },
-  { label: "Social Policy Research", href: "#social-domain" },
-  { label: "Environmental Policy Research", href: "#environmental-domain" },
-];
-
-export default function PolicyDomainsHero() {
+/** domainLinks: one jump link per domain, titled as on the homepage research cards. */
+export default function PolicyDomainsHero({
+  text,
+  domainLinks,
+}: {
+  text: PolicyResearchText["hub"]["hero"];
+  domainLinks: { label: string; href: string }[];
+}) {
   return (
     <section className="pr-domains-hero">
       <div className="pr-domains-hero-grid" aria-hidden="true" />
@@ -19,26 +22,19 @@ export default function PolicyDomainsHero() {
           <li>
             <Link href="/">Home</Link>
           </li>
-          <li aria-current="page">Policy Research</li>
+          <li aria-current="page">{text.breadcrumb}</li>
         </ol>
       </nav>
 
       <div className="container pr-domains-hero-container">
         <span className="pr-domains-hero-label">
           <span />
-          POLICY RESEARCH
+          {text.label}
         </span>
 
-        <h1>
-          Policy Research
-          <span> Domains</span>
-        </h1>
+        <h1>{renderAccent(text.heading, (s, k) => <span key={k}>{s}</span>)}</h1>
 
-        <p>
-          APRF&apos;s policy research is organised across three domains:
-          Economic, Social and Environmental Policy Research. Each
-          domain brings together focused research areas.
-        </p>
+        <p>{text.description}</p>
 
         <div className="pr-domains-hero-links">
           {domainLinks.map((link) => (

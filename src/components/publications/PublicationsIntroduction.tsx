@@ -7,29 +7,13 @@ import {
   Lightbulb,
   Scale,
 } from "lucide-react";
+import { renderAccent } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-const publicationThemes = [
-  {
-    icon: BookOpenCheck,
-    title: "Research and Evidence",
-    description:
-      "Present research-based knowledge and documented analysis on relevant policy and development issues.",
-  },
-  {
-    icon: Lightbulb,
-    title: "Ideas and Perspectives",
-    description:
-      "Share perspectives, emerging ideas, and discussions that contribute to policy understanding.",
-  },
-  {
-    icon: Scale,
-    title: "Policy Insights",
-    description:
-      "Make research findings and policy-oriented knowledge accessible to relevant audiences.",
-  },
-];
+/* One icon per theme, in order */
+const ICONS = [BookOpenCheck, Lightbulb, Scale];
 
-export default function PublicationsIntroduction() {
+export default function PublicationsIntroduction({ text }: { text: PublicationsText["overview"]["intro"] }) {
   return (
     <section className="publications-intro">
       <div className="container">
@@ -42,13 +26,10 @@ export default function PublicationsIntroduction() {
             transition={{ duration: 0.6 }}
           >
             <span className="section-label">
-              ABOUT OUR PUBLICATIONS
+              {text.label}
             </span>
 
-            <h2>
-              Research Knowledge.
-              <span> Shared for Better Decisions.</span>
-            </h2>
+            <h2>{renderAccent(text.heading, (s, k) => <span key={k}>{s}</span>)}</h2>
           </motion.div>
 
           <motion.div
@@ -58,28 +39,20 @@ export default function PublicationsIntroduction() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p>
-              Publications provide a platform for presenting research,
-              analysis, policy perspectives, and knowledge resources
-              developed across APRF&apos;s areas of interest.
-            </p>
-
-            <p>
-              This library brings together different publication formats
-              so readers can explore research and policy-related materials
-              through clearly organized categories.
-            </p>
+            {text.paragraphs.map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
           </motion.div>
         </div>
 
         <div className="publications-intro-themes">
-          {publicationThemes.map((theme, index) => {
-            const Icon = theme.icon;
+          {text.themes.map((theme, index) => {
+            const Icon = ICONS[index % ICONS.length];
 
             return (
               <motion.div
                 className="publications-intro-theme"
-                key={theme.title}
+                key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}

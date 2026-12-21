@@ -7,26 +7,31 @@ import {
   ArrowUpRight,
   CalendarClock,
 } from "lucide-react";
+import { renderRich } from "@/lib/content/accent";
+import type { EventsText } from "@/content/pages/events";
+import { animAttr } from "@/lib/media/slots";
 
-export default function UpcomingEventsHero() {
+/* image: the banner chosen in Admin → Events → Page banners (image slot "events.upcoming.hero"), or undefined for the default photo. */
+export default function UpcomingEventsHero({ text, image, animation }: { text: EventsText["upcomingHero"]; image?: string; animation?: string }) {
   return (
     <section className="event-detail-hero upcoming-hero">
       <div
         className="pub-hero-photo is-events"
-        style={{ backgroundImage: "url(/images/events/upcoming-events-hero.jpg)" }}
+        data-img-anim={animAttr(animation)}
+        style={{ backgroundImage: image ? `url(${JSON.stringify(image)})` : "url(/images/events/upcoming-events-hero.opt.webp)" }}
         aria-hidden="true"
       />
 
       <nav className="container pub-breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li>
-            <Link href="/">Home</Link>
+            <Link href="/">{text.breadcrumbHome}</Link>
           </li>
           <li>
-            <Link href="/events">Events</Link>
+            <Link href="/events">{text.breadcrumbParent}</Link>
           </li>
           <li>
-            <span aria-current="page">Upcoming Events</span>
+            <span aria-current="page">{text.breadcrumb}</span>
           </li>
         </ol>
       </nav>
@@ -39,32 +44,24 @@ export default function UpcomingEventsHero() {
         >
           <span className="event-detail-label">
             <CalendarClock size={17} />
-            WHAT&apos;S AHEAD
+            {text.label}
           </span>
 
-          <h1>
-            Be Part of the
-            <br />
-            <span>Conversation Ahead.</span>
-          </h1>
+          <h1>{renderRich(text.heading, (s, k) => <span key={k}>{s}</span>)}</h1>
 
-          <p>
-            Discover upcoming events, opportunities for participation,
-            and activities bringing people together around policy and
-            development.
-          </p>
+          <p>{text.description}</p>
 
           <div className="event-detail-actions">
             <Link
               href="#upcoming-events-library"
               className="primary-button"
             >
-              View Upcoming Events
+              {text.primaryAction}
               <ArrowUpRight size={18} />
             </Link>
 
             <Link href="#upcoming-introduction" className="event-text-link">
-              Learn More
+              {text.secondaryAction}
               <ArrowDown size={17} />
             </Link>
           </div>

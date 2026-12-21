@@ -2,6 +2,9 @@ import { Building2, GraduationCap, Users } from "lucide-react";
 import ArticleAnatomy from "./ArticleAnatomy";
 import DomainTiles from "@/components/publications/graphics/DomainTiles";
 import ReachRow from "@/components/publications/graphics/ReachRow";
+import { renderAccent, withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
+
 
 /*
  * About Research Articles, as one illustrated panel:
@@ -16,53 +19,36 @@ import ReachRow from "@/components/publications/graphics/ReachRow";
  * Styles: .ra-* in src/styles/pages/publications/research-articles.css.
  */
 
-const readers = [
-  { name: "Readers", Icon: Users },
-  { name: "Researchers", Icon: GraduationCap },
-  { name: "Institutions", Icon: Building2 },
-];
+/* One icon per reader group, in order (wording: text.readers) */
+const READER_ICONS = [Users, GraduationCap, Building2];
 
-export default function ResearchArticlesIntroduction() {
+export default function ResearchArticlesIntroduction({ text }: { text: PublicationsText["researchArticles"]["intro"] }) {
   return (
     <section className="research-articles-intro section">
       <div className="container">
         <div className="research-articles-intro-heading">
           <div>
-            <span className="section-label">ABOUT RESEARCH ARTICLES</span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Exploring Ideas.
-              <span className="green-text"> Advancing Knowledge.</span>
-            </h2>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
           </div>
 
-          <p className="section-description">
-            Research articles provide an opportunity to examine issues
-            through structured inquiry, analysis, and evidence. They
-            contribute to knowledge sharing and encourage informed
-            discussion around policy and development challenges.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <div className="ra-panel fam-research">
           {/* 1. research domains */}
-          <DomainTiles lead="Research articles address issues connected to economic, social, and environmental development." />
+          <DomainTiles lead={text.domainsLead} />
 
           {/* 2. the annotated article page */}
-          <p className="ra-anno-caption">Sections a research article may contain</p>
-          <ArticleAnatomy />
+          <p className="ra-anno-caption">{text.partsCaption}</p>
+          <ArticleAnatomy parts={text.parts} />
 
-          <p className="ra-note">
-            Illustration only. APRF has not set one required format: an
-            article may include some, all, or different sections, in any
-            order.
-          </p>
+          <p className="ra-note">{text.note}</p>
 
           {/* 3. who articles reach */}
-          <ReachRow readers={readers}>
-            <strong>Sharing knowledge.</strong> Research articles make
-            discussions and scholarly contributions accessible to readers,
-            researchers, and institutions.
+          <ReachRow readers={text.readers.map((name, i) => ({ name, Icon: READER_ICONS[i % READER_ICONS.length] }))}>
+            {renderAccent(text.reach, (s, k) => <strong key={k}>{s}</strong>)}
           </ReachRow>
         </div>
       </div>

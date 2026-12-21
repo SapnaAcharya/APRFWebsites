@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { BadgeCheck, FileCheck } from "lucide-react";
 import { projectPages, type ProjectPageKey } from "./projectPages";
+import { applyText } from "@/lib/content/page-text";
+import type { ContentMap } from "@/lib/content/text";
 
 /*
  * The project workflow (Ongoing and Completed): the five stages every
@@ -18,8 +20,9 @@ import { projectPages, type ProjectPageKey } from "./projectPages";
  * Content: projectPages.ts (illustrative, awaiting APRF approval).
  * Styles: .owf-* in src/app/projects/projects-story.css.
  */
-export default function ProjectWorkflow({ page }: { page: ProjectPageKey }) {
-  const workflow = projectPages[page].workflow;
+/* `saved`: wording edits from Admin → Page wording → Projects (SiteContent "page.projects.*"). */
+export default function ProjectWorkflow({ page, saved }: { page: ProjectPageKey; saved: ContentMap }) {
+  const workflow = applyText(projectPages[page], saved, `page.projects.${page}`).workflow;
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {

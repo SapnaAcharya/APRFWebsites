@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { socialAreaAnchor, socialAreas } from "./socialAreas";
+import { areaIcon, type PolicyArea } from "../areaRegistry";
 
 /*
- * Navigation for the three social research areas (SocialPolicyArea).
+ * Navigation for the social research areas (SocialPolicyArea).
  * Same behaviour as the Economic page's FocusAreaRail, kept separate so the
  * two pages can change independently:
  * - Wide screens: a vertical rail pinned beside the areas; the area being
@@ -17,7 +17,9 @@ import { socialAreaAnchor, socialAreas } from "./socialAreas";
  * (.is-anim on the section).
  * Styles: .sx-rail* and the reveal rules in social-story.css.
  */
-export default function SocialAreaRail() {
+type RailArea = Pick<PolicyArea, "anchor" | "number" | "title" | "icon">;
+
+export default function SocialAreaRail({ areas }: { areas: RailArea[] }) {
   const navRef = useRef<HTMLElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(-1);
@@ -82,13 +84,13 @@ export default function SocialAreaRail() {
       <span className="sx-rail-track" aria-hidden="true">
         <span ref={fillRef} className="sx-rail-fill" />
       </span>
-      <ol>
-        {socialAreas.map((a, i) => {
-          const Icon = a.icon;
+      <ol style={{ "--cols": Math.min(areas.length, 4) } as React.CSSProperties}>
+        {areas.map((a, i) => {
+          const Icon = areaIcon(a.icon);
           const state = i === active ? "is-active" : i < active ? "is-done" : undefined;
           return (
-            <li key={a.id} className={state}>
-              <a href={`#${socialAreaAnchor(a.id)}`} aria-current={i === active ? "true" : undefined}>
+            <li key={a.anchor} className={state}>
+              <a href={`#${a.anchor}`} aria-current={i === active ? "true" : undefined}>
                 <span className="sx-rail-dot" aria-hidden="true">
                   <Icon size={18} strokeWidth={1.8} />
                 </span>

@@ -1,6 +1,7 @@
 
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import "./projects-story.css";
 
 export default function ProjectsLayout({
   children,

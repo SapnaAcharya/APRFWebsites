@@ -1,27 +1,7 @@
-import DocAnatomy, { type DocPart } from "@/components/publications/graphics/DocAnatomy";
+import DocAnatomy from "@/components/publications/graphics/DocAnatomy";
+import type { PublicationsText } from "@/content/pages/publications";
 
-const parts: [DocPart, DocPart, DocPart] = [
-  {
-    icon: "file-search",
-    title: "Research and Analysis",
-    description:
-      "Study reports can present detailed investigations, assessments, and analysis of specific development and policy issues.",
-  },
-  {
-    icon: "book-open-text",
-    title: "Knowledge and Evidence",
-    description:
-      "Research-based publications can organize relevant information and communicate findings in a structured format.",
-  },
-  {
-    icon: "messages-square",
-    title: "Ideas and Discussions",
-    description:
-      "Blogs can make complex policy topics easier to understand through accessible explanations and informed discussion.",
-  },
-];
-
-export default function StudyReportsIntroduction() {
+export default function StudyReportsIntroduction({ text }: { text: PublicationsText["studyReports"]["intro"] }) {
   return (
     <section
       id="study-reports-introduction"
@@ -29,30 +9,18 @@ export default function StudyReportsIntroduction() {
     >
       <div className="container">
         <div className="study-reports-intro-heading">
-          <span className="section-label">ABOUT THIS COLLECTION</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            Making Research Accessible. Connecting Ideas to Understanding.
-          </h2>
+          <h2 className="section-heading">{text.heading}</h2>
 
-          <p className="section-description">
-            Study reports and blogs provide different ways to communicate
-            research and policy-related knowledge. While reports offer
-            structured and detailed analysis, blogs provide a more accessible
-            space for explaining issues, sharing ideas, and encouraging
-            discussion.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <div className="ra-panel fam-updates">
-          <DocAnatomy parts={parts} />
+          <DocAnatomy parts={text.parts} />
         </div>
 
-        <p className="study-reports-editorial-note">
-          This section describes the general purpose of study reports and
-          blogs. It does not represent a claim about currently available
-          APRF publications.
-        </p>
+        <p className="study-reports-editorial-note">{text.note}</p>
       </div>
     </section>
   );

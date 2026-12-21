@@ -1,0 +1,257 @@
+/* ==========================================================================
+   The page of one record: an event (src/app/events/[slug]/page.tsx) or a
+   project (src/app/projects/[slug]/page.tsx). Dark hero with breadcrumb,
+   tags, title, summary and facts; then cover and text, photos, resources.
+   ========================================================================== */
+
+.record-detail-loading { min-height: 60vh; background: var(--aprf-deep); }
+
+.record-detail-hero {
+  position: relative;
+  padding: clamp(72px, 9vw, 110px) 0 clamp(40px, 5vw, 64px);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(57, 201, 121, 0.16) 0 22%, transparent 23%),
+    var(--aprf-deep);
+  color: #ffffff;
+}
+
+.record-detail-breadcrumb {
+  position: absolute;
+  top: clamp(18px, 2.2vw, 28px);
+  right: 0;
+  left: 0;
+  font-size: 12px;
+}
+
+.record-detail-breadcrumb ol { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.record-detail-breadcrumb li { color: rgba(255, 255, 255, 0.65); }
+.record-detail-breadcrumb li + li::before { content: "/"; margin-right: 10px; color: rgba(255, 255, 255, 0.35); }
+.record-detail-breadcrumb a { color: rgba(255, 255, 255, 0.78); text-decoration: none; }
+.record-detail-breadcrumb a:hover { color: #ffffff; }
+.record-detail-breadcrumb a:focus-visible { outline: 2px solid var(--aprf-mint); outline-offset: 2px; }
+
+.record-detail-head { max-width: 900px; }
+
+.record-detail-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+
+.record-detail-tags > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: var(--aprf-mint-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.record-detail-tags .record-status {
+  border: 0;
+  background: var(--aprf-green-ink);
+  color: #ffffff;
+}
+
+.record-detail-tags .record-status.is-now { background: var(--aprf-mint); color: var(--aprf-deep); }
+.record-detail-tags .record-status.is-done { background: #ffffff; color: var(--aprf-deep); }
+
+.record-detail-head h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.record-detail-summary {
+  max-width: 70ch;
+  margin: 16px 0 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.record-detail-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+}
+
+.record-detail-facts li { display: inline-flex; align-items: center; gap: 8px; }
+.record-detail-facts svg { flex: none; color: var(--aprf-mint); }
+
+.record-detail-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 28px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--aprf-green-ink);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.record-detail-register:hover { background: var(--aprf-green); }
+.record-detail-register:focus-visible { outline: 3px solid var(--aprf-mint); outline-offset: 3px; }
+
+.record-detail-body { padding: clamp(40px, 6vw, 72px) 0 clamp(56px, 8vw, 96px); }
+
+.record-detail-main.has-cover {
+  display: grid;
+  grid-template-columns: minmax(260px, 520px) 1fr;
+  gap: clamp(28px, 5vw, 56px);
+  align-items: start;
+}
+
+.record-detail-cover img {
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+
+.record-detail-text h2,
+.record-detail-section h2 {
+  margin: 0 0 14px;
+  color: var(--aprf-dark);
+  font-size: 24px;
+}
+
+.record-detail-text p {
+  max-width: 68ch;
+  margin: 0 0 14px;
+  color: var(--aprf-dark);
+  font-size: 17px;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+
+.record-detail-section { margin-top: clamp(36px, 5vw, 56px); }
+
+.record-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-gallery a { display: block; overflow: hidden; border-radius: 14px; }
+
+.record-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.record-gallery a:hover img { transform: scale(1.03); }
+
+.record-resources {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-resources a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--aprf-dark);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.record-resources a:hover { border-color: var(--aprf-green); }
+.record-resources svg { flex: none; color: var(--aprf-green-ink); }
+.record-resources small { margin-left: auto; color: var(--aprf-muted); font-weight: 500; white-space: nowrap; }
+
+.record-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 40px;
+  color: var(--aprf-green-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.record-detail-back:hover { text-decoration: underline; }
+
+.record-detail-back:focus-visible,
+.record-resources a:focus-visible,
+.record-gallery a:focus-visible {
+  outline: 3px solid var(--aprf-green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Stages of an ongoing project: the step reached is marked */
+.record-stages {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: stage;
+}
+
+.record-stages li {
+  padding: 14px 14px 16px;
+  border-top: 4px solid var(--aprf-border);
+  border-radius: 4px;
+  background: #ffffff;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.record-stages li span { display: block; margin-bottom: 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+.record-stages li.is-done { border-top-color: var(--aprf-mint); color: var(--aprf-dark); }
+.record-stages li.is-current { border-top-color: var(--aprf-green-ink); background: var(--aprf-light); color: var(--aprf-dark); }
+
+.record-partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record-partners li {
+  padding: 8px 14px;
+  border: 1px solid var(--aprf-border);
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--aprf-dark);
+  font-weight: 600;
+}
+
+@media (max-width: 860px) {
+  .record-detail-main.has-cover { grid-template-columns: 1fr; }
+  .record-stages { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .record-gallery img,
+  .record-detail-register { transition: none; }
+  .record-gallery a:hover img { transform: none; }
+}

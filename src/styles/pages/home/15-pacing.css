@@ -6,7 +6,6 @@
 
 /* ---------- Pacing: shorter pinned sections (about 25% less scrolling) ---------- */
 .home-page .ps-section { height: 170vh; }  /* Our Foundation: tree grows over 70vh of scroll */
-.home-page .vm-climb { height: 220vh; }
 
 /* Research domains: cards follow each other closely instead of one full
    screen of bare photo between them; less white space around the story */

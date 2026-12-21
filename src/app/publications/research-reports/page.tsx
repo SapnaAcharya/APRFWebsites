@@ -1,18 +1,19 @@
 import ResearchReportsHero from "@/components/publications/research-reports/ResearchReportsHero";
 import ResearchReportsIntroduction from "@/components/publications/research-reports/ResearchReportsIntroduction";
 import ResearchReportLibrary from "@/components/publications/research-reports/ResearchReportLibrary";
+import { getPageText } from "@/lib/db/page-text";
+import { PUBLICATIONS_TEXT_PREFIX, publicationsText } from "@/content/pages/publications";
+import { pageMetadata } from "@/lib/db/seo";
+import PublicationPageSections from "@/components/publications/PublicationPageSections";
 
-export const metadata = {
-  title: "Research Reports | APRF",
-  description: "Explore research reports from Apex Policy Research Foundation.",
-};
+export function generateMetadata() {
+  return pageMetadata("/publications/research-reports");
+}
 
-export default function ResearchReportsPage() {
+export default async function ResearchReportsPage() {
+  const text = await getPageText(`${PUBLICATIONS_TEXT_PREFIX}.researchReports`, publicationsText.researchReports);
+
   return (
-    <>
-      <ResearchReportsHero />
-      <ResearchReportsIntroduction />
-      <ResearchReportLibrary />
-    </>
+    <PublicationPageSections page="research-reports" sections={{ hero: <ResearchReportsHero text={text.hero} />, intro: <ResearchReportsIntroduction text={text.intro} />, library: <ResearchReportLibrary text={text.library} /> }} />
   );
 }

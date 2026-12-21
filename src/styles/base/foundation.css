@@ -88,6 +88,8 @@ body {
   background: var(--background);
   color: #24342b;
   font-family: "DM Sans", sans-serif;
+  /* clip, not hidden: no sideways scroll from scaled or animated layers, and sticky still works */
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4 {
@@ -199,3 +201,37 @@ img {
     padding: 70px 0;
   }
 }
+
+/* Finger-sized links on phones and tablets: breadcrumbs and "Explore" links */
+@media (max-width: 900px) {
+  [class*="breadcrumb"] a,
+  .research-domain-link,
+  .text-link,
+  .dc-link,
+  .pr-hub-link,
+  .pc-card-link,
+  .publications-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+  }
+}
+
+/*
+ * Image animations chosen in the admin (Admin → an image place → Animation).
+ * The page puts data-img-anim="fade|rise|zoom|float" on the image or its
+ * frame. Only transform-free properties (opacity, translate, scale) are used,
+ * so they combine with any transform the image already has, and nothing
+ * moves for visitors who ask for less motion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  [data-img-anim="fade"] { animation: img-anim-fade 1.4s ease-out backwards; }
+  [data-img-anim="rise"] { animation: img-anim-rise 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; }
+  [data-img-anim="zoom"] { animation: img-anim-zoom 12s ease-out backwards; }
+  [data-img-anim="float"] { animation: img-anim-float 9s ease-in-out infinite; }
+}
+
+@keyframes img-anim-fade { from { opacity: 0; } }
+@keyframes img-anim-rise { from { opacity: 0; translate: 0 28px; } }
+@keyframes img-anim-zoom { from { scale: 1.12; } }
+@keyframes img-anim-float { 50% { translate: 0 -10px; } }

@@ -1,0 +1,214 @@
+/* ==========================================================================
+   Event records (Admin › Events)
+     1. Card grid and card (src/components/events/EventCard.tsx)
+     2. Past events by year (src/components/events/past/PastEventsArchive.tsx)
+   Status colours: upcoming = green, happening now = mint on dark, past = muted.
+   ========================================================================== */
+
+/* 1. Cards */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 22px;
+}
+
+.event-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--aprf-border);
+  border-radius: 16px;
+  background: #ffffff;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.event-card:hover {
+  box-shadow: 0 16px 34px rgba(11, 41, 30, 0.09);
+  transform: translateY(-2px);
+}
+
+.event-card-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background:
+    radial-gradient(circle at 86% 14%, rgba(57, 201, 121, 0.18) 0 24%, transparent 25%),
+    var(--aprf-light);
+}
+
+.event-card-media.has-image img { object-fit: cover; }
+
+.event-date-tile {
+  display: grid;
+  justify-items: center;
+  min-width: 108px;
+  padding: 12px 18px 10px;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(11, 41, 30, 0.1);
+  color: var(--aprf-dark);
+  line-height: 1.1;
+}
+
+.event-date-tile span:first-child {
+  color: var(--aprf-green-ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.event-date-tile b { font-size: 40px; }
+.event-date-tile span:last-child { color: var(--aprf-muted); font-size: 13px; }
+
+.event-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--aprf-green-ink);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.event-card-media .event-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.event-status.is-now { background: var(--aprf-deep); color: var(--aprf-mint-soft); }
+.event-status.is-past { background: #ffffff; color: var(--aprf-muted); border: 1px solid var(--aprf-border); }
+
+.event-card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px 20px 20px;
+}
+
+.event-card-format {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--aprf-green-ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.event-card-title {
+  margin: 0;
+  color: var(--aprf-dark);
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.event-card-title a { color: inherit; text-decoration: none; }
+.event-card-title a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.event-card-summary {
+  margin: 0;
+  color: var(--aprf-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.event-card-facts {
+  display: grid;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--aprf-dark);
+  font-size: 14px;
+}
+
+.event-card-facts li { display: flex; align-items: flex-start; gap: 8px; }
+.event-card-facts svg { flex: none; margin-top: 2px; color: var(--aprf-green-ink); }
+
+.event-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.event-register {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: var(--aprf-green-ink);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.event-register:hover { background: var(--aprf-deep); }
+
+.event-details-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--aprf-green-ink);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.event-details-link:hover { text-decoration: underline; }
+
+.event-card-title a:focus-visible,
+.event-register:focus-visible,
+.event-details-link:focus-visible,
+.event-years a:focus-visible {
+  outline: 3px solid var(--aprf-green);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* 2. Past events by year */
+.event-years {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.event-years a {
+  padding: 7px 14px;
+  border: 1px solid #d6e2d8;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--aprf-dark);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.event-years a span { color: var(--aprf-muted); font-weight: 500; }
+.event-years a:hover { border-color: var(--aprf-green); }
+
+.event-year { margin-top: 28px; scroll-margin-top: 110px; }
+
+.event-year-heading {
+  margin: 0 0 16px;
+  color: var(--aprf-dark);
+  font-size: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event-card { transition: none; }
+  .event-card:hover { transform: none; }
+}

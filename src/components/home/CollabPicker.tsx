@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import {
   AnimatePresence,
@@ -12,6 +13,8 @@ import {
 import { ArrowUpRight } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import { WorkIcon, type WorkIconName } from "./HowWeWork";
+import type { HomeText } from "@/content/pages/home";
+import type { HomeCollaborationSettings, HomeCollaborationWay } from "@/lib/content/home-collaboration";
 
 /*
  * "How would you like to work with APRF?"
@@ -26,7 +29,9 @@ import { WorkIcon, type WorkIconName } from "./HowWeWork";
  *
  * The ways follow APRF's own wording in the About text ("applied research,
  * high-level expert consulting, and collaborative policy dialogues").
- * Edit them here. Styles: .cp-* in src/app/home.css.
+ * Their wording and where each button goes: Admin → Homepage → Collaborate
+ * (defaults in src/content/pages/home.ts); keys and icons stay here.
+ * Styles: .cp-* in src/app/home.css.
  */
 const WAYS: {
   key: string;
@@ -95,7 +100,7 @@ const AT_OUT = LEAVE_HUB + T.toOut;
  * One run of the story for the chosen way. Remounted (key) on every choice,
  * so it replays from the start. `still` = reduced motion: final state only.
  */
-function Flow({ outcome, still }: { outcome: string; still: boolean }) {
+function Flow({ outcome, still, settings }: { outcome: string; still: boolean; settings: HomeCollaborationSettings }) {
   const total = AT_OUT - T.start;
   const t = (s: number) => (s - T.start) / total; // seconds → 0–1 keyframe time
   const from = (v: TargetAndTransition) => (still ? false : v);
@@ -103,23 +108,23 @@ function Flow({ outcome, still }: { outcome: string; still: boolean }) {
   return (
     <>
       {/* You → APRF, then APRF → outcome */}
-      <motion.path
+      {settings.showConnector && <motion.path
         d={`M${YOU_X + NODE_R} ${Y} H${HUB_X - HUB_R}`}
         className="cp-line"
         initial={from({ pathLength: 0 })}
         animate={{ pathLength: 1 }}
         transition={{ duration: T.toHub, delay: T.start, ease: EASE }}
-      />
-      <motion.path
+      />}
+      {settings.showConnector && <motion.path
         d={`M${HUB_X + HUB_R} ${Y} H${OUT_X - NODE_R}`}
         className="cp-line"
         initial={from({ pathLength: 0 })}
         animate={{ pathLength: 1 }}
         transition={{ duration: T.toOut, delay: LEAVE_HUB, ease: EASE }}
-      />
+      />}
 
       {/* The travelling "you" dot (hidden behind APRF while it works) */}
-      {!still && (
+      {!still && settings.showTraveller && (
         <motion.circle
           cy={Y}
           r="7"
@@ -139,7 +144,7 @@ function Flow({ outcome, still }: { outcome: string; still: boolean }) {
       )}
 
       {/* APRF "working": a ring ripples out from the hub */}
-      {!still && (
+      {!still && settings.showRipple && (
         <motion.circle
           cx={HUB_X}
           cy={Y}
@@ -151,7 +156,7 @@ function Flow({ outcome, still }: { outcome: string; still: boolean }) {
       )}
 
       {/* Outcome: lights up, tick draws, word appears letter by letter */}
-      <motion.circle
+      {settings.showOutcome && <motion.circle
         cx={OUT_X}
         cy={Y}
         r={NODE_R}
@@ -159,16 +164,16 @@ function Flow({ outcome, still }: { outcome: string; still: boolean }) {
         initial={from({ fillOpacity: 0.15, strokeOpacity: 0.35 })}
         animate={{ fillOpacity: 1, strokeOpacity: 1 }}
         transition={{ duration: 0.4, delay: AT_OUT - 0.05 }}
-      />
-      <motion.path
+      />}
+      {settings.showOutcome && <motion.path
         d={`M${OUT_X - 10} ${Y} l7 7 l13 -14`}
         className="cp-out-tick"
         // opacity too: an undrawn line still shows its round end as a dot
         initial={from({ pathLength: 0, opacity: 0 })}
         animate={{ pathLength: 1, opacity: 1 }}
         transition={{ duration: 0.4, delay: AT_OUT, ease: EASE }}
-      />
-      <text x={OUT_X} y={Y + NODE_R + 26} textAnchor="middle" className="cp-out-text">
+      />}
+      {settings.showOutcome && <text x={OUT_X} y={Y + NODE_R + 26} textAnchor="middle" className="cp-out-text">
         {Array.from(outcome).map((ch, i) => (
           <motion.tspan
             key={i}
@@ -179,12 +184,14 @@ function Flow({ outcome, still }: { outcome: string; still: boolean }) {
             {ch}
           </motion.tspan>
         ))}
-      </text>
+      </text>}
     </>
   );
 }
 
-export default function CollabPicker() {
+export default function CollabPicker({ text, settings }: { text: HomeText["collaborate"]; settings: HomeCollaborationSettings }) {
+  /* Preserve legacy saved wording until the new structured options are first saved. */
+  const ways: HomeCollaborationWay[] = settings.configured ? settings.ways : WAYS.map((w, i) => ({ ...w, mediaId: null, image: null, ...text.ways[i] }));
   const ref = useRef<HTMLDivElement>(null);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const reduce = !!useReducedMotion();
@@ -194,12 +201,13 @@ export default function CollabPicker() {
   const [touched, setTouched] = useState(false);
 
   // Take turns until the visitor chooses one themselves.
-  const auto = !reduce && !touched && inView;
+  const still = reduce || settings.motion === "still";
+  const auto = !still && settings.autoCycle && !touched && inView;
   useEffect(() => {
     if (!auto) return;
-    const t = setTimeout(() => setActive((a) => (a + 1) % WAYS.length), AUTO_MS);
+    const t = setTimeout(() => setActive((a) => (a + 1) % ways.length), AUTO_MS);
     return () => clearTimeout(t);
-  }, [auto, active]);
+  }, [auto, active, ways.length]);
 
   const choose = (i: number) => {
     setActive(i);
@@ -212,28 +220,30 @@ export default function CollabPicker() {
       : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     e.preventDefault();
-    const next = (i + step + WAYS.length) % WAYS.length;
+    const next = (i + step + ways.length) % ways.length;
     choose(next);
     tabs.current[next]?.focus();
   };
 
-  const way = WAYS[active];
+  const way = ways[active];
 
   return (
     // The card rises into view with a slight 3D tilt
     <motion.div
       className="cp"
+      data-cp-palette={settings.palette}
+      data-cp-motion={settings.motion}
       ref={ref}
-      initial={reduce ? false : { opacity: 0, y: 40, rotateX: 12 }}
-      whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+      initial={still ? false : { opacity: 0, y: 40, rotateX: 12 }}
+      whileInView={still ? undefined : { opacity: 1, y: 0, rotateX: 0 }}
       viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.9, ease: EASE }}
+      transition={still ? undefined : { duration: 0.9, ease: EASE }}
       style={{ transformPerspective: 1000 }}
     >
-      <p className="cp-ask" id="cp-ask">How would you like to work with APRF?</p>
+      <p className="cp-ask" id="cp-ask">{text.question}</p>
 
       <div className="cp-tabs" role="tablist" aria-labelledby="cp-ask">
-        {WAYS.map((w, i) => (
+        {ways.map((w, i) => (
           <motion.button
             key={w.key}
             ref={(el) => { tabs.current[i] = el; }}
@@ -246,15 +256,15 @@ export default function CollabPicker() {
             className={`cp-tab${i === active ? " is-active" : ""}`}
             onClick={() => choose(i)}
             onKeyDown={(e) => onKey(e, i)}
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={still ? false : { opacity: 0, y: 14 }}
+            whileInView={still ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.35 + i * 0.08, ease: EASE }}
           >
             <span className="cp-tab-icon">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
+              {w.image ? <Image src={w.image} alt="" width={24} height={24} /> : <svg viewBox="0 0 48 48" aria-hidden="true">
                 <WorkIcon name={w.icon} />
-              </svg>
+              </svg>}
             </span>
             {w.label}
             {/* Countdown to the next option while they take turns */}
@@ -272,40 +282,24 @@ export default function CollabPicker() {
 
       {/* You → APRF → outcome */}
       <svg className="cp-flow" viewBox="0 0 520 170" aria-hidden="true">
-        <path d={`M${YOU_X + NODE_R} ${Y} H${OUT_X - NODE_R}`} className="cp-track" />
+        {settings.showConnector && <path d={`M${YOU_X + NODE_R} ${Y} H${OUT_X - NODE_R}`} className="cp-track" />}
 
         {/* You */}
         <circle cx={YOU_X} cy={Y} r={NODE_R + 8} className="cp-halo" />
         <circle cx={YOU_X} cy={Y} r={NODE_R} className="cp-you" />
-        <text x={YOU_X} y={Y + 6} textAnchor="middle" className="cp-you-text">You</text>
+        <text x={YOU_X} y={Y + 6} textAnchor="middle" className="cp-you-text">{text.you}</text>
 
         {/* The story, replayed for each choice once the card has been seen */}
-        {(seen || reduce) ? (
-          <Flow key={way.key} outcome={way.outcome} still={reduce} />
-        ) : (
+        {(seen || still) ? (
+          <Flow key={way.key} outcome={way.outcome} still={still} settings={settings} />
+        ) : settings.showOutcome ? (
           <circle cx={OUT_X} cy={Y} r={NODE_R} className="cp-out" fillOpacity={0.15} strokeOpacity={0.35} />
-        )}
-
-        {/* The chosen way, shown on the path */}
-        <AnimatePresence mode="wait">
-          <motion.g
-            key={`chip-${way.key}`}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.3, ease: EASE }}
-          >
-            <circle cx={(YOU_X + HUB_X) / 2} cy={Y - 44} r="18" className="cp-chip" />
-            <svg x={(YOU_X + HUB_X) / 2 - 12} y={Y - 56} width="24" height="24" viewBox="0 0 48 48" className="cp-chip-icon">
-              <WorkIcon name={way.icon} />
-            </svg>
-          </motion.g>
-        </AnimatePresence>
+        ) : null}
 
         {/* APRF (drawn last so the travelling dot passes behind it) */}
         <circle cx={HUB_X} cy={Y} r={HUB_R + 12} className="cp-hub-halo" />
         <circle cx={HUB_X} cy={Y} r={HUB_R} className="cp-hub" />
-        <text x={HUB_X} y={Y + 7} textAnchor="middle" className="cp-hub-text">APRF</text>
+        <text x={HUB_X} y={Y + 7} textAnchor="middle" className="cp-hub-text">{text.hub}</text>
       </svg>
 
       <div
@@ -314,21 +308,30 @@ export default function CollabPicker() {
         role="tabpanel"
         aria-labelledby={`cp-tab-${way.key}`}
       >
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={way.key}
-            className="cp-panel-inner"
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.3, ease: EASE }}
-          >
+        {still ? (
+          <div className="cp-panel-inner">
             <p>{way.text}</p>
-            <Link href="/contact" className="primary-button">
+            <Link href={way.goesTo} className="primary-button">
               {way.cta} <ArrowUpRight size={17} />
             </Link>
-          </motion.div>
-        </AnimatePresence>
+          </div>
+        ) : (
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={way.key}
+              className="cp-panel-inner"
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3, ease: EASE }}
+            >
+              <p>{way.text}</p>
+              <Link href={way.goesTo} className="primary-button">
+                {way.cta} <ArrowUpRight size={17} />
+              </Link>
+            </motion.div>
+          </AnimatePresence>
+        )}
       </div>
     </motion.div>
   );

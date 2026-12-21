@@ -1,0 +1,14 @@
+.people-directory { padding-block: clamp(3rem, 8vw, 7rem); }
+.people-directory-heading { max-width: 760px; margin: 0 auto 2.5rem; text-align: center; }
+.people-directory-heading h1 { margin: .5rem 0 1rem; font: 600 clamp(2.4rem, 5vw, 4.4rem)/1.1 var(--font-playfair, Georgia, serif); color: var(--aprf-deep, #0b3d27); }
+.people-directory-heading > p { color: var(--aprf-muted, #5b6b63); font-size: 1.1rem; }
+.people-directory-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1.25rem; }
+.people-directory-card { overflow: hidden; border: 1px solid var(--aprf-border, #dfe7e2); border-radius: 16px; background: #fff; }
+.people-directory-image { position: relative; aspect-ratio: 4 / 3; background: var(--aprf-light, #f4f7f5); }
+.people-directory-image img { object-fit: cover; }
+.people-directory-copy { padding: 1.25rem; }
+.people-directory-copy h2 { margin: 0; color: var(--aprf-deep, #0b3d27); font-size: 1.35rem; }
+.people-directory-role { margin: .35rem 0 1rem; color: var(--aprf-green-ink, #0b7a3e); font-weight: 600; }
+.people-directory-bio, .people-directory-expertise p { white-space: pre-line; color: var(--aprf-muted, #5b6b63); }
+.people-directory-expertise { margin-top: 1rem; padding-top: .8rem; border-top: 1px solid var(--aprf-border, #dfe7e2); }
+.people-directory-empty { padding: 2rem; border: 1px dashed var(--aprf-border, #cfdad4); border-radius: 14px; color: var(--aprf-muted, #5b6b63); text-align: center; }

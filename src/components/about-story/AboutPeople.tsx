@@ -5,6 +5,11 @@ import Link from "next/link";
 import { useMotionValueEvent, useReducedMotion, useScroll } from "framer-motion";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/ui/SectionHeading";
+import { withEm } from "@/lib/content/accent";
+import { textGetter, type ContentMap } from "@/lib/content/text";
+import type { AboutText } from "@/content/pages/about";
+import type { AboutStoryVisualSettings } from "@/lib/content/about-story-visuals";
+import Image from "next/image";
 
 /*
  * "Our people" as one connected story of how APRF is guided:
@@ -23,11 +28,8 @@ import SectionHeading from "@/components/ui/SectionHeading";
  * Styles: .pg-* in src/app/about/about-story.css.
  */
 
-const DOMAINS = [
-  { id: "economic", label: "Economic" },
-  { id: "social", label: "Social" },
-  { id: "environmental", label: "Environmental" },
-];
+/* the team's three domains; their names are edited in Admin → Page wording → About */
+const DOMAIN_IDS = ["economic", "social", "environmental"];
 
 const v = (vars: Record<string, string | number>) => vars as CSSProperties;
 
@@ -180,8 +182,9 @@ function Arrow({ word, arrowRef }: { word: string; arrowRef: React.RefObject<HTM
 
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 
-export default function AboutPeople() {
-  const reduce = !!useReducedMotion();
+export default function AboutPeople({ text, labels, visuals }: { text: ContentMap; labels: AboutText["people"]; visuals: AboutStoryVisualSettings["people"] }) {
+  const t = textGetter(text);
+  const reduce = !!useReducedMotion() || visuals.motion === "still";
   const flowRef = useRef<HTMLDivElement>(null);
   const arrow1 = useRef<HTMLSpanElement>(null);
   const arrow2 = useRef<HTMLSpanElement>(null);
@@ -206,47 +209,46 @@ export default function AboutPeople() {
   const on = (n: number) => (step >= n ? " is-on" : "");
 
   return (
-    <section className="ui-section pg" id="people">
+    <section className="ui-section pg" id="people" data-pg-motion={visuals.motion}>
       <div className="ui-container">
         <SectionHeading
-          label="Our people"
-          title="The people behind"
-          accent="APRF's work."
-          intro="Strategic guidance from our Advisory Board and interdisciplinary expertise from our Team of Experts shape everything APRF delivers."
+          label={t("about.people.label")}
+          title={withEm(t("about.people.heading"))}
+          intro={t("about.people.introduction")}
           align="center"
         />
 
         <div className="pg-flow" ref={flowRef}>
           <Link href="/about/advisory-board" id="advisory-board" className={`pg-node is-board${on(1)}`}>
-            <span className="pg-visual"><BoardScene /></span>
-            <span className="pg-kicker">Governance</span>
-            <span className="pg-title">Advisory Board</span>
-            <span className="pg-text">Strategic guidance to strengthen APRF&apos;s mission and impact.</span>
-            <span className="pg-cta">View the Advisory Board <ArrowUpRight size={16} aria-hidden="true" /></span>
+            <span className="pg-visual">{visuals.artwork.board.image ? <Image src={visuals.artwork.board.image} alt="" width={240} height={150} /> : <BoardScene />}</span>
+            <span className="pg-kicker">{t("about.people.boardLabel")}</span>
+            <span className="pg-title">{t("about.people.boardTitle")}</span>
+            <span className="pg-text">{t("about.people.boardText")}</span>
+            <span className="pg-cta">{labels.boardLink} <ArrowUpRight size={16} aria-hidden="true" /></span>
           </Link>
 
-          <Arrow word="guides" arrowRef={arrow1} />
+          <Arrow word={labels.guides} arrowRef={arrow1} />
 
           <Link href="/about/team" id="team" className={`pg-node is-team${on(2)}`}>
-            <span className="pg-visual"><TeamScene /></span>
-            <span className="pg-kicker">Research team</span>
-            <span className="pg-title">Team of Experts</span>
-            <span className="pg-text">Interdisciplinary expertise to support informed policy development.</span>
+            <span className="pg-visual">{visuals.artwork.team.image ? <Image src={visuals.artwork.team.image} alt="" width={240} height={150} /> : <TeamScene />}</span>
+            <span className="pg-kicker">{t("about.people.teamLabel")}</span>
+            <span className="pg-title">{t("about.people.teamTitle")}</span>
+            <span className="pg-text">{t("about.people.teamText")}</span>
             <span className="pg-tags">
-              {DOMAINS.map((d, i) => (
-                <span key={d.id} className={`pg-tag is-${d.id}`} style={v({ "--i": i })}>{d.label}</span>
+              {DOMAIN_IDS.map((id, i) => (
+                <span key={id} className={`pg-tag is-${id}`} style={v({ "--i": i })}>{labels.teamDomains[i]}</span>
               ))}
             </span>
-            <span className="pg-cta">Meet the Team of Experts <ArrowUpRight size={16} aria-hidden="true" /></span>
+            <span className="pg-cta">{labels.teamLink} <ArrowUpRight size={16} aria-hidden="true" /></span>
           </Link>
 
-          <Arrow word="delivers" arrowRef={arrow2} />
+          <Arrow word={labels.delivers} arrowRef={arrow2} />
 
           <div className={`pg-node is-work${on(3)}`}>
-            <span className="pg-visual"><WorkScene /></span>
-            <span className="pg-kicker">The result</span>
-            <span className="pg-title">APRF&apos;s work</span>
-            <span className="pg-text">Evidence-based research and policy solutions in Nepal and beyond.</span>
+            <span className="pg-visual">{visuals.artwork.work.image ? <Image src={visuals.artwork.work.image} alt="" width={240} height={172} /> : <WorkScene />}</span>
+            <span className="pg-kicker">{t("about.people.resultLabel")}</span>
+            <span className="pg-title">{t("about.people.resultTitle")}</span>
+            <span className="pg-text">{t("about.people.resultText")}</span>
           </div>
         </div>
       </div>

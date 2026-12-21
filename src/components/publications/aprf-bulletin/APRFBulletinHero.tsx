@@ -6,12 +6,14 @@ import { ArrowDown, ArrowUpRight, Newspaper } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import TypeCover from "@/components/publications/graphics/TypeCover";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function APRFBulletinHero() {
+export default function APRFBulletinHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="aprf-bulletin-hero">
-      <PublicationsBreadcrumb current="APRF Bulletin" />
-      <HeroPhoto name="updates" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="aprf-bulletin" fallback="updates" />
 
       <div className="aprf-bulletin-hero-overlay" />
 
@@ -24,27 +26,20 @@ export default function APRFBulletinHero() {
         >
           <span className="aprf-bulletin-eyebrow">
             <Newspaper size={15} />
-            APRF PUBLICATIONS
+            {text.label}
           </span>
 
-          <h1>
-            Insights, Updates &{" "}
-            <span>Institutional Highlights.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p className="aprf-bulletin-hero-description">
-            Discover institutional updates, research highlights,
-            activities, and perspectives from the Apex Policy
-            Research Foundation.
-          </p>
+          <p className="aprf-bulletin-hero-description">{text.description}</p>
 
           <div className="aprf-bulletin-hero-actions">
             <a href="#latest-bulletin" className="primary-button">
-              Explore Bulletin <ArrowUpRight size={17} />
+              {text.primaryAction} <ArrowUpRight size={17} />
             </a>
 
             <a href="#bulletin-archive" className="text-button">
-              View Archive <ArrowDown size={16} />
+              {text.secondaryAction} <ArrowDown size={16} />
             </a>
           </div>
         </motion.div>
@@ -70,9 +65,9 @@ export default function APRFBulletinHero() {
       </div>
 
       <div className="aprf-bulletin-hero-bottom">
-        <span>RESEARCH</span>
-        <span>KNOWLEDGE</span>
-        <span>INSTITUTIONAL UPDATES</span>
+        {text.bottom.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
       </div>
     </section>
   );

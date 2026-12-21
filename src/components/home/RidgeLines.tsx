@@ -23,9 +23,10 @@ const RIDGES = [
   "M0 292 L160 256 L280 276 L400 222 L520 266 L640 206 L760 252 L880 214 L1000 266 L1120 232 L1200 248",
 ];
 
-export default function RidgeLines() {
+export default function RidgeLines({ still = false }: { still?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const staticMotion = !!reduce || still;
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -39,11 +40,11 @@ export default function RidgeLines() {
     <div ref={ref} className="cta-ridges" aria-hidden="true">
     <svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">
       {RIDGES.map((d, i) => (
-        <motion.g key={i} style={reduce ? undefined : { y: depth[i] }}>
+        <motion.g key={i} style={staticMotion ? undefined : { y: depth[i] }}>
           <motion.path
             d={d}
-            initial={reduce ? false : { pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
+            initial={staticMotion ? false : { pathLength: 0 }}
+            whileInView={staticMotion ? undefined : { pathLength: 1 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ duration: 2.2, delay: i * 0.25, ease: EASE }}
           />

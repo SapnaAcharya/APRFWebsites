@@ -3,11 +3,18 @@
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
+import { renderAccent } from "@/lib/content/accent";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
 
-export default function EconomicPolicyClosing() {
+/* photo: the same banner as the top of the page (Admin → Policy Research → Hero management), faded behind the closing section. */
+export default function EconomicPolicyClosing({ text, photo }: { text: PolicyResearchText["economic"]["closing"]; photo?: string }) {
   return (
     <section className="economic-closing">
-      <div className="economic-closing-background" aria-hidden="true" />
+      <div
+        className="economic-closing-background"
+        style={photo ? ({ "--economic-closing-photo": `url(${JSON.stringify(photo)})` } as React.CSSProperties) : undefined}
+        aria-hidden="true"
+      />
       <div className="economic-closing-grid" aria-hidden="true" />
       <div className="economic-closing-glow economic-closing-glow-one" />
       <div className="economic-closing-glow economic-closing-glow-two" />
@@ -20,29 +27,22 @@ export default function EconomicPolicyClosing() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6 }}
         >
-          <div className="economic-closing-label">
-            CONTINUE THE CONVERSATION
-          </div>
+          <div className="economic-closing-label">{text.label}</div>
 
-          <h2>
-            Research that informs
-            <span> economic policy.</span>
-          </h2>
+          <h2>{renderAccent(text.heading, (s, k) => <span key={k}>{s}</span>)}</h2>
 
-          <p>
-            Connect with APRF or explore our other policy research areas.
-          </p>
+          <p>{text.description}</p>
 
           <div className="economic-closing-actions">
             <Link href="/contact" className="economic-closing-primary">
-              Contact APRF
+              {text.primaryAction}
               <ArrowUpRight size={18} />
             </Link>
             <Link
               href="/policy-research"
               className="economic-closing-secondary"
             >
-              Explore other research areas
+              {text.secondaryAction}
               <ArrowUpRight size={17} />
             </Link>
           </div>

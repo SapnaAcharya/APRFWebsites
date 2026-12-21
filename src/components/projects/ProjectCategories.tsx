@@ -10,30 +10,25 @@ import {
   FolderKanban,
 } from "lucide-react";
 
-const projectCategories = [
-  {
-    number: "01",
-    title: "Ongoing Projects",
-    description:
-      "Explore research projects and initiatives currently being undertaken by the Apex Policy Research Foundation.",
-    href: "/projects/ongoing",
-    label: "Explore ongoing work",
-    icon: Clock3,
-    className: "ongoing",
-  },
-  {
-    number: "02",
-    title: "Completed Projects",
-    description:
-      "Discover completed research projects and initiatives that contribute to policy understanding and development.",
-    href: "/projects/completed",
-    label: "Explore completed work",
-    icon: CheckCircle2,
-    className: "completed",
-  },
+import { renderAccent } from "@/lib/content/accent";
+import type { ProjectsLandingText } from "@/content/pages/projects";
+
+/* Wording: Admin → Page wording → Projects (src/content/pages/projects.ts).
+   Links, icons and colours stay here, one per card, in order. */
+const CARD_STYLE = [
+  { href: "/projects/ongoing", icon: Clock3, className: "ongoing" },
+  { href: "/projects/completed", icon: CheckCircle2, className: "completed" },
 ];
 
-export default function ProjectCategories() {
+export default function ProjectCategories({ text }: { text: ProjectsLandingText["categories"] }) {
+  const projectCategories = CARD_STYLE.map((style, i) => ({
+    ...style,
+    number: String(i + 1).padStart(2, "0"),
+    title: text.cards[i]?.title ?? "",
+    description: text.cards[i]?.description ?? "",
+    label: text.cards[i]?.link ?? "",
+  }));
+
   return (
     <section className="project-categories" id="project-categories">
       <div className="container">
@@ -46,17 +41,12 @@ export default function ProjectCategories() {
         >
           <span className="section-label">
             <FolderKanban size={16} />
-            OUR PROJECTS
+            {text.label}
           </span>
 
-          <h2>
-            Explore Our <span>Project Portfolio</span>
-          </h2>
+          <h2>{renderAccent(text.heading, (s, k) => <span key={k}>{s}</span>)}</h2>
 
-          <p>
-            Browse our project portfolio through two categories, bringing
-            together ongoing initiatives and completed work.
-          </p>
+          <p>{text.description}</p>
         </motion.div>
 
         <div className="project-categories-grid">
@@ -87,7 +77,7 @@ export default function ProjectCategories() {
 
                 <div className="project-category-content">
                   <span className="project-category-eyebrow">
-                    PROJECT CATEGORY
+                    {text.cardLabel}
                   </span>
 
                   <h3>{category.title}</h3>

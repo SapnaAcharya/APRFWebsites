@@ -3,25 +3,17 @@
 import { useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { useInView, useReducedMotion } from "framer-motion";
-import { ArrowUpRight, FileText, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, FileText } from "lucide-react";
 import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "@/components/home/domainIcons";
-import { economicAreas } from "@/components/policy-research/economic/economicAreas";
-import { socialAreas, socialAreaAnchor } from "@/components/policy-research/social/socialAreas";
-import {
-  environmentalAreas,
-  environmentalAreaAnchor,
-} from "@/components/policy-research/environmental/environmentalAreas";
+import { areaIcon, type PolicyDomainSlug } from "@/components/policy-research/areaRegistry";
 import { SHOW_AREA_EVENT } from "@/components/publications/PublicationListing";
-import {
-  getPublications,
-  type PublicationCategory,
-  type PublicationDomain,
-} from "@/data/publications";
+import { useDomainTitles, usePolicyAreas, usePublicationListText, usePublications } from "@/components/publications/PublicationsContext";
+import { type PublicationCategory, type PublicationDomain } from "@/data/publications";
 
 /*
  * APRF's research areas as a tree: each domain is a hub, with branches to
- * its official research areas (titles and icons from the Policy Research
- * pages, so they stay in sync). The branches draw in when the section
+ * its research areas (Admin → Research areas, shared by the publications
+ * layout, so they match the Policy Research pages). The branches draw in when the section
  * scrolls into view.
  *
  * An area with publications on this page shows a count and, when tapped,
@@ -30,54 +22,22 @@ import {
  * Styles: .dt-* in src/styles/pages/publications/graphics.css.
  */
 
-interface Area {
-  title: string;
-  icon: LucideIcon;
-  href: string;
-}
-
 const domains: {
   domain: PublicationDomain;
+  slug: PolicyDomainSlug;
   name: string;
   href: string;
   Icon: typeof EconomicIcon;
-  areas: Area[];
   tone: string;
 }[] = [
-  {
-    domain: "Economic",
-    name: "Economic Policy Research",
-    href: "/policy-research/economic",
-    Icon: EconomicIcon,
-    areas: economicAreas.map((a) => ({
-      title: a.title,
-      icon: a.icon,
-      href: `/policy-research/economic#economic-area-${a.number}`,
-    })),
-    tone: "economic",
-  },
-  {
-    domain: "Social",
-    name: "Social Policy Research",
-    href: "/policy-research/social",
-    Icon: SocialIcon,
-    areas: socialAreas.map((a) => ({
-      title: a.title,
-      icon: a.icon,
-      href: `/policy-research/social#${socialAreaAnchor(a.id)}`,
-    })),
-    tone: "social",
-  },
+  { domain: "Economic", slug: "economic", name: "Economic Policy Research", href: "/policy-research/economic", Icon: EconomicIcon, tone: "economic" },
+  { domain: "Social", slug: "social", name: "Social Policy Research", href: "/policy-research/social", Icon: SocialIcon, tone: "social" },
   {
     domain: "Environmental",
+    slug: "environmental",
     name: "Environmental Policy Research",
     href: "/policy-research/environmental",
     Icon: EnvironmentalIcon,
-    areas: environmentalAreas.map((a) => ({
-      title: a.title,
-      icon: a.icon,
-      href: `/policy-research/environmental#${environmentalAreaAnchor(a.id)}`,
-    })),
     tone: "environmental",
   },
 ];
@@ -91,7 +51,6 @@ interface DomainStripProps {
   categories: PublicationCategory | PublicationCategory[];
 }
 
-const plural = (n: number) => `${n} ${n === 1 ? "publication" : "publications"}`;
 
 export default function DomainStrip({
   id,
@@ -100,7 +59,11 @@ export default function DomainStrip({
   description,
   categories,
 }: DomainStripProps) {
-  const records = getPublications(categories);
+  const records = usePublications(categories);
+  const policyAreas = usePolicyAreas();
+  const t = usePublicationListText();
+  const titles = useDomainTitles();
+  const plural = (n: number) => `${n} ${n === 1 ? t.onePublication : t.manyPublications}`;
   const treeRef = useRef<HTMLUListElement>(null);
   const inView = useInView(treeRef, { once: true, margin: "0px 0px -20% 0px" });
   const reduce = useReducedMotion();
@@ -124,7 +87,12 @@ export default function DomainStrip({
         </header>
 
         <ul ref={treeRef} className={`dt-tree${inView || reduce ? " is-drawn" : ""}`}>
-          {domains.map(({ domain, name, href, Icon, areas, tone }) => {
+          {domains.map(({ domain, slug, name, href, Icon, tone }) => {
+            const areas = policyAreas[slug].map((a) => ({
+              title: a.title,
+              icon: areaIcon(a.icon),
+              href: `${href}#${a.anchor}`,
+            }));
             const domainCount = records.filter((item) => item.domain === domain).length;
 
             return (
@@ -138,9 +106,9 @@ export default function DomainStrip({
                     <Icon size={30} />
                   </span>
                   <span className="dt-hub-text">
-                    <span className="dt-hub-name">{name}</span>
+                    <span className="dt-hub-name">{titles[slug] ?? name}</span>
                     <span className="dt-hub-meta">
-                      {domainCount > 0 ? plural(domainCount) : "Explore the research area"}
+                      {domainCount > 0 ? plural(domainCount) : t.exploreArea}
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </span>
                   </span>

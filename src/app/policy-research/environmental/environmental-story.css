@@ -26,7 +26,7 @@
   color: #ffffff;
 }
 .eh-photo { position: absolute; inset: 0; z-index: 0; }
-.eh-photo img { object-fit: cover; object-position: 58% 42%; }
+.eh-photo img { object-fit: cover; object-position: var(--hero-pos, 58% 42%); }
 /* Light green wash, only on the text side, so the photo stays clear; the
    text gets a soft shadow instead of a heavy overlay */
 .eh-photo::after {
@@ -34,8 +34,8 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 41, 30, 0.8) 0%, rgba(11, 41, 30, 0.6) 32%, rgba(11, 41, 30, 0.22) 56%, rgba(11, 41, 30, 0) 74%),
-    linear-gradient(0deg, rgba(11, 41, 30, 0.3) 0%, transparent 26%);
+    linear-gradient(90deg, rgb(11 41 30 / calc(0.8 * var(--hero-wash, 1))) 0%, rgb(11 41 30 / calc(0.6 * var(--hero-wash, 1))) 32%, rgb(11 41 30 / calc(0.22 * var(--hero-wash, 1))) 56%, rgb(11 41 30 / calc(0 * var(--hero-wash, 1))) 74%),
+    linear-gradient(0deg, rgb(11 41 30 / calc(0.3 * var(--hero-wash, 1))) 0%, transparent 26%);
 }
 .eh-container { position: relative; z-index: 1; }
 
@@ -94,7 +94,7 @@
 .eh h1 [data-ra], .eh-subtitle [data-ra] { color: inherit; font-style: inherit; }
 
 @media (max-width: 760px) {
-  .eh-photo::after { background: linear-gradient(180deg, rgba(11, 41, 30, 0.5) 0%, rgba(11, 41, 30, 0.62) 55%, rgba(11, 41, 30, 0.72) 100%); }
+  .eh-photo::after { background: linear-gradient(180deg, rgb(11 41 30 / calc(0.5 * var(--hero-wash, 1))) 0%, rgb(11 41 30 / calc(0.62 * var(--hero-wash, 1))) 55%, rgb(11 41 30 / calc(0.72 * var(--hero-wash, 1))) 100%); }
 }
 @media (max-width: 600px) {
   .eh-actions { flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -113,7 +113,7 @@
 }
 .ev { position: relative; max-width: 1040px; margin: 0 auto; }
 .ev-windows {
-  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 30px; margin: 0; padding: 0; list-style: none;
 }
 .ev-window { position: relative; }
@@ -235,8 +235,15 @@
 
 /* 1. Roles flow */
 .es-nodes {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  display: grid; grid-template-columns: repeat(var(--es-count, 3), minmax(0, 1fr)); gap: 24px;
   max-width: 900px; margin: 0 auto; padding: 0; list-style: none;
+}
+/* A Media library picture in place of a drawing (Admin → Policy Research) */
+.es-illus-image { aspect-ratio: 160 / 110; object-fit: cover; background: #edf5ef; }
+/* Optional line under a role title (admin) */
+.es-node-desc {
+  display: block; max-width: 30ch; margin-top: -8px;
+  color: #5b6b63; font-size: 14px; font-weight: 400; line-height: 1.5;
 }
 .es-nodes li {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
@@ -307,7 +314,8 @@
    a pinned vertical tracker beside them on wide screens */
 .ex-rail { position: relative; margin: 0 0 32px; }
 .ex-rail ol {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  /* --cols: number of areas (set by the rail), at most 4 per row */
+  display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 10px;
   margin: 0; padding: 0; list-style: none;
 }
 .ex-rail a {
@@ -444,7 +452,13 @@
 .ej-section.section { padding-top: clamp(40px, 5vw, 60px); padding-bottom: clamp(32px, 4vw, 48px); }
 .ej-heading { max-width: 780px; margin: 0 auto 32px; text-align: center; }
 .ej-heading .section-heading, .ej-heading .section-description { margin-left: auto; margin-right: auto; }
-.ej { position: relative; max-width: 1100px; margin: 0 auto; }
+.ej { --journey-accent: var(--aprf-green); position: relative; max-width: 1100px; margin: 0 auto; overflow-x: clip; }
+.ej[data-journey-palette="green"] { --journey-accent: #16814a; }
+.ej[data-journey-palette="blue"] { --journey-accent: #28658a; }
+.ej[data-journey-palette="gold"] { --journey-accent: #a47722; }
+.ej[data-journey-palette="domain"] { --journey-accent: var(--aprf-green); }
+.ej .ej-fill, .ej .ej-dot { background-color: var(--journey-accent); }
+.ej[data-journey-motion="still"] *, .ej[data-journey-motion="still"] *::before, .ej[data-journey-motion="still"] *::after { animation: none !important; }
 .ej-line {
   position: absolute; left: calc(50% - 1.5px); top: 24px; bottom: 24px; width: 3px;
   border-radius: 3px; background: #dbe9e0;

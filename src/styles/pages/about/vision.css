@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background-image: url("/images/hero/about/intro.jpg");
+  background-image: var(--about-banner, url("/images/hero/about/intro.opt.webp"));
   background-position: center;
   background-size: cover;
   opacity: 0.13;
@@ -116,7 +116,7 @@
 
 .vision-card-label {
   color: #8e2852;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.7px;
 }
@@ -166,7 +166,7 @@
       rgba(12, 55, 81, 0.28),
       rgba(8, 76, 64, 0.48)
     ),
-    url("/images/hero/about/intro.jpg")
+    var(--about-banner, url("/images/hero/about/intro.opt.webp"))
     center / cover;
 }
 
@@ -223,7 +223,7 @@
 }
 
 .vision-visual-caption span {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
 }
@@ -273,7 +273,7 @@
 
 .vision-impact-heading span {
   color: var(--aprf-green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -329,7 +329,7 @@
 .vision-impact-item p {
   margin: 0;
   color: var(--aprf-muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.6;
 }
 

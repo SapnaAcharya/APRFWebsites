@@ -5,12 +5,14 @@ import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, BookOpenCheck } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function ReviewPapersHero() {
+export default function ReviewPapersHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="review-hero">
-      <PublicationsBreadcrumb current="Review Papers" />
-      <HeroPhoto name="research" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="review-papers" fallback="research" />
 
       <div className="review-hero-overlay" />
 
@@ -22,29 +24,21 @@ export default function ReviewPapersHero() {
         >
           <span className="review-hero-label">
             <BookOpenCheck size={16} />
-            APRF PUBLICATIONS
+            {text.label}
           </span>
 
-          <h1>
-            Understanding Research.
-            {" "}
-            <br />
-            <span>Connecting Knowledge.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Exploring existing research, bringing evidence together, and
-            developing a broader understanding of important policy issues.
-          </p>
+          <p>{text.description}</p>
 
           <div className="review-hero-actions">
             <Link href="#review-library" className="primary-button">
-              Explore Review Papers
+{text.primaryAction}
               <ArrowUpRight size={18} />
             </Link>
 
             <Link href="#review-introduction" className="review-text-link">
-              Discover More
+{text.secondaryAction}
               <ArrowDown size={17} />
             </Link>
           </div>
@@ -52,8 +46,9 @@ export default function ReviewPapersHero() {
       </div>
 
       <div className="review-hero-bottom">
-        <span>Research Publications</span>
-        <span>Evidence · Knowledge · Understanding</span>
+        {text.bottom.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
       </div>
     </section>
   );

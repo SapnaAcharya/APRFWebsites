@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -14,11 +15,11 @@ import {
 } from "lucide-react";
 import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "@/components/home/domainIcons";
 import TypeCover from "@/components/publications/graphics/TypeCover";
-import type { CoverShape } from "@/components/publications/graphics/publicationTypes";
+import { usePublicationListText, usePublications } from "@/components/publications/PublicationsContext";
+import { coverShapes } from "@/components/publications/graphics/coverShapes";
 import {
   categoryLabels,
   formatPublicationDate,
-  getPublications,
   type Publication,
   type PublicationCategory,
   type PublicationDomain,
@@ -33,7 +34,7 @@ import {
  *     a drawing of the publication type in its research area's colour
  *   - date, authors and file type as icon chips
  *   - the newest record shown wide at the top of a long, unfiltered list
- * Everything is worked out from the records in src/data/publications.ts.
+ * Everything is worked out from the published records (Admin › Publications).
  * Styles: src/styles/pages/publications/listing.css.
  */
 
@@ -41,20 +42,6 @@ import {
 const SEARCH_MIN_RECORDS = 4;
 /* Lead (wide) card only when the list is long enough to have a "rest" */
 const LEAD_MIN_RECORDS = 4;
-
-const coverShapes: Record<PublicationCategory, CoverShape> = {
-  "policy-briefs": "brief",
-  "policy-recommendations": "recommendation",
-  "research-articles": "article",
-  "research-journals": "journal",
-  "research-reports": "report",
-  "review-papers": "review",
-  "perspective-papers": "perspective",
-  "opinions-and-views": "opinion",
-  "aprf-bulletin": "bulletin",
-  "study-reports": "study",
-  blogs: "article",
-};
 
 const domainIcons: Record<PublicationDomain, typeof EconomicIcon> = {
   Economic: EconomicIcon,
@@ -106,6 +93,7 @@ function isExternal(link: string) {
 /* The cover: APRF's real cover image, or a drawing of the type */
 function CardCover({ item, latest = false }: { item: Publication; latest?: boolean }) {
   const DomainIcon = item.domain ? domainIcons[item.domain] : null;
+  const latestLabel = usePublicationListText().latest;
   /* sample records always use the drawing, never the placeholder image */
   const realCover = item.cover && !item.sample ? item.cover : null;
 
@@ -130,13 +118,13 @@ function CardCover({ item, latest = false }: { item: Publication; latest?: boole
         </span>
       )}
 
-      {latest && <span className="pub-cover-latest">Latest</span>}
+      {latest && <span className="pub-cover-latest">{latestLabel}</span>}
       {item.sample && <span className="pub-cover-ribbon">Sample</span>}
     </div>
   );
 }
 
-function PublicationCard({
+export function PublicationCard({
   item,
   showCategory,
   wide,
@@ -150,6 +138,7 @@ function PublicationCard({
   compact?: boolean;
   latest?: boolean;
 }) {
+  const t = usePublicationListText();
   const external = isExternal(item.link);
   const download = Boolean(item.fileType);
   const tags = compact
@@ -173,7 +162,7 @@ function PublicationCard({
           </div>
         )}
 
-        <h3>{item.title}</h3>
+        <h3>{item.href ? <Link href={item.href}>{item.title}</Link> : item.title}</h3>
 
         {item.summary && <p className="pub-summary">{item.summary}</p>}
 
@@ -203,7 +192,7 @@ function PublicationCard({
         {item.sample ? (
           <span className="pub-action is-disabled" title="Sample record: no file attached">
             {download ? <Download size={15} aria-hidden="true" /> : <ArrowUpRight size={15} aria-hidden="true" />}
-            {download ? item.fileType : "Read"}
+            {download ? item.fileType : t.read}
           </span>
         ) : (
           <a
@@ -215,11 +204,11 @@ function PublicationCard({
             {download ? (
               <>
                 <Download size={15} aria-hidden="true" />
-                Download {item.fileType}
+                {t.download} {item.fileType}
               </>
             ) : (
               <>
-                Read
+                {t.read}
                 <ArrowUpRight size={15} aria-hidden="true" />
               </>
             )}
@@ -236,16 +225,19 @@ export default function PublicationListing({
   offset = 0,
   limit,
   emptyAfterOffset = null,
-  searchLabel = "Search publications",
+  searchLabel,
   layout = "grid",
   simple = false,
 }: PublicationListingProps) {
-  const records = useMemo(() => {
-    const all = getPublications(categories);
-    return all.slice(offset, limit ? offset + limit : undefined);
-  }, [categories, offset, limit]);
+  const t = usePublicationListText();
+  const search_ = searchLabel ?? t.search;
+  const all = usePublications(categories);
+  const records = useMemo(
+    () => all.slice(offset, limit ? offset + limit : undefined),
+    [all, offset, limit],
+  );
 
-  const total = getPublications(categories).length;
+  const total = all.length;
 
   /* records per research area, in a fixed order */
   const areaCounts = useMemo(
@@ -349,7 +341,7 @@ export default function PublicationListing({
             }}
           >
             <LayoutGrid size={17} aria-hidden="true" />
-            All
+            {t.all}
             <b>{records.length}</b>
           </button>
 
@@ -391,7 +383,7 @@ export default function PublicationListing({
                   {value !== "All" && (
                     <TypeCover shape={coverShapes[value]} className="pub-filter-art" />
                   )}
-                  {value === "All" ? "All types" : `${categoryLabels[value]}s`}
+                  {value === "All" ? t.allTypes : `${categoryLabels[value]}s`}
                 </button>
               ))}
             </div>
@@ -404,8 +396,8 @@ export default function PublicationListing({
                 type="search"
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
-                placeholder={`${searchLabel}...`}
-                aria-label={searchLabel}
+                placeholder={`${search_}...`}
+                aria-label={search_}
               />
             </label>
           )}
@@ -414,7 +406,7 @@ export default function PublicationListing({
 
       {area && (
         <p className="pub-area-chip">
-          Showing research area <strong>{area}</strong>
+          {t.showingArea} <strong>{area}</strong>
           <button type="button" onClick={() => setArea(null)} aria-label={`Show all areas instead of ${area}`}>
             <X size={14} aria-hidden="true" />
           </button>
@@ -437,19 +429,19 @@ export default function PublicationListing({
       ) : (
         <div className="pub-no-match">
           <Search size={28} aria-hidden="true" />
-          <p>No publications match this search.</p>
+          <p>{t.noMatch}</p>
           <button type="button" onClick={clear}>
-            Clear search and filters
+            {t.clearAll}
           </button>
         </div>
       )}
 
       {filtered && visible.length > 0 && (
         <p className="pub-count" aria-live="polite">
-          Showing {visible.length} of {records.length}
+          {t.showing} {visible.length} {t.of} {records.length}
           <button type="button" onClick={clear}>
             <X size={14} aria-hidden="true" />
-            Clear
+            {t.clear}
           </button>
         </p>
       )}

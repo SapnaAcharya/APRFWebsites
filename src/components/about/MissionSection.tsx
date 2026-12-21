@@ -9,35 +9,26 @@ import {
   Leaf,
   ArrowUpRight,
 } from "lucide-react";
+import { highlightPhrase, withEm } from "@/lib/content/accent";
+import { missionPrinciples as principlesFrom } from "@/lib/content/mission";
+import { textGetter, type ContentMap } from "@/lib/content/text";
 
-export const missionPrinciples = [
-  {
-    number: "01",
-    icon: BarChart3,
-    title: "Evidence-Based Research",
-    description:
-      "Using research, credible evidence and analysis to understand development challenges.",
-    className: "mission-evidence",
-  },
-  {
-    number: "02",
-    icon: Lightbulb,
-    title: "Innovative Policy Research",
-    description:
-      "Exploring fresh ideas and practical approaches to address policy challenges.",
-    className: "mission-innovation",
-  },
-  {
-    number: "03",
-    icon: Leaf,
-    title: "Sustainable Development",
-    description:
-      "Contributing to lasting development in Nepal and beyond.",
-    className: "mission-sustainability",
-  },
+/* Wording: Admin → About content → Mission page; the mission statement
+   itself is home.mission (Admin → Homepage). Icons and colours stay here,
+   one per commitment. */
+const PRINCIPLE_STYLE = [
+  { icon: BarChart3, className: "mission-evidence" },
+  { icon: Lightbulb, className: "mission-innovation" },
+  { icon: Leaf, className: "mission-sustainability" },
 ];
 
-export default function MissionSection() {
+/* Words of the mission shown in the accent colour (if still in the text). */
+const MISSION_HIGHLIGHT = "evidence-based, innovative policy research.";
+
+export default function MissionSection({ text }: { text: ContentMap }) {
+  const t = textGetter(text);
+  const missionPrinciples = principlesFrom(text).map((p, i) => ({ ...p, ...PRINCIPLE_STYLE[i] }));
+
   return (
     <section className="mission-section" id="mission">
       <div className="mission-background" />
@@ -53,18 +44,13 @@ export default function MissionSection() {
         >
           <span className="mission-eyebrow">
             <span />
-            OUR COMMITMENT
+            {t("about.missionPage.eyebrow")}
             <span />
           </span>
 
-          <h2>
-            Our <em>Mission</em>
-          </h2>
+          <h2>{withEm(t("about.missionPage.heading"))}</h2>
 
-          <p>
-            Turning research and knowledge into meaningful
-            contributions to policy and development.
-          </p>
+          <p>{t("about.missionPage.introduction")}</p>
         </motion.div>
 
         <motion.div
@@ -80,24 +66,19 @@ export default function MissionSection() {
             </div>
 
             <span className="mission-card-label">
-              THE MISSION OF APRF
+              {t("about.missionPage.cardLabel")}
             </span>
 
             <h3>
-              Fostering sustainable development in Nepal and beyond
-              through <span>evidence-based, innovative policy research.</span>
+              {highlightPhrase(t("home.mission"), MISSION_HIGHLIGHT, (s) => <span>{s}</span>)}
             </h3>
 
             <div className="mission-accent-line" />
 
-            <p>
-              Our mission brings together credible research and
-              innovative thinking to contribute to sustainable
-              development and informed policy.
-            </p>
+            <p>{t("about.missionPage.supporting")}</p>
 
             <a href="#mission-principles" className="mission-scroll-link">
-              Explore our approach
+              {t("about.missionPage.link")}
               <ArrowUpRight size={16} />
             </a>
           </div>
@@ -111,16 +92,16 @@ export default function MissionSection() {
             <div className="mission-visual-ring mission-ring-two" />
 
             <div className="mission-visual-caption">
-              <span>APRF · RESEARCH · POLICY · IMPACT</span>
-              <h3>Ideas into meaningful action.</h3>
+              <span>{t("about.missionPage.visualLabel")}</span>
+              <h3>{t("about.missionPage.visualCaption")}</h3>
             </div>
           </div>
         </motion.div>
 
         <div className="mission-principles" id="mission-principles">
           <div className="mission-principles-heading">
-            <span>HOW WE PURSUE OUR MISSION</span>
-            <h3>Three connected commitments</h3>
+            <span>{t("about.missionPage.principlesLabel")}</span>
+            <h3>{t("about.missionPage.principlesHeading")}</h3>
           </div>
 
           <div className="mission-principles-grid">
@@ -156,7 +137,7 @@ export default function MissionSection() {
 
         <div className="mission-bottom-message">
           <span />
-          <p>RESEARCH TODAY. A BETTER TOMORROW.</p>
+          <p>{t("about.missionPage.closing")}</p>
           <span />
         </div>
       </div>

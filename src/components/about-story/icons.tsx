@@ -248,3 +248,16 @@ export const OBJECTIVE_ICONS: Record<string, AprfIcon> = {
   "research-publications": PublicationsIcon,
   "collaboration-partnerships": NetworkIcon,
 };
+
+/* Icon by an item's key, e.g. <PillarIcon id="evidence" size={20} />.
+   An item added in the admin with a new key still gets a default icon
+   instead of breaking the page. */
+export function PillarIcon({ id, ...props }: IconProps & { id: string }) {
+  const Icon = PILLAR_ICONS[id] ?? EvidenceIcon;
+  return <Icon {...props} />;
+}
+
+export function ValueIcon({ id, ...props }: IconProps & { id: string }) {
+  const Icon = VALUE_ICONS[id] ?? IntegrityIcon;
+  return <Icon {...props} />;
+}

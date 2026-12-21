@@ -14,7 +14,6 @@
 .home-page .dc-grid { margin-top: 32px; }
 .home-page .research-domains-footer { margin-top: 28px; }
 .home-page .cs.cn.is-static .cs-sticky { padding: 60px 0 64px; }
-.home-page .vm-mobile { padding: 56px 0; }
 
 /* Pinned sections: a content-sized box, centred while it is pinned.
    Section height = box + the scroll distance the animation needs. */
@@ -33,18 +32,6 @@
   .home-page .ps-progress { top: 12%; bottom: 12%; }
 }
 
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .home-page .vm-climb {
-    --pin-h: min(100vh, 640px);
-    height: calc(var(--pin-h) + 120vh);
-  }
-  .home-page .vm-sticky {
-    top: calc((100vh - var(--pin-h)) / 2);
-    height: var(--pin-h);
-    padding-top: 0;
-  }
-}
-
 @media (max-width: 900px), (prefers-reduced-motion: reduce) {
   .home-page .ps-sticky { padding: 56px 0; }
 }
@@ -57,7 +44,8 @@
 }
 
 /* Collaborate: the ridge lines stay a quiet texture behind the text */
-.home-page .cta-ridges { stroke: rgba(11, 122, 62, .05); height: 55%; }
+.home-page .cta-ridges { stroke: rgba(11, 122, 62, .05); height: 24%; overflow: hidden; }
+.home-page .cta-ridges svg { overflow: hidden; }
 .home-page .cta-ridges g:last-child path { stroke: rgba(11, 122, 62, .09); }
 
 /* Section dividers: one thin line between sections, nothing heavier */
@@ -66,8 +54,3 @@
 .home-page .vm-section,
 .home-page .cs { border-top: 1px solid var(--aprf-border); }
 
-/* The faint vision rings may spread past the pinned box instead of being cut */
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .home-page .vm-sticky { overflow: visible; }
-  .home-page .vm-climb { overflow-x: clip; }
-}

@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url("/images/hero/about/intro.jpg") center / cover;
+  background: var(--about-banner, url("/images/hero/about/intro.opt.webp")) center / cover;
   opacity: 0.12;
 }
 
@@ -115,7 +115,7 @@
 
 .mission-card-label {
   color: #8e2852;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.7px;
 }
@@ -180,7 +180,7 @@
       rgba(13, 59, 77, 0.40),
       rgba(12, 79, 58, 0.48)
     ),
-    url("/images/hero/about/intro.jpg")
+    var(--about-banner, url("/images/hero/about/intro.opt.webp"))
     center / cover;
 }
 
@@ -234,7 +234,7 @@
 }
 
 .mission-visual-caption span {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }
@@ -259,7 +259,7 @@
 
 .mission-principles-heading span {
   color: var(--aprf-green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.7px;
 }

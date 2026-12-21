@@ -7,6 +7,8 @@ import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "@/components/home/d
 import { EASE } from "@/components/motion/tokens";
 import TypeCover from "./TypeCover";
 import { families, typesInFamily } from "./publicationTypes";
+import { renderAccent } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
 /*
  * Publications landing: "how the library works" in two pictures.
@@ -25,12 +27,8 @@ const domains = [
   { name: "Environmental Policy", href: "/policy-research/environmental", Icon: EnvironmentalIcon },
 ];
 
-const readers = [
-  { name: "Policymakers", Icon: Landmark },
-  { name: "Institutions", Icon: Building2 },
-  { name: "Practitioners", Icon: Briefcase },
-  { name: "Interested readers", Icon: Users },
-];
+/* One icon per reader group and per step, in order (wording: text.readers / text.steps) */
+const READER_ICONS = [Landmark, Building2, Briefcase, Users];
 
 /* Connector lines between two evenly spaced columns of `from` and `to` items */
 function Connectors({ from, to, delay }: { from: number; to: number; delay: number }) {
@@ -56,13 +54,16 @@ function Connectors({ from, to, delay }: { from: number; to: number; delay: numb
   );
 }
 
-const steps = [
-  { label: "Pick a publication type", Icon: BookOpenText },
-  { label: "Search or filter by research area", Icon: Search },
-  { label: "Read or download", Icon: Download },
-];
+const STEP_ICONS = [BookOpenText, Search, Download];
 
-export default function LibraryMap() {
+export default function LibraryMap({
+  text,
+  names,
+}: {
+  text: PublicationsText["overview"]["map"];
+  /** family names and category titles (edited on the categories section) */
+  names: Pick<PublicationsText["overview"]["categories"], "families" | "types">;
+}) {
   const reduce = useReducedMotion();
   const rise = (i: number) =>
     reduce
@@ -78,15 +79,15 @@ export default function LibraryMap() {
     <section className="library-map section" aria-labelledby="library-map-title">
       <div className="container">
         <header className="lm-head">
-          <span className="section-label">HOW THE LIBRARY WORKS</span>
+          <span className="section-label">{text.label}</span>
           <h2 id="library-map-title" className="section-heading">
-            From research <span className="green-text">to readers.</span>
+            {renderAccent(text.heading, (s, k) => <span key={k} className="green-text">{s}</span>)}
           </h2>
         </header>
 
         <div className="lm-map">
           <div className="lm-col lm-domains">
-            <p className="lm-col-title">Research domains</p>
+            <p className="lm-col-title">{text.domainsTitle}</p>
             {domains.map(({ name, href, Icon }, i) => (
               <motion.div key={name} {...rise(i)}>
                 <Link href={href} className="lm-domain">
@@ -100,16 +101,16 @@ export default function LibraryMap() {
           <Connectors from={3} to={4} delay={0.2} />
 
           <div className="lm-col lm-families">
-            <p className="lm-col-title">Publication families</p>
+            <p className="lm-col-title">{text.familiesTitle}</p>
             {families.map((family, i) => (
               <motion.div key={family.id} className={`lm-family fam-${family.id}`} {...rise(i + 1)}>
-                <span className="lm-family-name">{family.name}</span>
+                <span className="lm-family-name">{names.families[family.id] ?? family.name}</span>
                 <ul className="lm-family-types">
                   {typesInFamily(family.id).map((type) => (
                     <li key={type.slug}>
                       <Link href={type.href} className="lm-type">
                         <TypeCover shape={type.cover} />
-                        <span>{type.title}</span>
+                        <span>{names.types[type.slug]?.title ?? type.title}</span>
                       </Link>
                     </li>
                   ))}
@@ -121,24 +122,30 @@ export default function LibraryMap() {
           <Connectors from={4} to={4} delay={0.6} />
 
           <div className="lm-col lm-readers">
-            <p className="lm-col-title">Readers</p>
-            {readers.map(({ name, Icon }, i) => (
-              <motion.div key={name} className="lm-reader" {...rise(i + 2)}>
+            <p className="lm-col-title">{text.readersTitle}</p>
+            {text.readers.map((name, i) => {
+              const Icon = READER_ICONS[i % READER_ICONS.length];
+              return (
+              <motion.div key={i} className="lm-reader" {...rise(i + 2)}>
                 <span className="lm-reader-icon"><Icon size={20} strokeWidth={1.6} /></span>
                 {name}
               </motion.div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
         <ol className="lm-steps" aria-label="How to find a publication">
-          {steps.map(({ label, Icon }, i) => (
-            <motion.li key={label} className="lm-step" {...rise(i)}>
+          {text.steps.map((label, i) => {
+            const Icon = STEP_ICONS[i % STEP_ICONS.length];
+            return (
+            <motion.li key={i} className="lm-step" {...rise(i)}>
               <span className="lm-step-num">{i + 1}</span>
               <span className="lm-step-icon"><Icon size={22} strokeWidth={1.6} /></span>
               <span className="lm-step-label">{label}</span>
             </motion.li>
-          ))}
+            );
+          })}
         </ol>
       </div>
     </section>

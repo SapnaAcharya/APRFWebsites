@@ -1,0 +1,16 @@
+"use client";
+import { useState } from "react";
+import SaveForm from "../SaveForm";
+import { savePublicationLayout } from "./layout-actions";
+import { PUBLICATION_LAYOUTS, PUBLICATION_SECTION_LABELS, type PublicationLayout, type PublicationPageId } from "@/lib/content/publication-layout";
+const names: Record<PublicationPageId, string> = { overview: "Publications overview", "aprf-bulletin": "APRF Bulletin", "opinions-and-views": "Opinions and Views", perspectives: "Perspectives", "policy-briefs": "Policy Briefs", "policy-recommendations": "Policy Recommendations", "research-articles": "Research Articles", "research-journals": "Research Journals", "research-reports": "Research Reports", "review-papers": "Review Papers", "study-reports-and-blogs": "Study Reports and Blogs" };
+export default function PublicationLayoutEditor({ initial }: { initial: PublicationLayout }) {
+  const [layout, setLayout] = useState(initial);
+  return <section className="admin-panel-card" aria-labelledby="publication-layout-title"><div className="admin-card-head"><div><h2 id="publication-layout-title">Publication page layouts and motion</h2><p className="admin-card-sub admin-collection-sub">Arrange and show or hide page sections. Publication records and their cover images stay managed in the list above; page banners and their motion are controlled in Page banners.</p></div></div>
+    <SaveForm action={savePublicationLayout} submitLabel="Save publication layouts" className="admin-editor-form"><input type="hidden" name="layout" value={JSON.stringify(layout)} />
+      {(Object.keys(PUBLICATION_LAYOUTS) as PublicationPageId[]).map((page) => { const config = layout.pages[page]; return <fieldset key={page}><legend>{names[page]}</legend><label>Section motion<select value={config.motion} onChange={(e) => setLayout((old) => ({ ...old, pages: { ...old.pages, [page]: { ...old.pages[page], motion: e.target.value as typeof config.motion } } }))}><option value="standard">Standard</option><option value="reveal">Reveal sections</option><option value="still">Still</option></select></label>
+        {config.order.map((section, index) => <div className="admin-editor-grid" key={section}><label className="admin-check"><input type="checkbox" checked={!config.hidden.includes(section)} onChange={(e) => setLayout((old) => ({ ...old, pages: { ...old.pages, [page]: { ...old.pages[page], hidden: e.target.checked ? old.pages[page].hidden.filter((key) => key !== section) : [...old.pages[page].hidden, section] } } }))} />Show {PUBLICATION_SECTION_LABELS[section]}</label><div className="admin-inline-actions"><button type="button" className="admin-button is-secondary" disabled={index === 0} onClick={() => setLayout((old) => { const order = [...old.pages[page].order]; [order[index - 1], order[index]] = [order[index], order[index - 1]]; return { ...old, pages: { ...old.pages, [page]: { ...old.pages[page], order } } }; })}>Move up</button><button type="button" className="admin-button is-secondary" disabled={index === config.order.length - 1} onClick={() => setLayout((old) => { const order = [...old.pages[page].order]; [order[index + 1], order[index]] = [order[index], order[index + 1]]; return { ...old, pages: { ...old.pages, [page]: { ...old.pages[page], order } } }; })}>Move down</button></div></div>)}
+      </fieldset>; })}
+    </SaveForm>
+  </section>;
+}

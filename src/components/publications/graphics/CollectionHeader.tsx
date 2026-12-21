@@ -7,12 +7,10 @@ import {
   DOMAIN_CHANGED_EVENT,
   SHOW_DOMAIN_EVENT,
 } from "@/components/publications/PublicationListing";
-import {
-  getPublications,
-  type PublicationCategory,
-  type PublicationDomain,
-} from "@/data/publications";
+import { usePublicationListText, usePublications } from "@/components/publications/PublicationsContext";
+import { type PublicationCategory, type PublicationDomain } from "@/data/publications";
 import CollectionArt, { type CollectionArtKind } from "./CollectionArt";
+import PagePhoto, { type PageImage } from "./PageImage";
 
 /*
  * Header of a publication collection: the existing label, heading and
@@ -36,6 +34,7 @@ export default function CollectionHeader({
   description,
   categories,
   art,
+  image = null,
   tabs = true,
 }: {
   label: string;
@@ -44,10 +43,13 @@ export default function CollectionHeader({
   categories: PublicationCategory | PublicationCategory[];
   /** which drawing to show beside the text */
   art: CollectionArtKind;
+  /** a photo chosen in the admin; replaces the drawing when set */
+  image?: PageImage | null;
   /** domain tabs under the text; off for a plain header */
   tabs?: boolean;
 }) {
-  const hasRecords = getPublications(categories).length > 0;
+  const hasRecords = usePublications(categories).length > 0;
+  const allLabel = usePublicationListText().all;
   const [active, setActive] = useState<"All" | PublicationDomain>("All");
 
   useEffect(() => {
@@ -79,7 +81,7 @@ export default function CollectionHeader({
               onClick={() => pick("All")}
             >
               <LayoutGrid size={16} aria-hidden="true" />
-              All
+              {allLabel}
             </button>
           )}
 
@@ -106,7 +108,7 @@ export default function CollectionHeader({
         )}
       </div>
 
-      <CollectionArt kind={art} />
+      {image ? <PagePhoto image={image} className="pcol-photo" sizes="(max-width: 600px) 100vw, 520px" /> : <CollectionArt kind={art} />}
     </div>
   );
 }

@@ -1,30 +1,25 @@
 
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import {
   Send,
   MessageSquare,
   CheckCircle2,
 } from "lucide-react";
+import {
+  CONTACT_LIMITS,
+  INQUIRY_TYPES,
+  validateContact,
+  type ContactFields,
+} from "@/lib/content/contact";
+import { submitContactMessage } from "@/app/contact/actions";
+import { renderAccent } from "@/lib/content/accent";
+import type { ContactText } from "@/content/pages/contact";
 
-const inquiryTypes = [
-  "General Inquiry",
-  "Research Inquiry",
-  "Institutional Collaboration",
-  "Policy Dialogue",
-  "Publication Inquiry",
-  "Other",
-];
+const inquiryTypes = INQUIRY_TYPES;
 
-interface ContactFormData {
-  name: string;
-  email: string;
-  subject: string;
-  inquiryType: string;
-  message: string;
-  consent: boolean;
-}
+type ContactFormData = ContactFields;
 
 const initialFormData: ContactFormData = {
   name: "",
@@ -35,7 +30,9 @@ const initialFormData: ContactFormData = {
   consent: false,
 };
 
-export default function ContactForm() {
+/* Wording around the form: Admin → Page wording → Contact
+   (src/content/pages/contact.ts). Field labels and messages stay here. */
+export default function ContactForm({ text }: { text: ContactText["form"] }) {
   const [formData, setFormData] =
     useState<ContactFormData>(initialFormData);
 
@@ -44,6 +41,10 @@ export default function ContactForm() {
   >({});
 
   const [submitted, setSubmitted] = useState(false);
+  const [serverError, setServerError] = useState("");
+  const [sending, startSending] = useTransition();
+  // Hidden field for spam bots (see submitContactMessage).
+  const [website, setWebsite] = useState("");
 
   function handleChange(
     field: keyof ContactFormData,
@@ -60,46 +61,12 @@ export default function ContactForm() {
     }));
 
     setSubmitted(false);
+    setServerError("");
   }
 
   function validateForm() {
-    const newErrors: Partial<
-      Record<keyof ContactFormData, string>
-    > = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = "Please enter your full name.";
-    } else if (formData.name.trim().length < 2) {
-      newErrors.name = "Name must contain at least 2 characters.";
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = "Please enter your email address.";
-    } else if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
-    ) {
-      newErrors.email = "Please enter a valid email address.";
-    }
-
-    if (!formData.subject.trim()) {
-      newErrors.subject = "Please enter a subject.";
-    }
-
-    if (!formData.inquiryType) {
-      newErrors.inquiryType = "Please select an inquiry type.";
-    }
-
-    if (!formData.message.trim()) {
-      newErrors.message = "Please enter your message.";
-    } else if (formData.message.trim().length < 10) {
-      newErrors.message =
-        "Your message must contain at least 10 characters.";
-    }
-
-    if (!formData.consent) {
-      newErrors.consent =
-        "Please confirm that you agree to submit your information.";
-    }
+    // Same rules as the server (src/lib/content/contact.ts).
+    const newErrors = validateContact(formData);
 
     setErrors(newErrors);
 
@@ -109,33 +76,40 @@ export default function ContactForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
+    if (sending) return;
+
     if (!validateForm()) {
       setSubmitted(false);
       return;
     }
 
-    // Frontend demonstration only.
-    // Connect this form to the API/database in a later stage.
-    setSubmitted(true);
-    setFormData(initialFormData);
-    setErrors({});
+    setServerError("");
+    startSending(async () => {
+      try {
+        const result = await submitContactMessage({ ...formData, website });
+        if (result.ok) {
+          setSubmitted(true);
+          setFormData(initialFormData);
+          setErrors({});
+        } else {
+          setErrors(result.errors ?? {});
+          setServerError(result.message ?? "");
+        }
+      } catch {
+        setServerError(text.sendError);
+      }
+    });
   }
 
   return (
     <section className="contact-form-section section" id="contact-form">
       <div className="container">
         <div className="contact-form-heading">
-          <span className="section-label">SEND US A MESSAGE</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            Let&apos;s Start a
-            <span className="green-text"> Conversation.</span>
-          </h2>
+          <h2 className="section-heading">{renderAccent(text.heading, (s, k) => <span key={k} className="green-text">{s}</span>)}</h2>
 
-          <p>
-            Have a question, research inquiry, or collaboration idea?
-            Share your message with us using the form below.
-          </p>
+          <p>{text.description}</p>
         </div>
 
         <div className="contact-form-layout">
@@ -146,8 +120,8 @@ export default function ContactForm() {
               </div>
 
               <div>
-                <h3>Send an Inquiry</h3>
-                <p>Fields marked with * are required.</p>
+                <h3>{text.cardTitle}</h3>
+                <p>{text.cardNote}</p>
               </div>
             </div>
 
@@ -155,26 +129,43 @@ export default function ContactForm() {
               <div className="contact-form-success" role="status">
                 <CheckCircle2 size={20} />
                 <div>
-                  <strong>Form demonstration completed.</strong>
-                  <p>
-                    Your information passed frontend validation.
-                    No message has been sent or stored yet.
-                  </p>
+                  <strong>{text.successTitle}</strong>
+                  <p>{text.successText}</p>
                 </div>
               </div>
             )}
 
-            <form onSubmit={handleSubmit} noValidate>
+            {serverError && (
+              <p className="contact-form-error" role="alert">
+                {serverError}
+              </p>
+            )}
+
+            <form onSubmit={handleSubmit} noValidate aria-busy={sending}>
+              {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
+              <div className="contact-hp" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={website}
+                  onChange={(event) => setWebsite(event.target.value)}
+                />
+              </div>
+
               <div className="contact-form-grid">
                 <div className="contact-form-field">
                   <label htmlFor="contact-name">
-                    Full Name <span>*</span>
+                    {text.nameLabel} <span>*</span>
                   </label>
 
                   <input
                     id="contact-name"
                     type="text"
-                    placeholder="Enter your full name"
+                    placeholder={text.namePlaceholder}
                     value={formData.name}
                     onChange={(event) =>
                       handleChange("name", event.target.value)
@@ -191,13 +182,13 @@ export default function ContactForm() {
 
                 <div className="contact-form-field">
                   <label htmlFor="contact-email">
-                    Email Address <span>*</span>
+                    {text.emailLabel} <span>*</span>
                   </label>
 
                   <input
                     id="contact-email"
                     type="email"
-                    placeholder="you@example.com"
+                    placeholder={text.emailPlaceholder}
                     value={formData.email}
                     onChange={(event) =>
                       handleChange("email", event.target.value)
@@ -214,13 +205,13 @@ export default function ContactForm() {
 
                 <div className="contact-form-field">
                   <label htmlFor="contact-subject">
-                    Subject <span>*</span>
+                    {text.subjectLabel} <span>*</span>
                   </label>
 
                   <input
                     id="contact-subject"
                     type="text"
-                    placeholder="What is your inquiry about?"
+                    placeholder={text.subjectPlaceholder}
                     value={formData.subject}
                     onChange={(event) =>
                       handleChange("subject", event.target.value)
@@ -237,7 +228,7 @@ export default function ContactForm() {
 
                 <div className="contact-form-field">
                   <label htmlFor="contact-inquiry-type">
-                    Inquiry Type <span>*</span>
+                    {text.inquiryLabel} <span>*</span>
                   </label>
 
                   <select
@@ -248,11 +239,11 @@ export default function ContactForm() {
                     }
                     aria-invalid={Boolean(errors.inquiryType)}
                   >
-                    <option value="">Select inquiry type</option>
+                    <option value="">{text.inquiryPlaceholder}</option>
 
-                    {inquiryTypes.map((type) => (
+                    {inquiryTypes.map((type, i) => (
                       <option key={type} value={type}>
-                        {type}
+                        {text.inquiryTypes[i] || type}
                       </option>
                     ))}
                   </select>
@@ -266,14 +257,14 @@ export default function ContactForm() {
 
                 <div className="contact-form-field contact-form-full">
                   <label htmlFor="contact-message">
-                    Your Message <span>*</span>
+                    {text.messageLabel} <span>*</span>
                   </label>
 
                   <textarea
                     id="contact-message"
                     rows={6}
-                    maxLength={5000}
-                    placeholder="Write your message here..."
+                    maxLength={CONTACT_LIMITS.messageMax}
+                    placeholder={text.messagePlaceholder}
                     value={formData.message}
                     onChange={(event) =>
                       handleChange("message", event.target.value)
@@ -287,11 +278,11 @@ export default function ContactForm() {
                         {errors.message}
                       </small>
                     ) : (
-                      <small>Minimum 10 characters</small>
+                      <small>{text.messageHint}</small>
                     )}
 
                     <small>
-                      {formData.message.length}/5000
+                      {formData.message.length}/{CONTACT_LIMITS.messageMax}
                     </small>
                   </div>
                 </div>
@@ -307,10 +298,7 @@ export default function ContactForm() {
                       aria-invalid={Boolean(errors.consent)}
                     />
 
-                    <span>
-                      I agree to the use of my submitted information
-                      for responding to this inquiry.
-                    </span>
+                    <span>{text.consent}</span>
                   </label>
 
                   {errors.consent && (
@@ -321,8 +309,8 @@ export default function ContactForm() {
                 </div>
               </div>
 
-              <button type="submit" className="contact-submit-button">
-                Submit Inquiry
+              <button type="submit" className="contact-submit-button" disabled={sending}>
+                {sending ? text.sending : text.submit}
                 <Send size={17} />
               </button>
             </form>

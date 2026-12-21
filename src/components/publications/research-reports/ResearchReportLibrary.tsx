@@ -6,8 +6,10 @@ import {
   Library,
 } from "lucide-react";
 import PublicationListing from "@/components/publications/PublicationListing";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-export default function ResearchReportLibrary() {
+export default function ResearchReportLibrary({ text }: { text: PublicationsText["researchReports"]["library"] }) {
   return (
     <section
       className="research-report-library section"
@@ -16,30 +18,22 @@ export default function ResearchReportLibrary() {
       <div className="container">
         <div className="research-report-library-heading">
           <div>
-            <span className="section-label">
-              RESEARCH DOCUMENT COLLECTION
-            </span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Explore Research
-              <span className="green-text"> Reports</span>
-            </h2>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
 
-            <p className="section-description">
-              Browse this collection for detailed research documents,
-              reports, and analytical resources.
-            </p>
+            <p className="section-description">{text.description}</p>
           </div>
 
           <div className="research-report-library-label">
             <Library size={19} />
-            <span>Research Report Collection</span>
+            <span>{text.collectionLabel}</span>
           </div>
         </div>
 
         <PublicationListing
           categories="research-reports"
-          searchLabel="Search research reports"
+          searchLabel={text.searchLabel}
         >
         <div className="research-report-empty">
           <div className="research-report-empty-visual">
@@ -59,31 +53,26 @@ export default function ResearchReportLibrary() {
             </div>
           </div>
 
-          <span className="research-report-empty-label">
-            RESEARCH REPORT ARCHIVE
-          </span>
+          <span className="research-report-empty-label">{text.emptyLabel}</span>
 
-          <h3>Research Reports Coming Soon</h3>
+          <h3>{text.emptyTitle}</h3>
 
-          <p>
-            Verified research reports and their accompanying documents
-            will be featured here as they become available. Please
-            revisit this collection for future research resources.
-          </p>
+          <p>{text.emptyText}</p>
 
           <Link
             href="/contact"
             className="research-report-contact-link"
           >
-            Contact APRF
+            {text.contactAction}
             <ArrowRight size={17} />
           </Link>
         </div>
         </PublicationListing>
 
         <div className="research-report-library-footer">
-          <span>APRF PUBLICATIONS</span>
-          <span>Research Reports</span>
+          {text.footer.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </div>
       </div>
     </section>

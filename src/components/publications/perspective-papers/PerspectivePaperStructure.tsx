@@ -3,6 +3,8 @@
 import { useRef } from "react";
 import { FileText, Globe2, Search, Brain, Lightbulb } from "lucide-react";
 import { useScrollStep } from "@/components/publications/graphics/useScrollStep";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
 /*
  * "Inside a Perspective Paper" as a drawn document: each of the five parts
@@ -12,96 +14,47 @@ import { useScrollStep } from "@/components/publications/graphics/useScrollStep"
  * Styles: .da-* in src/styles/pages/publications/graphics.css.
  */
 
-const paperStages = [
-  {
-    number: "01",
-    title: "Issue and Context",
-    short: "Introduce the policy question",
-    description:
-      "Establish the policy issue and explain the broader economic, social, environmental, or institutional context in which it arises.",
-    question: "What issue are we examining?",
-    icon: Globe2,
-    lines: 2,
-  },
-  {
-    number: "02",
-    title: "Background and Evidence",
-    short: "Explore relevant information",
-    description:
-      "Consider relevant research, available information, historical context, and existing knowledge related to the subject.",
-    question: "What information helps us understand this issue?",
-    icon: Search,
-    lines: 4,
-  },
-  {
-    number: "03",
-    title: "Analytical Perspectives",
-    short: "Examine different viewpoints",
-    description:
-      "Explore different interpretations, contributing factors, stakeholder perspectives, and possible implications.",
-    question: "How can this issue be understood from different viewpoints?",
-    icon: Brain,
-    lines: 4,
-  },
-  {
-    number: "04",
-    title: "Discussion and Insights",
-    short: "Develop an informed discussion",
-    description:
-      "Bring together the perspectives and analysis to develop a clearer understanding of the policy question.",
-    question: "What insights emerge from the discussion?",
-    icon: Lightbulb,
-    lines: 3,
-  },
-  {
-    number: "05",
-    title: "Conclusions and Implications",
-    short: "Consider the wider implications",
-    description:
-      "Summarize the central arguments and discuss relevant implications, questions, or areas for further consideration.",
-    question: "What should readers take away from the analysis?",
-    icon: FileText,
-    lines: 2,
-  },
+/* Per stage, in order: icon and how many lines its part of the page has (wording: text.stages) */
+const STAGE_ART = [
+  { icon: Globe2, lines: 2 },
+  { icon: Search, lines: 4 },
+  { icon: Brain, lines: 4 },
+  { icon: Lightbulb, lines: 3 },
+  { icon: FileText, lines: 2 },
 ];
 
-export default function PerspectivePaperStructure() {
+export default function PerspectivePaperStructure({ text }: { text: PublicationsText["perspectivePapers"]["structure"] }) {
   const ref = useRef<HTMLOListElement>(null);
-  const { step } = useScrollStep(ref, paperStages.length);
+  const { step } = useScrollStep(ref, text.stages.length);
 
   return (
     <section className="section perspective-structure">
       <div className="container">
         <div className="perspective-structure-heading">
-          <span className="section-label">UNDERSTANDING THE PUBLICATION</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            Inside a{" "}
-            <span className="green-text">Perspective Paper</span>
-          </h2>
+          <h2 className="section-heading">{withGreen(text.heading)}</h2>
 
-          <p className="section-description">
-            Explore an illustrative structure showing how a
-            perspective paper may develop an issue from its
-            context to wider policy implications.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <ol className="da-anatomy fam-perspectives" ref={ref}>
-          {paperStages.map((stage, index) => {
-            const Icon = stage.icon;
+          {text.stages.map((stage, index) => {
+            const art = STAGE_ART[index % STAGE_ART.length];
+            const Icon = art.icon;
+            const number = String(index + 1).padStart(2, "0");
             const state =
               index < step ? " is-reached" : index === step ? " is-current" : "";
 
             return (
-              <li key={stage.number} className={`da-row${state}`}>
+              <li key={index} className={`da-row${state}`}>
                 {/* this part of the drawn page */}
                 <div className="da-block" aria-hidden="true">
                   <span className="da-block-head">
                     <Icon size={15} />
                     <i />
                   </span>
-                  {Array.from({ length: stage.lines }, (_, i) => (
+                  {Array.from({ length: art.lines }, (_, i) => (
                     <i key={i} className="da-line" />
                   ))}
                 </div>
@@ -109,7 +62,7 @@ export default function PerspectivePaperStructure() {
                 <span className="da-connector" aria-hidden="true" />
 
                 <div className="da-label">
-                  <span className="da-num">{stage.number}</span>
+                  <span className="da-num">{number}</span>
                   <div>
                     <h3>{stage.title}</h3>
                     <p className="da-short">{stage.short}</p>
@@ -122,11 +75,7 @@ export default function PerspectivePaperStructure() {
           })}
         </ol>
 
-        <p className="perspective-structure-note">
-          This is a proposed explanatory structure only. The
-          organization and content of actual perspective papers
-          may vary according to their subject and author.
-        </p>
+        <p className="perspective-structure-note">{text.note}</p>
       </div>
     </section>
   );

@@ -7,26 +7,31 @@ import {
   ArrowUpRight,
   History,
 } from "lucide-react";
+import { renderRich } from "@/lib/content/accent";
+import type { EventsText } from "@/content/pages/events";
+import { animAttr } from "@/lib/media/slots";
 
-export default function PastEventsHero() {
+/* image: the banner chosen in Admin → Events → Page banners (image slot "events.past.hero"), or undefined for the default photo. */
+export default function PastEventsHero({ text, image, animation }: { text: EventsText["pastHero"]; image?: string; animation?: string }) {
   return (
     <section className="event-detail-hero past-hero">
       <div
         className="pub-hero-photo is-events"
-        style={{ backgroundImage: "url(/images/events/past-events-hero.jpg)" }}
+        data-img-anim={animAttr(animation)}
+        style={{ backgroundImage: image ? `url(${JSON.stringify(image)})` : "url(/images/events/past-events-hero.opt.webp)" }}
         aria-hidden="true"
       />
 
       <nav className="container pub-breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li>
-            <Link href="/">Home</Link>
+            <Link href="/">{text.breadcrumbHome}</Link>
           </li>
           <li>
-            <Link href="/events">Events</Link>
+            <Link href="/events">{text.breadcrumbParent}</Link>
           </li>
           <li>
-            <span aria-current="page">Past Events</span>
+            <span aria-current="page">{text.breadcrumb}</span>
           </li>
         </ol>
       </nav>
@@ -39,31 +44,24 @@ export default function PastEventsHero() {
         >
           <span className="event-detail-label">
             <History size={17} />
-            EVENT ARCHIVE
+            {text.label}
           </span>
 
-          <h1>
-            Looking Back.
-            <br />
-            <span>Connecting Experiences.</span>
-          </h1>
+          <h1>{renderRich(text.heading, (s, k) => <span key={k}>{s}</span>)}</h1>
 
-          <p>
-            Explore the archive of completed events and revisit
-            documented activities, discussions, and shared experiences.
-          </p>
+          <p>{text.description}</p>
 
           <div className="event-detail-actions">
             <Link
               href="#past-events-archive"
               className="primary-button"
             >
-              Explore Event Archive
+              {text.primaryAction}
               <ArrowUpRight size={18} />
             </Link>
 
             <Link href="#past-introduction" className="event-text-link">
-              Discover More
+              {text.secondaryAction}
               <ArrowDown size={17} />
             </Link>
           </div>

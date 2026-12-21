@@ -1,30 +1,28 @@
-
 import PolicyRecommendationsHero from "@/components/publications/policy-recommendations/PolicyRecommendationsHero";
 import PolicyRecommendationsIntro from "@/components/publications/policy-recommendations/PolicyRecommendationsIntro";
 import DomainStrip from "@/components/publications/graphics/DomainStrip";
 import RecommendationFramework from "@/components/publications/policy-recommendations/RecommendationFramework";
 import PolicyRecommendationLibrary from "@/components/publications/policy-recommendations/PolicyRecommendationLibrary";
+import { withGreen } from "@/lib/content/accent";
+import { getPageText } from "@/lib/db/page-text";
+import { PUBLICATIONS_TEXT_PREFIX, publicationsText } from "@/content/pages/publications";
+import { pageMetadata } from "@/lib/db/seo";
+import PublicationPageSections from "@/components/publications/PublicationPageSections";
 
-export const metadata = {
-  title: "Policy Recommendations | APRF",
-  description:
-    "Explore policy perspectives and recommendations across economic, social, and environmental development.",
-};
+export function generateMetadata() {
+  return pageMetadata("/publications/policy-recommendations");
+}
 
-export default function PolicyRecommendationsPage() {
+export default async function PolicyRecommendationsPage() {
+  const text = await getPageText(`${PUBLICATIONS_TEXT_PREFIX}.policyRecommendations`, publicationsText.policyRecommendations);
+
   return (
-    <>
-      <PolicyRecommendationsHero />
-      <PolicyRecommendationsIntro />
-      <DomainStrip
+    <PublicationPageSections page="policy-recommendations" sections={{ hero: <PolicyRecommendationsHero text={text.hero} />, intro: <PolicyRecommendationsIntro text={text.intro} />, domains: <DomainStrip
         id="recommendation-domains"
-        label="EXPLORE POLICY AREAS"
-        heading={<>Three Domains. <span className="green-text">Connected Development.</span></>}
-        description="Explore APRF's three policy research domains and discover the key areas connected with each field."
+        label={text.domains.label}
+        heading={withGreen(text.domains.heading)}
+        description={text.domains.description}
         categories="policy-recommendations"
-      />
-      <RecommendationFramework />
-      <PolicyRecommendationLibrary />
-    </>
+      />, framework: <RecommendationFramework text={text.framework} />, library: <PolicyRecommendationLibrary text={text.library} /> }} />
   );
 }

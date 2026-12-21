@@ -3,24 +3,30 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import { Fragment } from "react";
 import { ArrowDown, ArrowRight, Mail } from "lucide-react";
+import { renderRich } from "@/lib/content/accent";
+import type { ContactText } from "@/content/pages/contact";
+import { animAttr } from "@/lib/media/slots";
 
-export default function ContactHero() {
+/* Wording: Admin → Page wording → Contact (src/content/pages/contact.ts). */
+export default function ContactHero({ text, image, animation }: { text: ContactText["hero"]; image: string; animation?: string }) {
   return (
     <section className="contact-hero">
       <div
         className="pub-hero-photo"
-        style={{ backgroundImage: "url(/images/contact/contact-hero.jpg)" }}
+        data-img-anim={animAttr(animation)}
+        style={{ backgroundImage: `url(${JSON.stringify(image)})` }}
         aria-hidden="true"
       />
 
       <nav className="container pub-breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li>
-            <Link href="/">Home</Link>
+            <Link href="/">{text.breadcrumbHome}</Link>
           </li>
           <li>
-            <span aria-current="page">Contact</span>
+            <span aria-current="page">{text.breadcrumb}</span>
           </li>
         </ol>
       </nav>
@@ -32,26 +38,16 @@ export default function ContactHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
         >
-          <span className="contact-hero-label">
-            CONNECT WITH APRF
-          </span>
+          <span className="contact-hero-label">{text.label}</span>
 
-          <h1>
-            Let’s Connect.
-            <br />
-            <span>Let’s Create Impact.</span>
-          </h1>
+          <h1>{renderRich(text.heading, (s, k) => <span key={k}>{s}</span>)}</h1>
 
-          <p className="contact-hero-description">
-            Whether you are interested in research collaboration,
-            policy dialogue, institutional partnerships, or learning
-            more about our work, we welcome the opportunity to connect.
-          </p>
+          <p className="contact-hero-description">{text.description}</p>
 
           <div className="contact-hero-actions">
             <Link href="#contact-form" className="contact-primary-button">
               <Mail size={18} />
-              Send an Inquiry
+              {text.primaryAction}
               <ArrowRight size={17} />
             </Link>
 
@@ -59,16 +55,17 @@ export default function ContactHero() {
               href="#contact-information"
               className="contact-secondary-button"
             >
-              Explore Contact Details
+              {text.secondaryAction}
             </Link>
           </div>
 
           <div className="contact-hero-bottom">
-            <span>Research</span>
-            <span className="contact-hero-dot" />
-            <span>Dialogue</span>
-            <span className="contact-hero-dot" />
-            <span>Collaboration</span>
+            {text.keywords.map((word, i) => (
+              <Fragment key={i}>
+                {i > 0 && <span className="contact-hero-dot" />}
+                <span>{word}</span>
+              </Fragment>
+            ))}
           </div>
         </motion.div>
 
@@ -78,9 +75,9 @@ export default function ContactHero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1, duration: 0.8 }}
-          aria-label="Scroll to contact introduction"
+          aria-label={text.scrollCueLabel}
         >
-          <span>SCROLL TO EXPLORE</span>
+          <span>{text.scrollCue}</span>
           <ArrowDown size={17} />
         </motion.a>
       </div>

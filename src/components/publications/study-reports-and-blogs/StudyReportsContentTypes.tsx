@@ -6,75 +6,42 @@ import {
   Newspaper,
   CheckCircle2,
 } from "lucide-react";
+import type { PublicationsText } from "@/content/pages/publications";
 
-const contentTypes = [
-  {
-    number: "01",
-    label: "DETAILED RESEARCH",
-    title: "Study Reports",
-    description:
-      "A structured format for presenting research studies, assessments, and detailed examinations of development and policy-related subjects.",
-    features: [
-      "Research background and context",
-      "Study objectives and scope",
-      "Analysis and discussion",
-      "Findings and conclusions",
-    ],
-    icon: FileText,
-    cover: "report" as const,
-    className: "report",
-    href: "#study-reports-library",
-  },
-  {
-    number: "02",
-    label: "ACCESSIBLE DISCUSSION",
-    title: "Blogs",
-    description:
-      "A more accessible format for communicating ideas, explaining policy developments, and discussing issues relevant to research and society.",
-    features: [
-      "Explanations of policy issues",
-      "Research-related insights",
-      "Commentary and discussion",
-      "Accessible knowledge sharing",
-    ],
-    icon: Newspaper,
-    cover: "article" as const,
-    className: "blog",
-    href: "#study-reports-library",
-  },
+/* Drawing and style of each format card, in order (wording: text.cards) */
+const CARD_STYLE = [
+  { icon: FileText, cover: "report" as const, className: "report", href: "#study-reports-library" },
+  { icon: Newspaper, cover: "article" as const, className: "blog", href: "#study-reports-library" },
 ];
 
-export default function StudyReportsContentTypes() {
+export default function StudyReportsContentTypes({ text }: { text: PublicationsText["studyReports"]["formats"] }) {
   return (
     <section className="study-content-types section">
       <div className="container">
         <div className="study-content-heading">
-          <span className="section-label">PUBLICATION FORMATS</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            Two Formats. One Shared Purpose.
-          </h2>
+          <h2 className="section-heading">{text.heading}</h2>
 
-          <p className="section-description">
-            Different ways of communicating research, evidence, and ideas
-            to readers, researchers, and policy stakeholders.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <div className="study-content-grid">
-          {contentTypes.map((item) => {
+          {text.cards.map((card, index) => {
+            const item = { ...CARD_STYLE[index % CARD_STYLE.length], ...card };
+            const number = String(index + 1).padStart(2, "0");
 
             return (
               <article
                 className={`study-content-card fam-updates ${item.className}`}
-                key={item.number}
+                key={index}
               >
                 <div className="study-content-card-top">
                   <div className="study-content-cover">
                     <TypeCover shape={item.cover} />
                   </div>
 
-                  <span>{item.number}</span>
+                  <span>{number}</span>
                 </div>
 
                 <span className="study-content-label">
@@ -88,8 +55,8 @@ export default function StudyReportsContentTypes() {
                 </p>
 
                 <div className="study-content-features">
-                  {item.features.map((feature) => (
-                    <div key={feature}>
+                  {item.features.map((feature, i) => (
+                    <div key={i}>
                       <CheckCircle2 size={16} />
                       <span>{feature}</span>
                     </div>
@@ -97,7 +64,7 @@ export default function StudyReportsContentTypes() {
                 </div>
 
                 <Link href={item.href} className="study-content-link">
-                  Explore Collection
+                  {text.cardAction}
                   <ArrowUpRight size={18} />
                 </Link>
               </article>
@@ -105,11 +72,7 @@ export default function StudyReportsContentTypes() {
           })}
         </div>
 
-        <p className="study-reports-editorial-note">
-          The listed elements are illustrative examples of possible content
-          formats, not confirmed templates or existing APRF publication
-          requirements.
-        </p>
+        <p className="study-reports-editorial-note">{text.note}</p>
       </div>
     </section>
   );

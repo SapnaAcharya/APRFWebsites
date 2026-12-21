@@ -120,7 +120,7 @@
   gap: 13px;
   margin-top: 75px;
   color: rgba(255, 255, 255, 0.75);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
 }
@@ -152,7 +152,7 @@
   .completed-hero-caption {
     margin-top: 55px;
     gap: 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .completed-caption-line {
@@ -355,7 +355,7 @@
   display: block;
   margin-bottom: 12px;
   color: var(--aprf-green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.8px;
 }

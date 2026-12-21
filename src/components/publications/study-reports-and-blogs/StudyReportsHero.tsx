@@ -9,12 +9,14 @@ import {
 } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function StudyReportsHero() {
+export default function StudyReportsHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="study-reports-hero">
-      <PublicationsBreadcrumb current="Study Reports and Blogs" />
-      <HeroPhoto name="updates" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="study-reports" fallback="updates" />
 
       <div className="study-reports-hero-overlay" />
 
@@ -26,27 +28,19 @@ export default function StudyReportsHero() {
         >
           <span className="study-reports-hero-label">
             <FileText size={16} />
-            APRF PUBLICATIONS
+            {text.label}
           </span>
 
-          <h1>
-            Research That Informs.
-            {" "}
-            <br />
-            <span>Ideas That Connect.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Explore research studies, analytical reports, and accessible
-            discussions on the policy issues shaping development.
-          </p>
+          <p>{text.description}</p>
 
           <div className="study-reports-hero-actions">
             <Link
               href="#study-reports-library"
               className="primary-button"
             >
-              Explore Publications
+{text.primaryAction}
               <ArrowUpRight size={18} />
             </Link>
 
@@ -54,7 +48,7 @@ export default function StudyReportsHero() {
               href="#study-reports-introduction"
               className="study-reports-text-link"
             >
-              Discover More
+{text.secondaryAction}
               <ArrowDown size={17} />
             </Link>
           </div>
@@ -62,8 +56,9 @@ export default function StudyReportsHero() {
       </div>
 
       <div className="study-reports-hero-bottom">
-        <span>Study Reports and Blogs</span>
-        <span>Research · Analysis · Perspectives</span>
+        {text.bottom.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
       </div>
     </section>
   );

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { MarketResearchIcon, CommunityIcon, SustainabilityIcon, type AprfIcon } from "./icons";
 import PlayInView from "./PlayInView";
+import { withEm } from "@/lib/content/accent";
+import type { AboutChallengeAreaId, AboutChallengeSettings } from "@/lib/content/about-challenges";
 
 /*
  * "The challenges we tackle" as a picture: three overlapping circles,
@@ -14,7 +16,7 @@ import PlayInView from "./PlayInView";
  * research pages, where the details live (the About page stays an
  * overview). Hovering either one spotlights that circle.
  * On first view the circles slide together and APRF appears (once).
- * The quoted line is official wording; do not edit.
+ * The label, heading and quoted line are edited in Admin → About content.
  * viewBox 0 0 440 440. Styles: .ch-* in src/app/about/about-story.css.
  */
 
@@ -35,20 +37,25 @@ const at = (angle: number, dist: number) => {
   return [C + Math.cos(a) * dist, C + Math.sin(a) * dist] as const;
 };
 
-export default function ChallengesVenn() {
+const AREA_BY_ID = Object.fromEntries(AREAS.map((area) => [area.id, area])) as Record<AboutChallengeAreaId, Area>;
+
+export default function ChallengesVenn({ label, heading, quote, visuals }: { label: string; heading: string; quote: string; visuals: AboutChallengeSettings }) {
+  const areas = visuals.areas.filter((area) => area.visible).map((area) => ({ ...AREA_BY_ID[area.id], name: area.label }));
+  const positions = areas.length === 1 ? [0] : areas.map((area) => area.angle);
   return (
-    <PlayInView className="ch">
+    <PlayInView className="ch" dataAttributes={{ "data-ch-motion": visuals.motion, "data-ch-palette": visuals.palette }}>
       <div className="ch-visual">
         <svg viewBox="0 0 440 440" className="ch-svg" aria-hidden="true">
           {/* reach: Nepal and beyond */}
-          <circle cx={C} cy={C} r="206" className="ch-ring is-beyond" />
-          <circle cx={C} cy={C} r="170" className="ch-ring is-nepal" />
+          {visuals.showBeyondRing && <circle cx={C} cy={C} r="206" className="ch-ring is-beyond" />}
+          {visuals.showNepalRing && <circle cx={C} cy={C} r="170" className="ch-ring is-nepal" />}
 
           {/* the three challenge areas */}
-          {AREAS.map((a) => {
-            const [cx, cy] = at(a.angle, SPREAD);
-            const [lx, ly] = at(a.angle, SPREAD + 40);
-            const [dx, dy] = at(a.angle, 46).map((v) => v - C);
+          {areas.map((a, index) => {
+            const angle = positions[index];
+            const [cx, cy] = at(angle, areas.length === 1 ? 0 : SPREAD);
+            const [lx, ly] = at(angle, areas.length === 1 ? 0 : SPREAD + 40);
+            const [dx, dy] = at(angle, areas.length === 1 ? 0 : 46).map((v) => v - C);
             return (
               <Link
                 key={a.id}
@@ -66,32 +73,31 @@ export default function ChallengesVenn() {
           })}
 
           {/* APRF where all three meet */}
-          <g className="ch-core">
+          {visuals.showCore && <g className="ch-core">
             <circle cx={C} cy={C} r="25" />
-            <text x={C} y={C + 4.5} textAnchor="middle">APRF</text>
-          </g>
+            <text x={C} y={C + 4.5} textAnchor="middle">{visuals.coreLabel}</text>
+          </g>}
 
           {/* ring labels, read top to bottom: Nepal and beyond */}
-          <g className="ch-tag is-nepal">
-            <rect x={C - 34} y={378} width="68" height="24" rx="12" />
-            <text x={C} y={394.5} textAnchor="middle">Nepal</text>
+          {visuals.showNepalRing && <g className="ch-tag is-nepal">
+            <rect x={C - Math.min(80, Math.max(34, visuals.nepalLabel.length * 4 + 12))} y={378} width={Math.min(160, Math.max(68, visuals.nepalLabel.length * 8 + 24))} height="24" rx="12" />
+            <text x={C} y={394.5} textAnchor="middle">{visuals.nepalLabel}</text>
           </g>
-          <g className="ch-tag is-beyond">
-            <rect x={C - 48} y={414} width="96" height="24" rx="12" />
-            <text x={C} y={430.5} textAnchor="middle">and beyond</text>
+          }
+          {visuals.showBeyondRing && <g className="ch-tag is-beyond">
+            <rect x={C - Math.min(80, Math.max(48, visuals.beyondLabel.length * 4 + 12))} y={414} width={Math.min(160, Math.max(96, visuals.beyondLabel.length * 8 + 24))} height="24" rx="12" />
+            <text x={C} y={430.5} textAnchor="middle">{visuals.beyondLabel}</text>
           </g>
+          }
         </svg>
       </div>
 
       <div className="ch-copy">
-        <span className="ui-label">The challenges we tackle</span>
-        <h3 className="ch-title">Where the challenges <em>meet.</em></h3>
-        <blockquote className="ch-quote">
-          “Resolving the most pressing economic, social, and environmental challenges facing the
-          world.”
-        </blockquote>
+        <span className="ui-label">{label}</span>
+        <h3 className="ch-title">{withEm(heading)}</h3>
+        <blockquote className="ch-quote">“{quote}”</blockquote>
         <ul className="ch-list">
-          {AREAS.map(({ id, name, href, Icon }) => (
+          {areas.map(({ id, name, href, Icon }) => (
             <li key={id}>
               <Link href={href} className={`ch-link is-${id}`}>
                 <span className="ch-link-icon"><Icon size={20} /></span>

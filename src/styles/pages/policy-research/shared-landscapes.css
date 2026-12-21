@@ -415,7 +415,7 @@
 
 .environmental-landscape-center > span {
   color: var(--aprf-green);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.3px;
 }
@@ -430,7 +430,7 @@
 .environmental-landscape-center > small {
   margin-top: 8px;
   color: var(--aprf-muted);
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .environmental-landscape-node {
@@ -498,7 +498,7 @@
 
 .environmental-landscape-node-number {
   color: #89988d;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -515,7 +515,7 @@
   align-items: center;
   gap: 8px;
   color: var(--aprf-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -554,7 +554,7 @@
 
 .environmental-landscape-detail-label {
   color: var(--aprf-muted);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
 }
@@ -753,7 +753,7 @@
 
 .environmental-approach-stage-number {
   color: #89988d;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -801,7 +801,7 @@
 
 .environmental-approach-detail-top small {
   color: var(--aprf-muted);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -960,12 +960,12 @@
   }
 
   .environmental-approach-stage-number {
-    font-size: 7px;
+    font-size: 11px;
     letter-spacing: 0.3px;
   }
 
   .environmental-approach-stage strong {
-    font-size: 9px;
+    font-size: 11px;
     overflow-wrap: anywhere;
   }
 
@@ -981,7 +981,7 @@
   }
 
   .environmental-approach-stage strong {
-    font-size: 8px;
+    font-size: 11px;
   }
 }
 
@@ -1013,7 +1013,7 @@
 
 .environmental-closing-background {
   z-index: -2;
-  background-image: url("/images/research/environmental-policy.jpeg");
+  background-image: url("/images/research/environmental-policy.opt.webp");
   background-position: center 48%;
   background-size: cover;
   transform: scale(1.02);
@@ -1148,7 +1148,7 @@
 
 .environmental-closing-bottom p {
   margin: 0;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.5px;
 }
@@ -1183,7 +1183,7 @@
   }
 
   .environmental-closing-bottom p {
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 1px;
   }
 }
@@ -1246,15 +1246,15 @@
   }
 
   .environmental-landscape-node > strong {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .environmental-landscape-center > small {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .environmental-landscape-bottom-note {
-    font-size: 7px;
+    font-size: 11px;
   }
 
   .environmental-landscape-detail-content {

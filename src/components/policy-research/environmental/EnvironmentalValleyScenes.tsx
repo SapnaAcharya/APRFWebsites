@@ -8,6 +8,7 @@
  * Parts with an ev-* class move gently once the panel is lit (styles in
  * src/app/policy-research/environmental/environmental-story.css).
  */
+import { AREA_ICONS, type AreaIconKey } from "../areaRegistry";
 const C = {
   sky: "#edf5ef",
   bank: "#cfe5d6",
@@ -153,6 +154,26 @@ export function CleanScene() {
       ))}
       <rect x="214" y="112" width="4" height="20" fill={C.dark} />
       <circle cx="216" cy="104" r="13" fill={C.green} />
+    </Scene>
+  );
+}
+
+/* An area added in the admin: hills with its icon on a signboard by the river */
+export function GenericValleyScene({ icon }: { icon: AreaIconKey }) {
+  const Icon = AREA_ICONS[icon];
+  return (
+    <Scene>
+      <path d="M0 118 L50 70 L96 108 L150 60 L240 116 V132 H0 Z" fill={C.mint} opacity="0.6" />
+      <circle cx="196" cy="34" r="12" fill={C.sun} />
+      <rect x="92" y="62" width="56" height="44" rx="6" fill={C.white} stroke={C.dark} strokeWidth="2.5" />
+      <rect x="117" y="106" width="6" height="26" fill={C.dark} />
+      <Icon x={106} y={70} width={28} height={28} color={C.green} strokeWidth={2} />
+      {[30, 196].map((x) => (
+        <g key={x}>
+          <rect x={x - 2} y="108" width="4" height="24" fill={C.dark} />
+          <circle cx={x} cy="102" r="11" fill={C.green} />
+        </g>
+      ))}
     </Scene>
   );
 }

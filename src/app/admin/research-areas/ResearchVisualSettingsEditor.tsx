@@ -1,0 +1,29 @@
+"use client";
+import { useState } from "react";
+import SaveForm from "../SaveForm";
+import { saveResearchVisualSettings } from "./visual-settings-actions";
+import { RESEARCH_DOMAINS, type ResearchDomainId, type ResearchVisualSettings } from "@/lib/content/research-visual-settings";
+import type { MediaItem } from "@/lib/admin/media";
+const names: Record<ResearchDomainId, string> = { economic: "Economic", social: "Social", environmental: "Environmental" };
+const palettes = ["domain", "green", "blue", "gold"] as const;
+export default function ResearchVisualSettingsEditor({ settings, library }: { settings: ResearchVisualSettings; library: MediaItem[] }) {
+  const [v, setV] = useState(settings);
+  const updateJourney = (domain: ResearchDomainId, patch: Partial<ResearchVisualSettings["journeys"][ResearchDomainId]>) => setV((s) => ({ ...s, journeys: { ...s.journeys, [domain]: { ...s.journeys[domain], ...patch } } }));
+  const mediaSelect = (label: string, id: number | null, onChange: (id: number | null) => void) => <label>{label}<select value={id ?? ""} onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)}><option value="">Use designed artwork</option>{library.map((m) => <option key={m.id} value={m.id}>{m.altText || m.originalName}</option>)}</select></label>;
+  return <section className="admin-panel-card" id="research-visual-settings" aria-labelledby="research-visual-settings-title"><div className="admin-card-head"><div><h2 id="research-visual-settings-title">Shared domains and research journeys</h2><p className="admin-card-sub admin-collection-sub">Manage the shared domain hub and the five-stage journeys. Text and area landscapes remain connected to the existing page wording and Research areas editors.</p></div></div>
+    <SaveForm action={saveResearchVisualSettings} submitLabel="Save research visuals" className="admin-editor-form">
+      <input type="hidden" name="settings" value={JSON.stringify(v)} />
+      <fieldset><legend>Shared Policy Research domains</legend><div className="admin-editor-grid"><label>Motion<select value={v.hub.motion} onChange={(e) => setV({ ...v, hub: { ...v.hub, motion: e.target.value as typeof v.hub.motion } })}><option value="flow">Flow</option><option value="reveal">Reveal once</option><option value="still">Still</option></select></label><label>Palette<select value={v.hub.palette} onChange={(e) => setV({ ...v, hub: { ...v.hub, palette: e.target.value as typeof v.hub.palette } })}>{palettes.map((p) => <option key={p} value={p}>{p}</option>)}</select></label></div>
+        <label className="admin-check"><input type="checkbox" checked={v.hub.showRoot} onChange={(e) => setV({ ...v, hub: { ...v.hub, showRoot: e.target.checked } })} />Show shared research root label</label><label className="admin-check"><input type="checkbox" checked={v.hub.showConnection} onChange={(e) => setV({ ...v, hub: { ...v.hub, showConnection: e.target.checked } })} />Show domain connections</label>
+        {RESEARCH_DOMAINS.map((domain) => <div className="admin-editor-grid" key={domain}><label className="admin-check"><input type="checkbox" checked={v.hub.visibleDomains.includes(domain)} onChange={(e) => setV((s) => ({ ...s, hub: { ...s.hub, visibleDomains: e.target.checked ? [...s.hub.visibleDomains, domain] : s.hub.visibleDomains.filter((id) => id !== domain) } }))} />Show {names[domain]} domain</label>{mediaSelect(`${names[domain]} domain artwork`, v.hub.images[domain].mediaId, (mediaId) => setV((s) => ({ ...s, hub: { ...s.hub, images: { ...s.hub.images, [domain]: { mediaId, image: null } } } })))}</div>)}
+      </fieldset>
+      {RESEARCH_DOMAINS.map((domain) => {
+        const journey = v.journeys[domain];
+        return <fieldset key={domain}><legend>{names[domain]} research journey</legend><div className="admin-editor-grid"><label>Motion<select value={journey.motion} onChange={(e) => updateJourney(domain, { motion: e.target.value as typeof journey.motion })}><option value="scroll">Scroll reveal</option><option value="still">Still journey</option></select></label><label>Palette<select value={journey.palette} onChange={(e) => updateJourney(domain, { palette: e.target.value as typeof journey.palette })}>{palettes.map((p) => <option key={p} value={p}>{p}</option>)}</select></label></div>
+          <label className="admin-check"><input type="checkbox" checked={journey.showLine} onChange={(e) => updateJourney(domain, { showLine: e.target.checked })} />Show journey line</label><label className="admin-check"><input type="checkbox" checked={journey.showScenes} onChange={(e) => updateJourney(domain, { showScenes: e.target.checked })} />Show stage illustrations</label>
+          {journey.order.map((stage, index) => <div className="admin-editor-grid" key={stage}><label className="admin-check"><input type="checkbox" checked={!journey.hidden.includes(stage)} onChange={(e) => updateJourney(domain, { hidden: e.target.checked ? journey.hidden.filter((n) => n !== stage) : [...journey.hidden, stage] })} />Show stage {stage + 1}</label>{mediaSelect(`Stage ${stage + 1} image`, journey.images[String(stage)]?.mediaId ?? null, (mediaId) => updateJourney(domain, { images: { ...journey.images, [String(stage)]: { mediaId, image: null } } }))}<div className="admin-inline-actions"><button type="button" className="admin-button is-secondary" disabled={index === 0} onClick={() => { const order = [...journey.order]; [order[index - 1], order[index]] = [order[index], order[index - 1]]; updateJourney(domain, { order }); }}>Move up</button><button type="button" className="admin-button is-secondary" disabled={index === journey.order.length - 1} onClick={() => { const order = [...journey.order]; [order[index + 1], order[index]] = [order[index], order[index + 1]]; updateJourney(domain, { order }); }}>Move down</button></div></div>)}
+        </fieldset>;
+      })}
+    </SaveForm>
+  </section>;
+}

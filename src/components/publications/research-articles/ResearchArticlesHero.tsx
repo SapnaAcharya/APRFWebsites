@@ -10,12 +10,14 @@ import {
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import TypeCover from "@/components/publications/graphics/TypeCover";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function ResearchArticlesHero() {
+export default function ResearchArticlesHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="research-articles-hero">
-      <PublicationsBreadcrumb current="Research Articles" />
-      <HeroPhoto name="research" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="research-articles" fallback="research" />
 
       <div className="research-articles-hero-overlay" />
 
@@ -28,26 +30,19 @@ export default function ResearchArticlesHero() {
         >
           <span className="research-articles-eyebrow">
             <BookOpenText size={16} />
-            APRF RESEARCH & KNOWLEDGE
+            {text.label}
           </span>
 
-          <h1>
-            Research Articles.
-            <span> Ideas Into Understanding.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Explore research-based discussions, analytical perspectives,
-            and scholarly contributions addressing important policy and
-            development issues.
-          </p>
+          <p>{text.description}</p>
 
           <div className="research-articles-hero-actions">
             <a
               href="#research-article-library"
               className="primary-button"
             >
-              Explore Articles
+{text.primaryAction}
               <ArrowDown size={17} />
             </a>
 
@@ -55,7 +50,7 @@ export default function ResearchArticlesHero() {
               href="/contact"
               className="research-articles-secondary-link"
             >
-              Contact APRF
+{text.secondaryAction}
               <ArrowUpRight size={17} />
             </Link>
           </div>
@@ -81,8 +76,9 @@ export default function ResearchArticlesHero() {
       </div>
 
       <div className="research-articles-hero-bottom">
-        <span>APEX POLICY RESEARCH FOUNDATION</span>
-        <span>RESEARCH · ANALYSIS · PERSPECTIVES</span>
+        {text.bottom.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
       </div>
     </section>
   );

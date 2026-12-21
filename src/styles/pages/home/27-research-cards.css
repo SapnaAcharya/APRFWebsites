@@ -109,24 +109,6 @@
   line-height: 1.7;
 }
 
-.dc-topics {
-  list-style: none;
-  margin: 0 0 22px;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.dc-topics li {
-  padding: 5px 11px;
-  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--tone) 5%, #fff);
-  color: #0b291e;
-  font-size: 12.5px;
-}
-
 .dc-link {
   margin-top: auto;
   display: inline-flex;
@@ -154,4 +136,21 @@
   .dc-card, .dc-photo img { transition: none; }
   .dc-card:hover { transform: none; }
   .dc-card:hover .dc-photo img { transform: none; }
+}
+
+.dc-topics {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dc-topics li {
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 5%, #fff);
+  color: #0b291e;
+  font-size: 12.5px;
+  padding: 5px 11px;
 }

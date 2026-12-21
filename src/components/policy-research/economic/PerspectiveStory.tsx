@@ -1,19 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import {
-  ArrowDown,
-  Cpu,
-  Factory,
-  Landmark,
-  Milestone,
-  Network,
-  Ship,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowDown, Milestone } from "lucide-react";
+import { FORCE_ICON } from "./forceIcons";
 import ReadAlong from "@/components/motion/ReadAlong";
 import { EmploymentArt, IndustriesArt, InnovationArt, ResourcesArt } from "./PerspectiveIllustrations";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
+import type { InfluenceIdOf, InfluenceItem } from "@/lib/influence-graphic";
+import type { ForceId, ForceItem } from "@/lib/forces-graphic";
 
 /*
  * "Our Research Perspective" steps 1-3, built as you scroll.
@@ -34,36 +28,40 @@ import { EmploymentArt, IndustriesArt, InnovationArt, ResourcesArt } from "./Per
  * Styles: .pv-* in src/app/policy-research/economic/economic-story.css.
  */
 
-const INTRO =
-  "Economic policies influence how resources are managed, industries grow, employment opportunities develop and innovation contributes to national progress. Understanding these connections is important for informed economic decision-making and sustainable development.";
-const BIG_1 =
-  "Economic development is shaped by interconnected policy decisions. Public finance, industrial development, trade, labour markets, technological change and relationships between levels of government all contribute to the wider economic environment.";
-const BIG_2 =
-  "APRF's economic policy research domain is organised around these areas to provide a structured perspective on the policies and institutions influencing economic development.";
+/* Step 1 items: the drawing of each, by its stable id. The titles, order,
+   shown items, descriptions and replacement pictures come from `items`
+   (src/lib/influence-graphic.ts); drawings and motion stay here. */
+const ART: Record<InfluenceIdOf<"economic">, () => React.JSX.Element> = {
+  resources: ResourcesArt,
+  industries: IndustriesArt,
+  employment: EmploymentArt,
+  innovation: InnovationArt,
+};
 
-const INFLUENCES: { label: string; Art: () => React.JSX.Element }[] = [
-  { label: "How resources are managed", Art: ResourcesArt },
-  { label: "How industries grow", Art: IndustriesArt },
-  { label: "How employment opportunities develop", Art: EmploymentArt },
-  { label: "How innovation contributes", Art: InnovationArt },
-];
-
-/* The six forces sit evenly on the ring, every 60 degrees from the top;
-   x/y are percent of the hub box, so icons land exactly on the ring. */
+/* Step 2 nodes: titles, order, shown nodes, descriptions and icons come from
+   `forces` (src/lib/forces-graphic.ts); positions, lines and motion stay here.
+   The nodes sit evenly on the ring from the top (every 60 degrees with six,
+   exactly where they always were); x/y are percent of the hub box, so icons
+   land exactly on the ring. */
 const RING = { rx: 34, ry: 36 };
-const FORCE_LIST: { label: string; phrase: string; icon: LucideIcon }[] = [
-  { label: "Public finance", phrase: "Public finance", icon: Landmark },
-  { label: "Industrial development", phrase: "industrial development", icon: Factory },
-  { label: "Trade", phrase: "trade", icon: Ship },
-  { label: "Labour markets", phrase: "labour markets", icon: Users },
-  { label: "Technological change", phrase: "technological change", icon: Cpu },
-  { label: "Relationships between levels of government", phrase: "relationships between levels of government", icon: Network },
-];
 const round1 = (n: number) => Math.round(n * 10) / 10;
-const FORCES = FORCE_LIST.map((f, i) => {
-  const a = ((i * 60 - 90) * Math.PI) / 180;
-  return { ...f, x: round1(50 + RING.rx * Math.cos(a)), y: round1(50 + RING.ry * Math.sin(a)) };
-});
+/* The words in the Bigger Picture paragraph that light each node: its title,
+   or failing that the original phrase for that node. */
+const DEFAULT_PHRASE: Record<ForceId, string> = {
+  finance: "Public finance",
+  industry: "industrial development",
+  trade: "trade",
+  labour: "labour markets",
+  technology: "technological change",
+  government: "relationships between levels of government",
+};
+function placeForces(forces: ForceItem[]) {
+  const step = 360 / forces.length;
+  return forces.map((f, i) => {
+    const a = ((i * step - 90) * Math.PI) / 180;
+    return { ...f, x: round1(50 + RING.rx * Math.cos(a)), y: round1(50 + RING.ry * Math.sin(a)) };
+  });
+}
 
 /* Number of words in `text` up to and including the end of `phrase`. */
 const norm = (w: string) => w.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -75,16 +73,32 @@ function wordsThrough(text: string, phrase: string) {
   }
   return 0;
 }
-const FORCE_AT = FORCES.map((f) => wordsThrough(BIG_1, f.phrase));
-const RING_AT = wordsThrough(BIG_1, "interconnected");
-const CENTRE_AT = wordsThrough(BIG_1, "wider economic environment");
+/*
+ * The hub lights each force when the paragraph has been read up to its
+ * phrase. If an admin rewords the paragraph and a phrase is gone, that part
+ * simply lights at once (wordsThrough returns 0).
+ */
+export default function PerspectiveStory({
+  text,
+  items,
+  forces,
+}: {
+  text: PolicyResearchText["economic"]["overview"];
+  items: InfluenceItem<InfluenceIdOf<"economic">>[];
+  forces: ForceItem[];
+}) {
+  const count = items.length;
+  const BIG_1 = text.bigText1;
+  const FORCES = placeForces(forces);
+  const FORCE_AT = FORCES.map((f) => wordsThrough(BIG_1, f.title) || wordsThrough(BIG_1, DEFAULT_PHRASE[f.id]));
+  const RING_AT = wordsThrough(BIG_1, "interconnected");
+  const CENTRE_AT = wordsThrough(BIG_1, "wider economic environment");
 
-export default function PerspectiveStory() {
   const storyRef = useRef<HTMLDivElement>(null);
   const flowRef = useRef<HTMLDivElement>(null);
   const spineRef = useRef<HTMLSpanElement>(null);
   const [anim, setAnim] = useState(false);
-  const [flowLit, setFlowLit] = useState(5); // 0-4 nodes lit, 5 = goal lit too
+  const [flowLit, setFlowLit] = useState(Infinity); // 0..count nodes lit, count + 1 = goal lit too
   const [readWords, setReadWords] = useState(Infinity);
 
   useEffect(() => {
@@ -97,7 +111,8 @@ export default function PerspectiveStory() {
       if (flow) {
         // 0 when the figure top is at 85% of the window, 1 at 35%
         const p = Math.min(1, Math.max(0, (vh * 0.85 - flow.top) / (vh * 0.5)));
-        setFlowLit(Math.floor(p * 5.999));
+        // count + 1.999 steps (5.999 with four items), written to stay exact
+        setFlowLit(Math.floor(p * ((count * 1000 + 1999) / 1000)));
       }
       const story = storyRef.current?.getBoundingClientRect();
       if (story && spineRef.current) {
@@ -120,7 +135,7 @@ export default function PerspectiveStory() {
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [count]);
 
   const lit = (on: boolean) => (on ? " is-lit" : "");
 
@@ -133,19 +148,33 @@ export default function PerspectiveStory() {
       {/* 1. What economic policies influence */}
       <figure id="pv-influence" className="pv-flow-figure">
         <figcaption className="pv-step">
-          <span aria-hidden="true">1</span> Economic policies influence
+          <span aria-hidden="true">1</span> {text.step1}
         </figcaption>
         <div ref={flowRef} className="pv-influence">
-        <ul className="pv-nodes">
-          {INFLUENCES.map(({ label, Art }, i) => (
-            <li key={label} className={lit(flowLit > i).trim() || undefined}>
-              <Art />
-              {label}
-            </li>
-          ))}
+        <ul
+          className="pv-nodes"
+          // only when an item is hidden: the columns follow the number shown
+          style={count === 4 ? undefined : ({ "--pv-count": count } as CSSProperties)}
+        >
+          {items.map(({ id, title, description, image }, i) => {
+            const Art = ART[id];
+            return (
+              <li key={id} className={lit(flowLit > i).trim() || undefined}>
+                {image ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- a picture chosen in the admin, in the drawing's tile
+                  <img className="pv-illus pv-illus-image" src={image.src} alt="" loading="lazy" />
+                ) : (
+                  <Art />
+                )}
+                {title}
+                {description && <small className="pv-node-desc">{description}</small>}
+              </li>
+            );
+          })}
         </ul>
         <svg className="pv-merge" viewBox="0 0 400 64" preserveAspectRatio="none" aria-hidden="true">
-          {[50, 150, 250, 350].map((x, i) => (
+          {/* one line from the middle of each column to the centre */}
+          {items.map((_, i) => ((i + 0.5) * 400) / count).map((x, i) => (
             <path
               key={x}
               className={lit(flowLit > i).trim() || undefined}
@@ -157,11 +186,11 @@ export default function PerspectiveStory() {
         <span className="pv-merge-arrow" aria-hidden="true">
           <ArrowDown size={22} />
         </span>
-        <p className={`pv-goal${lit(flowLit > 4)}`}>
+        <p className={`pv-goal${lit(flowLit > count)}`}>
           <Milestone size={20} aria-hidden="true" />
-          <span><small>contributing to</small>National progress</span>
+          <span><small>{text.goalLead}</small>{text.goal}</span>
         </p>
-        <ReadAlong className="pv-caption" text={INTRO} />
+        <ReadAlong className="pv-caption" text={text.intro} />
         </div>
       </figure>
 
@@ -169,7 +198,7 @@ export default function PerspectiveStory() {
       <div className="pv-big">
         <figure id="pv-forces" className="pv-hub-figure">
           <figcaption className="pv-step">
-            <span aria-hidden="true">2</span> Interconnected policy decisions
+            <span aria-hidden="true">{text.step2Number}</span> {text.step2}
           </figcaption>
           <div className="pv-hub">
             <svg className="pv-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -178,9 +207,9 @@ export default function PerspectiveStory() {
                 className={`pv-ring${lit(readWords >= RING_AT)}`}
                 vectorEffect="non-scaling-stroke"
               />
-              {FORCES.map(({ label, x, y }, i) => (
+              {FORCES.map(({ id, x, y }, i) => (
                 <line
-                  key={label}
+                  key={id}
                   className={lit(readWords >= FORCE_AT[i]).trim() || undefined}
                   x1={x} y1={y} x2="50" y2="50"
                   vectorEffect="non-scaling-stroke"
@@ -188,22 +217,28 @@ export default function PerspectiveStory() {
               ))}
             </svg>
             <p className={`pv-center${lit(readWords >= CENTRE_AT)}`}>
-              <small>all contribute to</small>
-              The wider economic environment
+              <small>{text.centreLead}</small>
+              {text.centre}
             </p>
             <ul className="pv-forces">
-              {FORCES.map(({ label, icon: Icon, x, y }, i) => (
-                <li
-                  key={label}
-                  className={lit(readWords >= FORCE_AT[i]).trim() || undefined}
-                  style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}
-                >
-                  <span className="pv-force-icon" aria-hidden="true">
-                    <Icon size={22} strokeWidth={1.7} />
-                  </span>
-                  <span className="pv-force-label">{label}</span>
-                </li>
-              ))}
+              {FORCES.map(({ id, title, icon, description, x, y }, i) => {
+                const Icon = FORCE_ICON[icon];
+                return (
+                  <li
+                    key={id}
+                    className={lit(readWords >= FORCE_AT[i]).trim() || undefined}
+                    style={{ "--x": `${x}%`, "--y": `${y}%` } as CSSProperties}
+                    title={description}
+                  >
+                    <span className="pv-force-icon" aria-hidden="true">
+                      <Icon size={22} strokeWidth={1.7} />
+                    </span>
+                    <span className="pv-force-label">{title}</span>
+                    {/* on the ring: a tooltip and for screen readers; on phones: shown */}
+                    {description && <span className="pv-force-desc">{description}</span>}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </figure>
@@ -211,8 +246,8 @@ export default function PerspectiveStory() {
         {/* Desktop: each block takes a screen-height step while the hub stays pinned */}
         <div className="pv-text">
           <div className="pv-text-step">
-            <span className="economic-overview-eyebrow">THE BIGGER PICTURE</span>
-            <h3>Connecting economic policy with Nepal&apos;s development priorities.</h3>
+            <span className="economic-overview-eyebrow">{text.eyebrow}</span>
+            <h3>{text.bigHeading}</h3>
           </div>
           <div className="pv-text-step">
             <ReadAlong
@@ -221,14 +256,14 @@ export default function PerspectiveStory() {
             />
           </div>
           <div className="pv-text-step">
-            <ReadAlong text={BIG_2} />
+            <ReadAlong text={text.bigText2} />
           </div>
         </div>
       </div>
 
       {/* 3. Pointer to the next section, where the five areas are shown */}
       <a href="#economic-research-areas" className="pv-step pv-step-link">
-        <span aria-hidden="true">3</span> Organised into five focus areas
+        <span aria-hidden="true">3</span> {text.step3}
       </a>
     </div>
   );

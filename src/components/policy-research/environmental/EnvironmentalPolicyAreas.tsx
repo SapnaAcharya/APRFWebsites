@@ -1,10 +1,12 @@
 import ReadAlong from "@/components/motion/ReadAlong";
 import EnvironmentalAreaInterior from "./EnvironmentalAreaInteriors";
 import EnvironmentalAreaRail from "./EnvironmentalAreaRail";
-import { environmentalAreaAnchor, environmentalAreas } from "./environmentalAreas";
+import { areaIcon, type PolicyArea } from "../areaRegistry";
+import { withGreen } from "@/lib/content/accent";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
 
 /*
- * The three environmental research areas as always-open illustrated
+ * The environmental research areas (Admin → Research areas) as always-open illustrated
  * chapters (same pattern as the Social page's research areas).
  * A rail names the areas (pinned beside them on wide screens, tracking the
  * one being read; EnvironmentalAreaRail.tsx). Each area shows its
@@ -12,52 +14,54 @@ import { environmentalAreaAnchor, environmentalAreas } from "./environmentalArea
  * (EnvironmentalAreaInteriors.tsx). Replaces the earlier accordion and the
  * separate "Environmental Policy Landscape" section. Keeps the
  * #environmental-research-areas anchor that the overview and the Policy
- * Research domains list link to. Data: environmentalAreas.ts.
+ * Research domains list link to. An area added in the admin gets a generic
+ * landscape. Data: lib/db/research-areas.ts.
  * Styles: .ex-* in src/app/policy-research/environmental/environmental-story.css.
  */
-export default function EnvironmentalPolicyAreas() {
+export default function EnvironmentalPolicyAreas({ text, areas }: { text: PolicyResearchText["environmental"]["areas"]; areas: PolicyArea[] }) {
   return (
     <section className="ex section" id="environmental-research-areas">
       <div className="container">
         <div className="ex-heading">
-          <span className="section-label">OUR ENVIRONMENTAL RESEARCH DOMAINS</span>
-          <h2 className="section-heading">
-            Exploring the Policies That Shape
-            <span className="green-text"> Our Environment.</span>
-          </h2>
-          <ReadAlong
-            className="section-description"
-            text="Explore APRF's three environmental policy research areas and discover the policy themes connected to each domain."
-          />
+          <span className="section-label">{text.label}</span>
+          <h2 className="section-heading">{withGreen(text.heading)}</h2>
+          <ReadAlong className="section-description" text={text.description} />
         </div>
 
         <div className="ex-body">
-          <EnvironmentalAreaRail />
+          <EnvironmentalAreaRail areas={areas} />
 
           <div className="ex-list">
-            {environmentalAreas.map((a, i) => {
-              const anchor = environmentalAreaAnchor(a.id);
+            {areas.map((a) => {
+              const anchor = a.anchor;
               return (
-                <article key={a.id} id={anchor} className="ex-area" aria-labelledby={`${anchor}-title`}>
+                <article key={anchor} id={anchor} className="ex-area" aria-labelledby={`${anchor}-title`}>
                   <div className="ex-text">
-                    <span className="ex-eyebrow">Research area {a.number}</span>
+                    <span className="ex-eyebrow">{text.eyebrow} {a.number}</span>
                     <h3 id={`${anchor}-title`}>{a.title}</h3>
-                    <p className="ex-lead">{a.shortDescription}</p>
-                    <ReadAlong text={a.expandedDescription} />
-                    <h4>Key areas of focus</h4>
-                    <ul className="ex-focus">
-                      {a.focus.map(({ text, icon: Icon }, k) => (
-                        <li key={text} style={{ "--i": k } as React.CSSProperties}>
-                          <span aria-hidden="true">
-                            <Icon size={18} strokeWidth={1.9} />
-                          </span>
-                          {text}
-                        </li>
-                      ))}
-                    </ul>
+                    {a.summary && <p className="ex-lead">{a.summary}</p>}
+                    {a.description && <ReadAlong text={a.description} />}
+                    {a.focus.length > 0 && (
+                      <>
+                        <h4>{text.focusTitle}</h4>
+                        <ul className="ex-focus">
+                          {a.focus.map(({ text: focusText, icon }, k) => {
+                            const Icon = areaIcon(icon);
+                            return (
+                              <li key={k} style={{ "--i": k } as React.CSSProperties}>
+                                <span aria-hidden="true">
+                                  <Icon size={18} strokeWidth={1.9} />
+                                </span>
+                                {focusText}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </>
+                    )}
                   </div>
                   <div className="ex-figure">
-                    <EnvironmentalAreaInterior index={i} />
+                    {a.image ? <img className="ex-art ex-art-image" src={a.image.path} alt={a.image.altText || a.title} loading="lazy" decoding="async" /> : <EnvironmentalAreaInterior index={a.artIndex} icon={a.icon} />}
                   </div>
                 </article>
               );

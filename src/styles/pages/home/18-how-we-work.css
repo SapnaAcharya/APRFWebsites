@@ -23,7 +23,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--hw-step-count, 4), minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -32,7 +32,7 @@
   position: absolute;
   top: 31px;
   left: 32px;
-  right: calc((100% - 72px) / 4 - 32px);
+  right: var(--hw-line-right, calc((100% - 72px) / 4 - 32px));
   height: 2px;
   background: linear-gradient(90deg, rgba(11, 122, 62, .35), var(--aprf-green-ink));
   transform-origin: left center;
@@ -114,3 +114,24 @@
     transform-origin: center top;
   }
 }
+
+/* optional faded photo behind the steps */
+.hw.has-bg { position: relative; isolation: isolate; }
+.hw.has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0 -24px -24px;
+  z-index: -1;
+  border-radius: 18px;
+  background: var(--hw-bg) center / cover no-repeat;
+  opacity: .13;
+}
+
+/* a chosen photo replaces the drawn icon */
+.hw-icon .hw-photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.hw-icon:has(.hw-photo) { overflow: hidden; padding: 0; }

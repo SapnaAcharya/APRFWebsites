@@ -9,53 +9,26 @@ import {
   ArrowRight,
   ArrowUpRight,
   X,
+  type LucideIcon,
 } from "lucide-react";
+import type { AboutPillar } from "@/lib/content/about";
+import { renderAccent } from "@/lib/content/accent";
+import { textGetter, type ContentMap } from "@/lib/content/text";
+import type { AboutText } from "@/content/pages/about";
 
-export const pillars = [
-  {
-    id: "evidence",
-    number: "01",
-    title: "Evidence",
-    subtitle: "Building policy on credible research.",
-    description:
-      "Conducting rigorous, applied research to inform public policy and drive actionable solutions.",
-    detail:
-      "APRF places credible evidence at the foundation of policy development. Through rigorous research, careful analysis and reliable information, we aim to support informed public policy decisions and practical solutions.",
-    icon: Microscope,
-    color: "blue",
-    focus: ["Rigorous research", "Applied analysis", "Informed public policy"],
-  },
-  {
-    id: "innovation",
-    number: "02",
-    title: "Innovation",
-    subtitle: "Turning ideas into impactful solutions.",
-    description:
-      "Cultivating forward-thinking approaches to solve traditional and emerging policy bottlenecks.",
-    detail:
-      "APRF encourages forward-thinking ideas and innovative approaches to address complex policy challenges. We seek to connect research insights with practical solutions that respond to emerging development needs.",
-    icon: Lightbulb,
-    color: "pink",
-    focus: ["Forward-thinking ideas", "New approaches", "Practical solutions"],
-  },
-  {
-    id: "sustainability",
-    number: "03",
-    title: "Sustainability",
-    subtitle: "Creating lasting positive change.",
-    description:
-      "Advancing long-term impact by prioritizing policies that balance economic growth with environmental resilience and social well-being.",
-    detail:
-      "APRF supports a development approach that considers long-term economic, social and environmental well-being. Our focus is on ideas and policies that can contribute to lasting positive change.",
-    icon: Leaf,
-    color: "green",
-    focus: ["Long-term development", "Social well-being", "Environmental balance"],
-  },
-];
+/* Pillar text comes from the database (CorePillar table) and is passed in
+   by the page. Each pillar's key picks its icon here. */
+const PILLAR_ICONS: Record<string, LucideIcon> = {
+  evidence: Microscope,
+  innovation: Lightbulb,
+  sustainability: Leaf,
+};
 
-type Pillar = (typeof pillars)[number];
+type Pillar = AboutPillar & { icon: LucideIcon };
 
-export default function CorePillars() {
+export default function CorePillars({ items, text, labels }: { items: AboutPillar[]; text: ContentMap; labels: AboutText["pillarsPage"] }) {
+  const t = textGetter(text);
+  const pillars: Pillar[] = items.map((p) => ({ ...p, icon: PILLAR_ICONS[p.id] ?? Microscope }));
   const [activePillar, setActivePillar] = useState<Pillar | null>(null);
 
   return (
@@ -73,18 +46,13 @@ export default function CorePillars() {
         >
           <span className="core-pillars-eyebrow">
             <span />
-            OUR CORE PILLARS
+            {t("about.pillarsPage.eyebrow")}
             <span />
           </span>
 
-          <h2>
-            Research for a <em>Better Tomorrow</em>
-          </h2>
+          <h2>{renderAccent(t("about.pillarsPage.heading"), (s, k) => <em key={k}>{s}</em>)}</h2>
 
-          <p>
-            Guided by three interconnected pillars that drive
-            our mission.
-          </p>
+          <p>{t("about.pillarsPage.introduction")}</p>
         </motion.div>
 
         {/* Central interconnected pillar visual */}
@@ -102,9 +70,9 @@ export default function CorePillars() {
 
           <div className="pillars-center">
             <div className="pillars-center-mark">APRF</div>
-            <span>RESEARCH · POLICY · IMPACT</span>
+            <span>{labels.tagline}</span>
             <div className="pillars-center-line" />
-            <strong>Better Policy.<br />Better Future.</strong>
+            <strong>{labels.sloganLine1}<br />{labels.sloganLine2}</strong>
           </div>
 
           {pillars.map((pillar) => {
@@ -167,7 +135,7 @@ export default function CorePillars() {
                   className="core-pillar-link"
                   onClick={() => setActivePillar(pillar)}
                 >
-                  Learn More <ArrowRight size={15} />
+                  {labels.learnMore} <ArrowRight size={15} />
                 </button>
               </motion.article>
             );
@@ -178,9 +146,7 @@ export default function CorePillars() {
 
         <div className="core-pillars-closing">
           <span />
-          <p>
-            Together, for Evidence-Based Policies and a Sustainable Future
-          </p>
+          <p>{t("about.pillarsPage.closing")}</p>
           <span />
         </div>
       </div>
@@ -221,7 +187,7 @@ export default function CorePillars() {
               </div>
 
               <span className="pillar-detail-label">
-                CORE PILLAR {activePillar.number}
+                {labels.numberLabel} {activePillar.number}
               </span>
 
               <h3 id="pillar-detail-title">
@@ -236,7 +202,7 @@ export default function CorePillars() {
                 {activePillar.detail}
               </p>
 
-              <h4>Our focus</h4>
+              <h4>{t("about.pillarsPage.focusLabel")}</h4>
 
               <ul>
                 {activePillar.focus.map((item) => (
@@ -249,7 +215,7 @@ export default function CorePillars() {
                 className="pillar-detail-done"
                 onClick={() => setActivePillar(null)}
               >
-                Close <ArrowUpRight size={16} />
+                {labels.close} <ArrowUpRight size={16} />
               </button>
             </motion.div>
           </motion.div>

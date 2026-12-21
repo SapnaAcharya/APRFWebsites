@@ -1,52 +1,43 @@
 import { BookOpen } from "lucide-react";
 import PublicationListing from "@/components/publications/PublicationListing";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-export default function OpinionLibrary() {
+export default function OpinionLibrary({ text }: { text: PublicationsText["opinionsAndViews"]["library"] }) {
   return (
     <section className="section opinions-library" id="opinion-library">
       <div className="container">
         <div className="opinions-library-heading">
           <div>
-            <span className="section-label">
-              OPINION & COMMENTARY COLLECTION
-            </span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Explore the{" "}
-              <span className="green-text">Opinion Library</span>
-            </h2>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
           </div>
 
-          <p className="section-description">
-            Discover perspectives and commentary across APRF&apos;s
-            areas of policy research.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <PublicationListing
           categories="opinions-and-views"
-          searchLabel="Search opinions, topics or authors"
+          searchLabel={text.searchLabel}
         >
           <div className="opinions-library-empty">
             <div className="opinions-empty-icon">
               <BookOpen size={30} />
             </div>
 
-            <span>EDITORIAL LIBRARY</span>
+            <span>{text.emptyLabel}</span>
 
-            <h3>Opinions and Views Coming Soon</h3>
+            <h3>{text.emptyTitle}</h3>
 
-            <p>
-              Opinion articles, expert commentary, and policy
-              perspectives will be published here as verified
-              contributions become available.
-            </p>
+            <p>{text.emptyText}</p>
           </div>
         </PublicationListing>
 
         <div className="opinions-library-bottom">
-          <span>APRF PUBLICATIONS</span>
-          <span>Economic · Social · Environmental</span>
+          {text.footer.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </div>
       </div>
     </section>

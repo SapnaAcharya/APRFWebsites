@@ -1695,7 +1695,7 @@
   border-radius: 999px;
   background: var(--tone);
   color: #ffffff;
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -1930,6 +1930,17 @@ button.pcol-tab:focus-visible { outline: 3px solid color-mix(in srgb, var(--tone
   width: min(360px, 100%);
   height: auto;
   overflow: visible;
+}
+
+/* A photo chosen in the admin in place of the drawing */
+.pcol-photo {
+  display: block;
+  width: min(520px, 100%);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(16, 40, 30, 0.14);
 }
 
 .pcol-brief { fill: #fff; stroke-width: 2; filter: drop-shadow(0 6px 10px rgba(16, 40, 30, 0.14)); }

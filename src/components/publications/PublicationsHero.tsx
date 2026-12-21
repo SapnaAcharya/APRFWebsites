@@ -1,6 +1,7 @@
 
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -10,8 +11,10 @@ import {
 } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-export default function PublicationsHero() {
+export default function PublicationsHero({ text }: { text: PublicationsText["overview"]["hero"] }) {
   return (
     <section className="publications-hero">
       <PublicationsBreadcrumb />
@@ -28,26 +31,19 @@ export default function PublicationsHero() {
         >
           <div className="publications-hero-label">
             <BookOpen size={16} />
-            RESEARCH AND KNOWLEDGE
+            {text.label}
           </div>
 
-          <h1>
-            Ideas, Evidence.
-            <span>Knowledge for Progress.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Explore the research publications and knowledge resources
-            of Apex Policy Research Foundation, covering policy issues,
-            development priorities, and emerging perspectives.
-          </p>
+          <p>{text.description}</p>
 
           <div className="publications-hero-actions">
             <a
               href="#publication-categories"
               className="primary-button"
             >
-              Explore Publications
+              {text.primaryAction}
               <ArrowDown size={17} />
             </a>
 
@@ -55,7 +51,7 @@ export default function PublicationsHero() {
               href="/contact"
               className="publications-hero-secondary"
             >
-              Contact APRF
+              {text.secondaryAction}
               <ArrowUpRight size={17} />
             </Link>
           </div>
@@ -67,11 +63,12 @@ export default function PublicationsHero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7, duration: 0.8 }}
         >
-          <span>RESEARCH</span>
-          <span className="publications-caption-line" />
-          <span>INSIGHTS</span>
-          <span className="publications-caption-line" />
-          <span>KNOWLEDGE</span>
+          {text.side.map((word, i) => (
+            <Fragment key={i}>
+              {i > 0 && <span className="publications-caption-line" />}
+              <span>{word}</span>
+            </Fragment>
+          ))}
         </motion.div>
       </div>
     </section>

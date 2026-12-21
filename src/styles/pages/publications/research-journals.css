@@ -125,7 +125,7 @@
   align-items: center;
   gap: 12px;
   color: rgba(255, 255, 255, 0.75);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -147,7 +147,7 @@
   padding: 17px max(24px, calc((100% - 1180px) / 2));
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   color: rgba(255, 255, 255, 0.6);
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.5px;
 }
@@ -299,7 +299,7 @@
 .research-journal-empty-label {
   margin-bottom: 13px;
   color: var(--aprf-green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -339,7 +339,7 @@
   justify-content: space-between;
   margin-top: 20px;
   color: #89958c;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.3px;
 }
@@ -388,7 +388,7 @@
   display: inline-block;
   margin-bottom: 20px;
   color: #a7dfb8;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 2px;
 }
@@ -472,7 +472,7 @@
 .research-journals-closing-mark span:last-child {
   margin-top: 5px;
   color: rgba(255, 255, 255, 0.6);
-  font-size: 7px;
+  font-size: 11px;
   letter-spacing: 1.3px;
 }
 
@@ -520,7 +520,7 @@
 
   .research-journals-hero-bottom {
     gap: 15px;
-    font-size: 8px;
+    font-size: 11px;
     letter-spacing: 0.8px;
   }
 
@@ -558,7 +558,7 @@
   }
 
   .research-journal-library-footer {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .research-journals-closing {
@@ -580,6 +580,6 @@
   }
 
   .research-journals-closing-mark span:last-child {
-    font-size: 6px;
+    font-size: 11px;
   }
 }

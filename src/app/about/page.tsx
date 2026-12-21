@@ -7,13 +7,25 @@ import ObjectivesFlow from "@/components/about-story/ObjectivesFlow";
 import AboutPeople from "@/components/about-story/AboutPeople";
 import StoryProgress from "@/components/about-story/StoryProgress";
 import VisionFinale from "@/components/about-story/VisionFinale";
+import SectionPhoto from "@/components/about-story/SectionPhoto";
+import { getAboutPillars, getImageSlots, getAboutText, getInstitutionalValues, getObjectives } from "@/lib/db/queries";
+import { missionPrinciples } from "@/lib/content/mission";
+import { textGetter } from "@/lib/content/text";
+import { getPageText } from "@/lib/db/page-text";
+import { ABOUT_TEXT_PREFIX, aboutText } from "@/content/pages/about";
+import { StoryTextProvider } from "@/components/about-story/StoryText";
 import "./about-story.css";
+import { pageMetadata } from "@/lib/db/seo";
+import { getAboutIntroVisuals } from "@/lib/db/about-intro-visuals";
+import { getAboutChallenges } from "@/lib/db/about-challenges";
+import { getAboutPillarsVisuals } from "@/lib/db/about-pillars-visuals";
+import { getAboutObjectivesVisuals } from "@/lib/db/about-objectives-visuals";
+import { getAboutValuesVisuals } from "@/lib/db/about-values-visuals";
+import { getAboutStoryVisuals } from "@/lib/db/about-story-visuals";
 
-export const metadata = {
-  title: "About APRF",
-  description:
-    "Learn about APRF's mission, vision, core pillars, institutional values, and objectives.",
-};
+export function generateMetadata() {
+  return pageMetadata("/about");
+}
 
 /*
  * About page, in the order of APRF's official profile (introduction, vision &
@@ -23,23 +35,80 @@ export const metadata = {
  *   finale (the road arrives and forks into the next steps).
  * The bracketed chain has a sticky progress map (StoryProgress); its steps
  * are defined once in src/components/about-story/story.tsx.
- * The older section components in src/components/about/ still power the
- * /about/* sub-pages and hold the official text used here.
+ * Pillars, values and objectives come from the database (CorePillar,
+ * InstitutionalValue and Objective tables); the same data also feeds the
+ * older /about/* sub-pages. All headings and text come from SiteContent
+ * "about.*" (Admin → About content); the vision and mission statements
+ * are home.vision and home.mission (Admin → Homepage). Buttons, cues and
+ * captions are page text "page.about.*" (Admin → Page wording → About).
  */
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [pillars, values, objectives, text, labels, images, introVisuals, challengeVisuals, pillarsVisuals, objectivesVisuals, valuesVisuals, storyVisuals] = await Promise.all([
+    getAboutPillars(),
+    getInstitutionalValues(),
+    getObjectives(),
+    getAboutText(),
+    getPageText(ABOUT_TEXT_PREFIX, aboutText),
+    getImageSlots(),
+    getAboutIntroVisuals(),
+    getAboutChallenges(),
+    getAboutPillarsVisuals(),
+    getAboutObjectivesVisuals(),
+    getAboutValuesVisuals(),
+    getAboutStoryVisuals(),
+  ]);
+  const t = textGetter(text);
+  const photo = (slot: keyof typeof images) => images[slot].src || undefined;
+
   return (
     <>
-      <AboutHeroStory />
-      <AboutIntro />
+      <SectionPhoto src={photo("about.hero")}>
+        <AboutHeroStory text={text} pillars={pillars} values={values} objectives={objectives} labels={labels.hero} />
+      </SectionPhoto>
+      <SectionPhoto src={photo("about.intro")}>
+        <AboutIntro text={text} labels={labels.intro} challengesImage={photo("about.challenges")} visuals={introVisuals} challengeVisuals={challengeVisuals} />
+      </SectionPhoto>
+      <StoryTextProvider text={labels.story}>
       <div className="about-story">
         <StoryProgress />
-        <MissionRoad />
-        <PillarsTemple />
-        <ValuesCompass />
-        <ObjectivesFlow />
+        <SectionPhoto src={photo("about.missionVision")}>
+          <MissionRoad text={text} principles={missionPrinciples(text)} labels={labels.mission} visuals={storyVisuals.mission} />
+        </SectionPhoto>
+        <SectionPhoto src={photo("about.pillars")}>
+          <PillarsTemple
+            pillars={pillars}
+            heading={t("about.pillars.heading")}
+            intro={t("about.pillars.introduction")}
+            visuals={pillarsVisuals}
+          />
+        </SectionPhoto>
+        <SectionPhoto src={photo("about.values")}>
+        <ValuesCompass
+            values={values}
+            heading={t("about.values.heading")}
+            intro={t("about.values.introduction")}
+            hint={labels.values.hint}
+            visuals={valuesVisuals}
+          />
+        </SectionPhoto>
+        <SectionPhoto src={photo("about.objectives")}>
+          <ObjectivesFlow
+            objectives={objectives}
+            heading={t("about.objectives.heading")}
+            intro={t("about.objectives.introduction")}
+            hubTitle={t("about.objectives.hubTitle")}
+            labels={labels.objectives}
+            visuals={objectivesVisuals}
+          />
+        </SectionPhoto>
       </div>
-      <AboutPeople />
-      <VisionFinale />
+      </StoryTextProvider>
+      <SectionPhoto src={photo("about.people")}>
+        <AboutPeople text={text} labels={labels.people} visuals={storyVisuals.people} />
+      </SectionPhoto>
+      <SectionPhoto src={photo("about.finale")}>
+        <VisionFinale text={text} visuals={storyVisuals.finale} />
+      </SectionPhoto>
     </>
   );
 }

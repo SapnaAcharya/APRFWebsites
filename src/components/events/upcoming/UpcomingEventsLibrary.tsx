@@ -1,6 +1,20 @@
 import { CalendarSearch } from "lucide-react";
+import type { EventsText } from "@/content/pages/events";
+import type { PublicEvent } from "@/lib/db/events";
+import EventCard from "../EventCard";
 
-export default function UpcomingEventsLibrary() {
+/*
+ * Wording: Admin → Page wording → Events (src/content/pages/events.ts).
+ * Events: Admin → Events (published, not yet over), soonest first. The
+ * empty message and the note show only while there are none.
+ */
+export default function UpcomingEventsLibrary({
+  text,
+  events,
+}: {
+  text: EventsText["upcomingList"];
+  events: PublicEvent[];
+}) {
   return (
     <section
       id="upcoming-events-library"
@@ -8,40 +22,36 @@ export default function UpcomingEventsLibrary() {
     >
       <div className="container">
         <div className="event-listing-heading">
-          <span className="section-label">EVENT CALENDAR</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            Upcoming Events.
-          </h2>
+          <h2 className="section-heading">{text.heading}</h2>
 
-          <p className="section-description">
-            Explore scheduled activities and find opportunities to
-            participate in upcoming APRF events.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
-        <div className="event-empty-state">
-          <div className="event-empty-icon">
-            <CalendarSearch size={35} />
+        {events.length > 0 ? (
+          <div className="event-grid">
+            {events.map((event) => (
+              <EventCard key={event.id} event={event} labels={text} />
+            ))}
           </div>
+        ) : (
+          <>
+            <div className="event-empty-state">
+              <div className="event-empty-icon">
+                <CalendarSearch size={35} aria-hidden="true" />
+              </div>
 
-          <span className="event-empty-label">
-            APRF EVENT CALENDAR
-          </span>
+              <span className="event-empty-label">{text.emptyLabel}</span>
 
-          <h3>No Upcoming Events Announced</h3>
+              <h3>{text.emptyTitle}</h3>
 
-          <p>
-            There are currently no upcoming events to display. Please
-            revisit this page for future event announcements and
-            participation opportunities.
-          </p>
-        </div>
+              <p>{text.emptyText}</p>
+            </div>
 
-        <p className="event-editorial-note">
-          Event schedules and registration details will be displayed
-          here once verified information is available.
-        </p>
+            <p className="event-editorial-note">{text.note}</p>
+          </>
+        )}
       </div>
     </section>
   );
