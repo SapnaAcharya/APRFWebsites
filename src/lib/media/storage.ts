@@ -3,6 +3,7 @@ import "server-only";
 import { randomBytes } from "node:crypto";
 import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { del, get, put } from "@vercel/blob";
 import sharp from "sharp";
 
 /*
@@ -137,11 +138,19 @@ export async function processImage(bytes: Buffer): Promise<ProcessedImage> {
   }
 }
 
+/** Use Blob when a store is connected; otherwise the local uploads folder. */
+const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+const blobPath = (fileName: string) => `media/${fileName}`;
+
 /** Saves a processed image (or a checked PDF) under a new random name and returns that name. */
 export async function writeMediaFile(data: Buffer, extension: "webp" | "pdf" | "svg" = "webp"): Promise<string> {
   const fileName = `${randomBytes(16).toString("hex")}.${extension}`;
-  await mkdir(uploadDir(), { recursive: true });
-  await writeFile(filePath(fileName), data, { flag: "wx" });
+  if (useBlob()) {
+    await put(blobPath(fileName), data, { access: "public", addRandomSuffix: false });
+  } else {
+    await mkdir(uploadDir(), { recursive: true });
+    await writeFile(filePath(fileName), data, { flag: "wx" });
+  }
   return fileName;
 }
 
@@ -149,7 +158,10 @@ export async function writeMediaFile(data: Buffer, extension: "webp" | "pdf" | "
 export async function readMediaFile(fileName: string): Promise<Buffer | null> {
   if (!MEDIA_FILE_PATTERN.test(fileName)) return null;
   try {
-    return await readFile(filePath(fileName));
+    if (!useBlob()) return await readFile(filePath(fileName));
+    const result = await get(blobPath(fileName), { access: "public" });
+    if (!result || result.statusCode !== 200) return null;
+    return Buffer.from(await new Response(result.stream).arrayBuffer());
   } catch {
     return null;
   }
@@ -157,6 +169,11 @@ export async function readMediaFile(fileName: string): Promise<Buffer | null> {
 
 /** Removes a stored file. A file that is already gone is not an error. */
 export async function deleteMediaFile(fileName: string): Promise<void> {
+  if (useBlob()) {
+    if (!MEDIA_FILE_PATTERN.test(fileName)) throw new Error("Invalid media file name.");
+    await del(blobPath(fileName));
+    return;
+  }
   try {
     await unlink(filePath(fileName));
   } catch (error) {

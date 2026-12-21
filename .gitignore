@@ -52,3 +52,6 @@ next-env.d.ts
 /backups
 /uploads
 !.env.example
+
+# local database backups (never commit)
+/database-backup/
