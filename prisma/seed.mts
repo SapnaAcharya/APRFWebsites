@@ -27,13 +27,22 @@ import { readdirSync } from "node:fs";
 import path from "node:path";
 import bcrypt from "bcryptjs";
 import { PrismaClient } from "@prisma/client";
+import { PrismaLibSQL } from "@prisma/adapter-libsql";
 import { economicAreas } from "../src/components/policy-research/economic/economicAreas.ts";
 import { socialAreas } from "../src/components/policy-research/social/socialAreas.ts";
 import { environmentalAreas } from "../src/components/policy-research/environmental/environmentalAreas.ts";
 
 config({ path: [".env.local", ".env"], quiet: true });
 
-const prisma = new PrismaClient();
+// Use Turso when TURSO_* are set (same rule as src/app/lib/prisma.ts), else the local file.
+const unquote = (v?: string) => (v ?? "").trim().replace(/^["']+|["']+$/g, "").trim();
+const tursoUrl = unquote(process.env.TURSO_DATABASE_URL);
+const tursoToken = unquote(process.env.TURSO_AUTH_TOKEN);
+const prisma =
+  tursoUrl && tursoToken
+    ? new PrismaClient({ adapter: new PrismaLibSQL({ url: tursoUrl, authToken: tursoToken }) })
+    : new PrismaClient();
+console.log(tursoUrl && tursoToken ? `Seeding Turso: ${tursoUrl}` : "Seeding local database");
 
 const pillars = [
   {
