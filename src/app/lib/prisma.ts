@@ -23,6 +23,24 @@ function createClient(): PrismaClient {
   const url = clean(process.env.TURSO_DATABASE_URL);
   const authToken = clean(process.env.TURSO_AUTH_TOKEN);
 
+  // Temporary diagnostic: identify which database Vercel selects.
+  let databaseHost = "none";
+
+  if (url) {
+    try {
+      databaseHost = new URL(url).host;
+    } catch {
+      databaseHost = "invalid-url";
+    }
+  }
+
+  console.log("[DATABASE CHECK]", {
+    provider: url && authToken ? "TURSO" : "SQLITE FALLBACK",
+    urlPresent: Boolean(url),
+    authTokenPresent: Boolean(authToken),
+    databaseHost,
+  });
+
   if (url && authToken) {
     return new PrismaClient({ adapter: new PrismaLibSQL({ url, authToken }) });
   }
