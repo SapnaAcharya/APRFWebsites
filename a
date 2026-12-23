@@ -1,0 +1,12 @@
+[33m125869f[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mfeature/dynamic-site[m[33m, [m[1;31morigin/main[m[33m, [m[1;32mmain[m[33m)[m Merge pull request #1 from SapnaAcharya/feature/site-redesign
+[33m6a57c2a[m[33m ([m[1;31morigin/feature/site-redesign[m[33m, [m[1;32mfeature/site-redesign[m[33m)[m Redesign the complete site using graphics
+[33m107673e[m[33m ([m[1;32mfeature/publications[m[33m)[m Split globals.css into organised files under src/styles
+[33me47c944[m Homepage: light layout, tighter spacing, centred section headings
+[33m7e0b5fc[m Navbar: close dropdowns on outside click and Escape
+[33mcf55b8d[m Projects: ongoing and completed pages redesign
+[33mb11bae1[m Social and environmental policy pages: graphics-first redesign
+[33m7854ab3[m[33m ([m[1;32meconomic-page-redesign[m[33m)[m Economic page: graphics-first redesign (perspective story, focus areas, research journey)
+[33md8a7803[m[33m ([m[1;32mabout-page-redesign[m[33m)[m About page: graphics-first story aligned with APRF's official profile
+[33ma61b8d5[m[33m ([m[1;32mgraphics[m[33m, [m[1;32mabout-us-page-graphics[m[33m)[m Homepage: tighten story, remove placeholder sections, richer graphics
+[33m58a10b1[m Homepage: graphics-first scrollytelling redesign
+[33ma81efe4[m Initial commit: site content matched to official documents
