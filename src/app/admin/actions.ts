@@ -45,9 +45,7 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     await createSession(admin.id, client);
   } catch (error) {
     console.error("[auth] could not start a session", error);
-    // TEMPORARY: shows the real error on the page. Remove after debugging.
-    const detail = error instanceof Error ? error.message.slice(-300) : String(error);
-    return { error: `Session error: ${detail}`, email };
+    return { error: "Login is not available right now. Please try again later.", email };
   }
 
   await recordLoginAttempt(email, client.ipAddress, true);
