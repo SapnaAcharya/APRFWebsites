@@ -1,4 +1,5 @@
 import { PillarsIcon, CompassIcon, TargetIcon, RouteIcon, VisionIcon, type AprfIcon } from "./icons";
+import { useStoryText } from "./StoryText";
 
 /*
  * The About page tells one chain, the same everywhere on the page
@@ -26,14 +27,20 @@ export const STORY: StoryStep[] = [
   { id: "objectives", n: "05", name: "Objectives", role: "What we do", Icon: TargetIcon },
 ];
 
-const byId = (id: string) => STORY.find((s) => s.id === id)!;
+/** The steps with their names and roles from Admin → Page wording → About. */
+export function useStory(): StoryStep[] {
+  const text = useStoryText();
+  return STORY.map((s, i) => ({ ...s, name: text.steps[i]?.name ?? s.name, role: text.steps[i]?.role ?? s.role }));
+}
 
 /**
  * Small marker above a section heading: the step's icon, number and role,
  * matching the sticky progress map. Pass one or two step ids.
  */
 export function StepTag({ ids, align = "center" }: { ids: string[]; align?: "left" | "center" }) {
-  const steps = ids.map(byId);
+  const story = useStory();
+  const stepLabel = useStoryText().step;
+  const steps = ids.map((id) => story.find((s) => s.id === id)!);
   return (
     <div className={`st-tag${align === "center" ? " is-center" : ""}`}>
       {steps.map((s) => (
@@ -42,7 +49,7 @@ export function StepTag({ ids, align = "center" }: { ids: string[]; align?: "lef
         </span>
       ))}
       <span className="st-tag-text">
-        <b>Step {steps.map((s) => Number(s.n)).join("–")}</b>
+        <b>{stepLabel} {steps.map((s) => Number(s.n)).join("–")}</b>
         {steps.map((s) => s.name).join(" & ")} · {steps.map((s) => s.role.toLowerCase()).join(", ")}
       </span>
     </div>

@@ -1,7 +1,11 @@
 import MissionSection from "@/components/about/MissionSection";
+import { getAboutText } from "@/lib/db/queries";
+import { pageMetadata } from "@/lib/db/seo";
 
-export const metadata = { title: "Our Mission" };
+export function generateMetadata() {
+  return pageMetadata("/about/mission");
+}
 
-export default function MissionPage() {
-  return <MissionSection />;
+export default async function MissionPage() {
+  return <MissionSection text={await getAboutText()} />;
 }

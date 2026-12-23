@@ -1,8 +1,11 @@
 
 import { BookOpen, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import PublicationListing from "@/components/publications/PublicationListing";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-export default function LatestBulletin() {
+export default function LatestBulletin({ text }: { text: PublicationsText["aprfBulletin"]["latest"] }) {
   return (
     <section
       className="section latest-bulletin-section"
@@ -11,22 +14,16 @@ export default function LatestBulletin() {
       <div className="container">
         <div className="aprf-bulletin-section-heading">
           <div>
-            <span className="section-label">
-              FEATURED EDITION
-            </span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Latest <span className="green-text">Bulletin.</span>
-            </h2>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
 
-            <p className="section-description">
-              Explore the latest updates and highlights from APRF.
-            </p>
+            <p className="section-description">{text.description}</p>
           </div>
 
           <span className="aprf-bulletin-edition-label">
             <BookOpen size={15} />
-            LATEST EDITION
+            {text.editionLabel}
           </span>
         </div>
 
@@ -51,7 +48,7 @@ export default function LatestBulletin() {
                 <b />
                 <b />
               </span>
-              <span>INSTITUTIONAL BULLETIN</span>
+              <span>{text.documentLabel}</span>
               <div className="aprf-bulletin-document-lines">
                 <i />
                 <i />
@@ -61,22 +58,16 @@ export default function LatestBulletin() {
           </div>
 
           <div className="aprf-bulletin-featured-content">
-            <span className="section-label">
-              PUBLICATION UPDATE
-            </span>
+            <span className="section-label">{text.emptyLabel}</span>
 
-            <h3>Bulletin Editions Coming Soon</h3>
+            <h3>{text.emptyTitle}</h3>
 
-            <p>
-              APRF bulletin editions and related publication
-              materials will be featured here when they become
-              available.
-            </p>
+            <p>{text.emptyText}</p>
 
-            <a href="/publications" className="text-button">
-              Explore All Publications
-              <ArrowUpRight size={17} />
-            </a>
+            <Link href="/publications" className="text-button">
+              {text.linkText}
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </Link>
           </div>
         </div>
         </PublicationListing>

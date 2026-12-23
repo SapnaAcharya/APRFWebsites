@@ -1,7 +1,11 @@
 import Image from "next/image";
+import { animAttr } from "@/lib/media/slots";
 import Link from "next/link";
 import ReadAlong from "@/components/motion/ReadAlong";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
+import { DEFAULT_LINKS, heroStyle, type HeroSettings } from "@/lib/hero-settings";
+import HeroLink from "@/components/policy-research/HeroLink";
 
 /*
  * Social Policy hero: a compact page header in the same pattern as the
@@ -9,19 +13,35 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
  * intro line and two actions.
  * Styles: .ph-* in src/app/policy-research/social/social-story.css.
  */
-export default function SocialPolicyHero() {
+/**
+ * photo: the banner chosen in Admin → Policy Research → Hero management (image slot "research.social.hero"), or the default.
+ * settings: its focal point, overlay and button links (Admin → Policy Research → Hero management); none at the defaults.
+ */
+export default function SocialPolicyHero({
+  text,
+  photo,
+  animation,
+  parent,
+  settings,
+}: {
+  text: PolicyResearchText["social"]["hero"];
+  photo: string;
+  animation?: string;
+  parent: string;
+  settings?: HeroSettings;
+}) {
   return (
-    <section className="ph" aria-labelledby="social-hero-title">
+    <section className="ph" aria-labelledby="social-hero-title" style={settings && heroStyle("social", settings)}>
       {/* Decorative backdrop: students in a Nepali classroom. A green overlay
           keeps the text readable. */}
-      <div className="ph-photo" aria-hidden="true">
+      <div className="ph-photo" aria-hidden="true" data-img-anim={animAttr(animation)}>
         <Image
-          src="/images/policy-research/social/social-hero.webp"
+          src={photo}
           alt=""
           fill
           preload
           sizes="100vw"
-          unoptimized /* served as prepared (2470px, upscaled and sharpened); re-encoding would soften it */
+          quality={85} /* resized per device by the image optimiser; 85 keeps the sharpness */
         />
       </div>
 
@@ -29,37 +49,38 @@ export default function SocialPolicyHero() {
         <nav className="ph-breadcrumb" aria-label="Breadcrumb">
           <ol>
             <li><Link href="/">Home</Link></li>
-            <li><Link href="/policy-research">Policy Research</Link></li>
-            <li><span aria-current="page">Social Policy</span></li>
+            <li><Link href="/policy-research">{parent}</Link></li>
+            <li><span aria-current="page">{text.breadcrumb}</span></li>
           </ol>
         </nav>
 
         {/* Label and title: APRF's official wording (Policy Research Domains document) */}
         <p className="ph-label">
           <span aria-hidden="true" />
-          Policy Research Domains
+          {text.label}
         </p>
 
-        <ReadAlong as="h1" id="social-hero-title" text="Social Policy Research" trigger="load" delay={250} />
+        <ReadAlong as="h1" id="social-hero-title" text={text.title} trigger="load" delay={250} />
 
         {/* Intro line: the page's earlier tagline with its three areas;
             pending APRF approval */}
         <ReadAlong
           className="ph-subtitle"
-          text="Building stronger social foundations across education, healthcare, and water and sanitation."
+          text={text.subtitle}
           trigger="load"
           delay={700}
         />
 
         <div className="ph-actions">
-          <a href="#social-overview" className="ph-primary">
-            Explore Social Research
+          {/* destinations: Admin → Policy Research → Hero management */}
+          <HeroLink href={settings?.links.primary ?? DEFAULT_LINKS.social.primary} className="ph-primary">
+            {text.primaryAction}
             <ArrowDown size={17} aria-hidden="true" />
-          </a>
-          <Link href="/contact" className="ph-secondary">
-            Connect With APRF
+          </HeroLink>
+          <HeroLink href={settings?.links.secondary ?? DEFAULT_LINKS.social.secondary} className="ph-secondary">
+            {text.secondaryAction}
             <ArrowUpRight size={17} aria-hidden="true" />
-          </Link>
+          </HeroLink>
         </div>
       </div>
     </section>

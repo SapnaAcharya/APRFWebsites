@@ -6,12 +6,14 @@ import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, MessageSquareQuote } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function OpinionsViewsHero() {
+export default function OpinionsViewsHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="opinions-hero">
-      <PublicationsBreadcrumb current="Opinions and Views" />
-      <HeroPhoto name="perspectives" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="opinions-and-views" fallback="perspectives" />
 
       <div className="opinions-hero-overlay" />
 
@@ -24,39 +26,30 @@ export default function OpinionsViewsHero() {
         >
           <span className="opinions-hero-label">
             <MessageSquareQuote size={16} />
-            OPINIONS & VIEWS
+            {text.label}
           </span>
 
-          <h1>
-            Ideas That Inspire.
-            {" "}
-            <br />
-            <span>Perspectives That Matter.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Exploring ideas, sharing perspectives, and encouraging
-            meaningful conversations on the policy issues shaping
-            our society and future.
-          </p>
+          <p>{text.description}</p>
 
           <div className="opinions-hero-actions">
             <Link href="#opinion-library" className="opinions-primary-btn">
-              Explore Perspectives
+{text.primaryAction}
               <ArrowUpRight size={18} />
             </Link>
 
             <Link href="#opinions-introduction" className="opinions-text-btn">
-              Discover More
+{text.secondaryAction}
               <ArrowDown size={17} />
             </Link>
           </div>
         </motion.div>
 
         <div className="opinions-hero-bottom">
-          <span>IDEAS</span>
-          <span>DISCUSSION</span>
-          <span>POLICY PERSPECTIVES</span>
+          {text.bottom.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </div>
       </div>
     </section>

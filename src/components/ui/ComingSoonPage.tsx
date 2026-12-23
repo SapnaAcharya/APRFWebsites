@@ -1,9 +1,12 @@
 export default function ComingSoonPage({
   category,
   description,
+  note,
 }: {
   category: string;
   description: string;
+  /** {category} is replaced by the title in lower case */
+  note: string;
 }) {
   return (
     <section className="section">
@@ -11,10 +14,7 @@ export default function ComingSoonPage({
         <span className="section-label">{category}</span>
         <h1 className="section-heading">{category}</h1>
         <p className="section-description">{description}</p>
-        <p className="section-description">
-          Verified {category.toLowerCase()} and related resources will be
-          published here as they become available. Please check back for updates.
-        </p>
+        <p className="section-description">{note.replace("{category}", category.toLowerCase())}</p>
       </div>
     </section>
   );

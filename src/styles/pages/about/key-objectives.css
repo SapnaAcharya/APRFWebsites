@@ -341,7 +341,7 @@
 
   .objective-number {
     width: 22px;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .objective-icon {
@@ -359,7 +359,7 @@
   }
 
   .objective-item-text small {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .objective-detail-card {
@@ -372,7 +372,7 @@
   }
 
   .objective-detail-bottom {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .objectives-closing {

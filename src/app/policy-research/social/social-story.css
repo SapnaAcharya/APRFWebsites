@@ -18,15 +18,15 @@
   color: #ffffff;
 }
 .ph-photo { position: absolute; inset: 0; z-index: 0; }
-.ph-photo img { object-fit: cover; object-position: 62% 30%; }
+.ph-photo img { object-fit: cover; object-position: var(--hero-pos, 62% 30%); }
 /* Dark green wash, strongest on the text side */
 .ph-photo::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 41, 30, 0.93) 0%, rgba(11, 41, 30, 0.78) 34%, rgba(11, 41, 30, 0.18) 60%, rgba(11, 41, 30, 0) 80%),
-    linear-gradient(0deg, rgba(11, 41, 30, 0.45) 0%, transparent 30%);
+    linear-gradient(90deg, rgb(11 41 30 / calc(0.93 * var(--hero-wash, 1))) 0%, rgb(11 41 30 / calc(0.78 * var(--hero-wash, 1))) 34%, rgb(11 41 30 / calc(0.18 * var(--hero-wash, 1))) 60%, rgb(11 41 30 / calc(0 * var(--hero-wash, 1))) 80%),
+    linear-gradient(0deg, rgb(11 41 30 / calc(0.45 * var(--hero-wash, 1))) 0%, transparent 30%);
 }
 .ph-container { position: relative; z-index: 1; }
 
@@ -81,7 +81,7 @@
 .ph h1 [data-ra], .ph-subtitle [data-ra] { color: inherit; font-style: inherit; }
 
 @media (max-width: 760px) {
-  .ph-photo::after { background: linear-gradient(180deg, rgba(11, 41, 30, 0.72) 0%, rgba(11, 41, 30, 0.88) 100%); }
+  .ph-photo::after { background: linear-gradient(180deg, rgb(11 41 30 / calc(0.72 * var(--hero-wash, 1))) 0%, rgb(11 41 30 / calc(0.88 * var(--hero-wash, 1))) 100%); }
 }
 @media (max-width: 600px) {
   .ph-actions { flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -118,8 +118,15 @@
 
 /* 1. Influence flow */
 .sp-nodes {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+  display: grid; grid-template-columns: repeat(var(--sp-count, 3), minmax(0, 1fr)); gap: 24px;
   max-width: 900px; margin: 0 auto; padding: 0; list-style: none;
+}
+/* A Media library picture in place of a drawing (Admin → Policy Research) */
+.sp-illus-image { aspect-ratio: 160 / 110; object-fit: cover; background: #edf5ef; }
+/* Optional line under an item title (admin) */
+.sp-node-desc {
+  display: block; max-width: 30ch; margin-top: -8px;
+  color: #5b6b63; font-size: 14px; font-weight: 400; line-height: 1.5;
 }
 .sp-nodes li {
   display: flex; flex-direction: column; align-items: center; gap: 14px;
@@ -146,7 +153,7 @@
 /* 2. One street: three windows standing on a shared street */
 .ss { position: relative; max-width: 1040px; margin: 0 auto; }
 .ss-windows {
-  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  position: relative; z-index: 1; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 30px; margin: 0; padding: 0; list-style: none;
 }
 .ss-window { position: relative; display: flex; flex-direction: column; gap: 12px; text-align: left; }
@@ -270,7 +277,8 @@
    a pinned vertical tracker beside them on wide screens */
 .sx-rail { position: relative; margin: 0 0 32px; }
 .sx-rail ol {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+  /* --cols: number of areas (set by the rail), at most 4 per row */
+  display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 10px;
   margin: 0; padding: 0; list-style: none;
 }
 .sx-rail a {
@@ -413,7 +421,13 @@
 .sj-section.section { padding-top: clamp(16px, 2vw, 24px); padding-bottom: clamp(20px, 2.5vw, 32px); }
 .sj-heading { max-width: 780px; margin: 0 auto 28px; text-align: center; }
 .sj-heading .section-heading, .sj-heading .section-description { margin-left: auto; margin-right: auto; }
-.sj { position: relative; max-width: 1100px; margin: 0 auto; }
+.sj { --journey-accent: var(--aprf-green); position: relative; max-width: 1100px; margin: 0 auto; overflow-x: clip; }
+.sj[data-journey-palette="green"] { --journey-accent: #16814a; }
+.sj[data-journey-palette="blue"] { --journey-accent: #28658a; }
+.sj[data-journey-palette="gold"] { --journey-accent: #a47722; }
+.sj[data-journey-palette="domain"] { --journey-accent: var(--aprf-green); }
+.sj .sj-fill, .sj .sj-dot { background-color: var(--journey-accent); }
+.sj[data-journey-motion="still"] *, .sj[data-journey-motion="still"] *::before, .sj[data-journey-motion="still"] *::after { animation: none !important; }
 .sj-line {
   position: absolute; left: calc(50% - 1.5px); top: 24px; bottom: 24px; width: 3px;
   border-radius: 3px; background: #dbe9e0;

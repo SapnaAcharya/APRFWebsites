@@ -1,151 +1,491 @@
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
+  url      = "file:./dev.db"
 }
 
-// Administrator accounts
+// SQLite has no enums or arrays. Allowed values for String "enum" fields are
+// checked in code (Zod), and list fields are stored as JSON text.
+
+// ---------------------------------------------------------------------------
+// Admin and security
+// -------------------
+
+// Administrator accounts. role: SUPER_ADMIN | EDITOR
 model Admin {
-  id           Int      @id @default(autoincrement())
+  id           Int       @id @default(autoincrement())
   name         String
-  email        String   @unique
+  email        String    @unique
   passwordHash String
-  role         String   @default("ADMIN")
-  isActive     Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  role         String    @default("EDITOR")
+  isActive     Boolean   @default(true)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  sessions  Session[]
+  auditLogs AuditLog[]
+  uploads   Media[]
 }
 
-// General institutional content
+// Server-side login sessions. The cookie holds a random token; only its
+// SHA-256 hash is stored here, so a leaked database cannot be used to log in.
+model Session {
+  id         String   @id @default(cuid())
+  tokenHash  String   @unique
+  adminId    Int
+  admin      Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  expiresAt  DateTime
+  ipAddress  String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime @default(now())
+
+  @@index([adminId])
+  @@index([expiresAt])
+}
+
+// Every login attempt, used to block password guessing.
+model LoginAttempt {
+  id        Int      @id @default(autoincrement())
+  email     String
+  ipAddress String?
+  success   Boolean
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+  @@index([ipAddress, createdAt])
+}
+
+// Who changed what and when. action: CREATE | UPDATE | DELETE | LOGIN | LOGOUT
+model AuditLog {
+  id        Int      @id @default(autoincrement())
+  adminId   Int?
+  admin     Admin?   @relation(fields: [adminId], references: [id], onDelete: SetNull)
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  ipAddress String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}
+
+// Uploaded images and documents. Files live on disk; only the path is stored.
+model Media {
+  id           Int      @id @default(autoincrement())
+  source       String   @default("UPLOAD") // UPLOAD | BUILT_IN
+  fileName     String
+  originalName String
+  path         String   @unique
+  mimeType     String
+  size         Int
+  width        Int?
+  height       Int?
+  altText      String?
+  uploadedById Int?
+  uploadedBy   Admin?   @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt    DateTime @default(now())
+
+  publicationCovers Publication[]     @relation("PublicationCover")
+  publicationFiles  Publication[]     @relation("PublicationFile")
+  eventCovers       Event[]           @relation("EventCover")
+  eventPhotos       EventPhoto[]
+  eventResources    EventResource[]
+  projectCovers     Project[]         @relation("ProjectCover")
+  projectPhotos     ProjectPhoto[]
+  projectResources  ProjectResource[]
+  researchAreas     ResearchArea[]
+  pageSeo           PageSeo[]
+}
+
+// ---------------------------------------------------------------------------
+// Site menus and search-engine details
+// ---------------------------------------------------------------------------
+
+// The header menu and the two footer link columns (Admin → Menus).
+// menu: HEADER | FOOTER_EXPLORE | FOOTER_RESOURCES. Header links may have
+// one level of sub-links (parentId). A menu with no rows falls back to the
+// menu written in code (src/content/navigation.ts), so it is never empty.
+model NavLink {
+  id        Int       @id @default(autoincrement())
+  menu      String
+  label     String
+  href      String
+  parentId  Int?
+  parent    NavLink?  @relation("NavLinkChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  children  NavLink[] @relation("NavLinkChildren")
+  sortOrder Int       @default(0)
+  isVisible Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([menu, parentId])
+}
+
+// Search-engine and sharing details of one public page, by its path
+// ("/", "/about", ...) (Admin → Search and sharing). Empty fields use the
+// page's own title and description written in code.
+model PageSeo {
+  id          Int      @id @default(autoincrement())
+  path        String   @unique
+  title       String?
+  description String?
+  imageId     Int?
+  image       Media?   @relation(fields: [imageId], references: [id], onDelete: SetNull)
+  updatedAt   DateTime @updatedAt
+
+  @@index([imageId])
+}
+
+// ---------------------------------------------------------------------------
+// Institutional content (About)
+// ---------------------------------------------------------------------------
+
+// Editable text blocks, looked up by key, e.g. "home.hero.heading".
+// Formatting markers understood by the page components:
+//   *text*  shown in the accent colour      \n  line break
+// Lists of short strings (e.g. closing statements) are stored as JSON arrays.
 model SiteContent {
   id        Int      @id @default(autoincrement())
   key       String   @unique
   title     String?
   content   String
+  createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
-// Core pillars
+// Homepage "How APRF works" steps. key matches the step icon in code.
+model HomeStep {
+  id        Int      @id @default(autoincrement())
+  key       String   @unique
+  title     String
+  sortOrder Int      @default(0)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// Core pillars, shown on the About page and the homepage tree.
+// key matches the icon and colour used by the page graphics.
+// homeTagline: the pillar's part of the homepage tree, e.g. "The roots".
+// focusPoints: JSON array of strings.
 model CorePillar {
   id          Int      @id @default(autoincrement())
+  key         String   @unique
   title       String
+  subtitle    String?
+  homeTagline String?
   description String
-  icon        String?
+  detail      String?
+  focusPoints String?
+  color       String?
   sortOrder   Int      @default(0)
   isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
-// Institutional values
+// Institutional values. commitments: JSON array of strings.
 model InstitutionalValue {
   id          Int      @id @default(autoincrement())
+  key         String   @unique
   title       String
+  subtitle    String?
   description String
+  commitments String?
+  color       String?
   sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
-// Key objectives
+// Key objectives. description = short line, detail = full text.
 model Objective {
   id          Int      @id @default(autoincrement())
+  key         String   @unique
   title       String
   description String
+  detail      String?
+  color       String?
   sortOrder   Int      @default(0)
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
-// Advisory board and team of experts
+// Advisory board and team of experts. category: ADVISORY_BOARD | EXPERT
 model TeamMember {
   id          Int      @id @default(autoincrement())
   name        String
+  slug        String   @unique
   designation String
   biography   String?
   image       String?
-  category    String   // ADVISORY_BOARD or EXPERT
+  category    String
   expertise   String?
   sortOrder   Int      @default(0)
   isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([category, isActive, sortOrder])
 }
 
-// Main research domains
+// ---------------------------------------------------------------------------
+// Research
+// ---------------------------------------------------------------------------
+
 model ResearchDomain {
-  id          Int           @id @default(autoincrement())
+  id          Int            @id @default(autoincrement())
   title       String
-  slug        String        @unique
+  slug        String         @unique
   description String
   image       String?
-  sortOrder   Int           @default(0)
-  isActive    Boolean       @default(true)
+  sortOrder   Int            @default(0)
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
   areas       ResearchArea[]
 }
 
-// Individual research areas
+// One research area of a Policy Research domain, edited in
+// Admin → Research areas. Areas are shown in sortOrder; hidden ones
+// (isActive false) are left out everywhere.
+// artKey: which of the 11 original areas this is (its hand-drawn
+//   illustrations on the domain page), or empty for an area added later,
+//   which gets a generic illustration with its icon.
+// description / summary / focus: empty means the original wording in code
+//   (src/components/policy-research/areaRegistry.ts) for an original area.
+//   summary is the short lead line (Environmental page); focus is a JSON
+//   array of focus point strings.
+// icon: a key of AREA_ICONS in areaRegistry.ts; empty means the default.
 model ResearchArea {
-  id          Int           @id @default(autoincrement())
+  id          Int            @id @default(autoincrement())
   title       String
-  slug        String        @unique
+  slug        String         @unique
   description String?
+  summary     String?
+  focus       String?
+  icon        String?
+  artKey      String?
+  imageId     Int?
+  image       Media?         @relation(fields: [imageId], references: [id], onDelete: SetNull)
   domainId    Int
   domain      ResearchDomain @relation(fields: [domainId], references: [id], onDelete: Cascade)
-  sortOrder   Int           @default(0)
-  isActive    Boolean       @default(true)
+  sortOrder   Int            @default(0)
+  isActive    Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([domainId])
+  @@index([imageId])
 }
 
-// Projects
+// ---------------------------------------------------------------------------
+// Projects, publications and events
+// ---------------------------------------------------------------------------
+
+// One project, edited in Admin → Projects.
+// status: ONGOING | COMPLETED, set by the admin (projects can be extended,
+//   so it is not worked out from the end date).
+// stage: 1–5 for an ongoing project, the step of "How we work" it has
+//   reached (stage names are the Ongoing page's wording), or empty.
+// domain / topic: the official research domain (Economic | Social |
+//   Environmental) and research area title, or empty.
+// startDate / endDate: calendar days (stored as midnight UTC).
+// partners: one name per line.
+// Shown on the website only while isPublished is true.
+// featuredRank: pinned in the homepage's Featured content (Admin → Homepage),
+//   1 = first; empty = not pinned (the newest records fill the other places).
 model Project {
-  id          Int      @id @default(autoincrement())
-  title       String
-  slug        String   @unique
-  description String
-  objectives  String?
-  image       String?
-  status      String   @default("ONGOING")
-  startDate   DateTime?
-  endDate     DateTime?
-  isPublished Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           Int               @id @default(autoincrement())
+  title        String
+  slug         String            @unique
+  summary      String?
+  description  String
+  objectives   String?
+  domain       String?
+  topic        String?
+  status       String            @default("ONGOING")
+  stage        Int?
+  partners     String?
+  startDate    DateTime?
+  endDate      DateTime?
+  coverId      Int?
+  cover        Media?            @relation("ProjectCover", fields: [coverId], references: [id], onDelete: SetNull)
+  photos       ProjectPhoto[]
+  resources    ProjectResource[]
+  isPublished  Boolean           @default(false)
+  publishedAt  DateTime?
+  featuredRank Int?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@index([isPublished, status, startDate])
+  @@index([coverId])
 }
 
-// Publications
+// Photos of a project (images from Media), in display order.
+model ProjectPhoto {
+  id        Int     @id @default(autoincrement())
+  projectId Int
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  mediaId   Int
+  media     Media   @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  sortOrder Int     @default(0)
+
+  @@unique([projectId, mediaId])
+  @@index([mediaId])
+}
+
+// Reports and other documents of a project: a PDF from Media (fileId) or
+// a link (url), with the label shown on the website.
+model ProjectResource {
+  id        Int     @id @default(autoincrement())
+  projectId Int
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  label     String
+  fileId    Int?
+  file      Media?  @relation(fields: [fileId], references: [id], onDelete: SetNull)
+  url       String?
+  sortOrder Int     @default(0)
+
+  @@index([projectId, sortOrder])
+  @@index([fileId])
+}
+
+// One publication in the library, edited in Admin → Publications.
+// category: a publication type id from src/data/publications.ts
+//   (policy-briefs, research-articles, aprf-bulletin, ...).
+// domain / topic: the official research domain (Economic | Social |
+//   Environmental) and research area title, or empty.
+// date: as precise as APRF gives it: "YYYY-MM-DD", "YYYY-MM" or "YYYY".
+// authors: one name per line, exactly as credited.
+// highlights: key points of the item, one per line (shown by the APRF Bulletin
+//   page, Highlights section); empty = none.
+// The file is an uploaded PDF (Media) or an external link (externalUrl).
+// Shown on the website only while isPublished is true.
+// featuredRank: pinned in the homepage's Featured content (Admin → Homepage),
+//   1 = first; empty = not pinned (the newest records fill the other places).
 model Publication {
-  id          Int      @id @default(autoincrement())
-  title       String
-  slug        String   @unique
-  description String
-  type        String
-  author      String?
-  coverImage  String?
-  fileUrl     String?
-  publishedAt DateTime?
-  isPublished Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id           Int       @id @default(autoincrement())
+  title        String
+  slug         String    @unique
+  category     String
+  summary      String?
+  date         String?
+  authors      String?
+  highlights   String?
+  domain       String?
+  topic        String?
+  edition      String?
+  coverId      Int?
+  cover        Media?    @relation("PublicationCover", fields: [coverId], references: [id], onDelete: SetNull)
+  fileId       Int?
+  file         Media?    @relation("PublicationFile", fields: [fileId], references: [id], onDelete: SetNull)
+  externalUrl  String?
+  isPublished  Boolean   @default(false)
+  publishedAt  DateTime?
+  featuredRank Int?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@index([isPublished, category])
+  @@index([coverId])
+  @@index([fileId])
 }
 
-// Events
+// One event, edited in Admin → Events.
+// Upcoming or past is worked out from the dates, never stored,
+// so an event cannot stay "upcoming" after it has happened.
+// Times are entered and stored as readable Nepal-local text
+// ("20 Dec 2026, 14:30").
+// startTimeSet / endTimeSet: false when only the day is known
+//   ("time to be announced"); the time part is then 00:00 Nepal time.
+// format: IN_PERSON | ONLINE | HYBRID.
+// Shown on the website only while isPublished is true.
+// featuredRank: pinned in the homepage's Featured content (Admin → Homepage),
+//   1 = first; empty = not pinned (the newest records fill the other places).
 model Event {
-  id          Int      @id @default(autoincrement())
-  title       String
-  slug        String   @unique
-  description String
-  location    String?
-  image       String?
-  eventDate   DateTime
-  status      String   @default("UPCOMING")
-  isPublished Boolean  @default(false)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id              Int             @id @default(autoincrement())
+  title           String
+  slug            String          @unique
+  summary         String?
+  description     String?
+  format          String          @default("IN_PERSON")
+  venue           String?
+  startsAt        String
+  startTimeSet    Boolean         @default(true)
+  endsAt          String?
+  endTimeSet      Boolean         @default(false)
+  registrationUrl String?
+  coverId         Int?
+  cover           Media?          @relation("EventCover", fields: [coverId], references: [id], onDelete: SetNull)
+  photos          EventPhoto[]
+  resources       EventResource[]
+  isPublished     Boolean         @default(false)
+  publishedAt     String?
+  featuredRank    Int?
+  createdAt       String
+  updatedAt       String
+
+  @@index([isPublished, startsAt])
+  @@index([coverId])
 }
 
-// Contact messages
+// Photos of an event (images from Media), in display order.
+model EventPhoto {
+  id        Int   @id @default(autoincrement())
+  eventId   Int
+  event     Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  mediaId   Int
+  media     Media @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  sortOrder Int   @default(0)
+
+  @@unique([eventId, mediaId])
+  @@index([mediaId])
+}
+
+// Slides, reports and other material from an event: a PDF from Media
+// (fileId) or a link (url), with the label shown on the website.
+model EventResource {
+  id        Int     @id @default(autoincrement())
+  eventId   Int
+  event     Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  label     String
+  fileId    Int?
+  file      Media?  @relation(fields: [fileId], references: [id], onDelete: SetNull)
+  url       String?
+  sortOrder Int     @default(0)
+
+  @@index([eventId, sortOrder])
+  @@index([fileId])
+}
+
+// ---------------------------------------------------------------------------
+// Contact
+// ---------------------------------------------------------------------------
+
+// status: NEW | READ | ARCHIVED
 model ContactMessage {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String
-  subject   String
-  message   String
-  status    String   @default("PENDING")
-  createdAt DateTime @default(now())
+  id          Int       @id @default(autoincrement())
+  name        String
+  email       String
+  subject     String
+  inquiryType String?
+  message     String
+  status      String    @default("NEW")
+  ipAddress   String?
+  readAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([status, createdAt])
+  @@index([ipAddress, createdAt])
 }

@@ -1,4 +1,7 @@
 import ResearchJourney from "./ResearchJourney";
+import { withGreen } from "@/lib/content/accent";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
+import type { ResearchJourneyVisual } from "@/lib/content/research-visual-settings";
 
 /*
  * Research in Action: the page's illustrative five-stage research journey,
@@ -8,34 +11,23 @@ import ResearchJourney from "./ResearchJourney";
  * Styles: .economic-approach / -heading in globals.css, .rj-* in
  * src/app/policy-research/economic/economic-story.css.
  */
-export default function EconomicPolicyApproach() {
+export default function EconomicPolicyApproach({ text, identifyIllustration, visuals }: { text: PolicyResearchText["economic"]["approach"]; identifyIllustration?: string; visuals: ResearchJourneyVisual }) {
   return (
     <section className="economic-approach section" id="economic-approach">
       <div className="container">
         <div className="economic-approach-heading">
-          <span className="section-label">RESEARCH IN ACTION</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            From Economic Questions to
-            <span className="green-text"> Policy Insights</span>
-          </h2>
+          <h2 className="section-heading">{withGreen(text.heading)}</h2>
 
-          <p className="section-description">
-            Explore an illustrative research journey showing how
-            economic policy questions can be examined through
-            evidence, analysis and informed policy perspectives.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
-        <ResearchJourney />
+        <ResearchJourney text={text} identifyIllustration={identifyIllustration} visuals={visuals} />
 
         <div className="economic-approach-note">
-          <span>NOTE</span>
-          <p>
-            The stages shown offer one way to think about policy research;
-            the methods used depend on the research question and available
-            evidence.
-          </p>
+          <span>{text.noteLabel}</span>
+          <p>{text.note}</p>
         </div>
       </div>
     </section>

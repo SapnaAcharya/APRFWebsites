@@ -119,7 +119,7 @@
   gap: 13px;
   margin-top: 75px;
   color: rgba(255, 255, 255, 0.75);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 2px;
 }
@@ -151,7 +151,7 @@
   .publications-hero-caption {
     margin-top: 55px;
     gap: 8px;
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .publications-caption-line {
@@ -179,7 +179,7 @@
 
 .publications-intro-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 75px;
   align-items: start;
 }
@@ -213,6 +213,7 @@
 
 .publications-intro-description p {
   margin: 0 0 18px;
+  overflow-wrap: anywhere;
   color: var(--aprf-muted);
   font-size: 14px;
   line-height: 1.95;
@@ -264,7 +265,7 @@
   }
 
   .publications-intro-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 25px;
   }
 

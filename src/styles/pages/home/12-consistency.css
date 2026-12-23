@@ -33,7 +33,7 @@
 /* 4. Align every section to the same content column as the logo/hero
       (Pillars and Vision & Mission were stretching to the screen edge) */
 .home-page .ps-grid,
-.home-page .vm-grid {
+.home-page .vm-layout {
   width: min(1180px, calc(100% - 48px));
   margin-inline: auto;
 }

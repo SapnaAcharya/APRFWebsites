@@ -1,16 +1,19 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, FileText } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function PolicyBriefsHero() {
+export default function PolicyBriefsHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="policy-briefs-hero">
-      <PublicationsBreadcrumb current="Policy Briefs" />
-      <HeroPhoto name="policy" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="policy-briefs" fallback="policy" />
 
       <div className="policy-briefs-hero-overlay" />
 
@@ -23,27 +26,21 @@ export default function PolicyBriefsHero() {
         >
           <span className="policy-briefs-eyebrow">
             <FileText size={15} />
-            APRF KNOWLEDGE RESOURCES
+            {text.label}
           </span>
 
-          <h1>
-            Policy Briefs for
-            <span> Informed Decisions.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Concise research insights and policy perspectives designed to
-            support informed discussion and decision-making.
-          </p>
+          <p>{text.description}</p>
 
           <div className="policy-briefs-hero-actions">
             <a href="#policy-brief-library" className="primary-button">
-              Explore Policy Briefs
+{text.primaryAction}
               <ArrowDown size={17} />
             </a>
 
             <Link href="/contact" className="policy-briefs-secondary-link">
-              Contact APRF
+{text.secondaryAction}
               <ArrowUpRight size={17} />
             </Link>
           </div>
@@ -55,17 +52,19 @@ export default function PolicyBriefsHero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <span>RESEARCH</span>
-          <span className="policy-briefs-note-line" />
-          <span>INSIGHT</span>
-          <span className="policy-briefs-note-line" />
-          <span>POLICY</span>
+          {(text.side ?? []).map((word, i) => (
+            <Fragment key={i}>
+              {i > 0 && <span className="policy-briefs-note-line" />}
+              <span>{word}</span>
+            </Fragment>
+          ))}
         </motion.div>
       </div>
 
       <div className="policy-briefs-hero-bottom">
-        <span>APEX POLICY RESEARCH FOUNDATION</span>
-        <span>KNOWLEDGE FOR BETTER POLICY</span>
+        {text.bottom.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
       </div>
     </section>
   );

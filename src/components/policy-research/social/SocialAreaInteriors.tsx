@@ -7,6 +7,7 @@
  * Parts with an sx-* class move gently once the area has scrolled into view
  * (styles in src/app/policy-research/social/social-story.css).
  */
+import { AREA_ICONS, type AreaIconKey } from "../areaRegistry";
 const C = {
   wall: "#edf5ef",
   pale: "#cfe5d6",
@@ -156,9 +157,31 @@ function TapAndToilets() {
   );
 }
 
+/* An area added in the admin: a community room with its icon on a notice board */
+function CommunityRoom({ icon }: { icon: AreaIconKey }) {
+  const Icon = AREA_ICONS[icon];
+  return (
+    <Room>
+      <rect x="20" y="30" width="60" height="56" rx="4" fill={C.white} stroke={C.dark} strokeWidth="3" />
+      <path d="M50 30 V86 M20 58 H80" stroke={C.dark} strokeWidth="2.5" />
+      <rect x="120" y="34" width="120" height="96" rx="8" fill={C.white} stroke={C.dark} strokeWidth="3" />
+      <Icon x={152} y={54} width={56} height={56} color={C.green} strokeWidth={1.7} />
+      {[86, 274].map((x, i) => (
+        <g key={x}>
+          <circle cx={x} cy="128" r="10" fill={C.dark} />
+          <rect x={x - 13} y="140" width="26" height="30" rx="9" fill={i ? C.green : C.sun} />
+          <path d={`M${x - 6} 170 V180 M${x + 6} 170 V180`} stroke={C.dark} strokeWidth="5" strokeLinecap="round" />
+        </g>
+      ))}
+      <rect x="296" y="150" width="46" height="30" rx="4" fill={C.mint} />
+    </Room>
+  );
+}
+
 const INTERIORS = [Classroom, ClinicRoom, TapAndToilets];
 
-export default function SocialAreaInterior({ index }: { index: number }) {
-  const Interior = INTERIORS[index];
-  return Interior ? <Interior /> : null;
+/** The original area's own interior (index), or a generic room with its icon. */
+export default function SocialAreaInterior({ index, icon }: { index: number | null; icon: AreaIconKey }) {
+  const Interior = index === null ? undefined : INTERIORS[index];
+  return Interior ? <Interior /> : <CommunityRoom icon={icon} />;
 }

@@ -19,7 +19,7 @@
   background:
     radial-gradient(circle at 78% 50%, rgba(17, 155, 80, .22), transparent 55%),
     linear-gradient(rgba(11, 41, 30, .92), rgba(11, 41, 30, .96)),
-    url("/images/hero/hero.webp") center / cover no-repeat;
+    var(--ps-bg, url("/images/hero/hero.webp")) center / cover no-repeat;
 }
 
 .ps-grid {

@@ -53,14 +53,6 @@
   .home-page .pt-panels { min-height: 140px; }
 }
 
-/* Vision & Mission: heading on top, statements + mountain below */
-.home-page .vm-sticky { flex-direction: column; justify-content: center; }
-.home-page .vm-head { margin-bottom: 20px; }
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .home-page .vm-climb { --pin-h: min(100vh, 800px); }
-}
-.home-page .vm-mobile .home-head { margin-bottom: 28px; }
-
 /* Collaborate: heading and intro centred, the picker card centred below */
 .home-page .cn-grid {
   grid-template-columns: minmax(0, 1fr);
@@ -89,6 +81,10 @@
 .home-page .cn-statement { display: inline-block; margin: 0 .12em; }
 .home-page .cn-statement + .cn-statement::before { content: none; }
 .home-page .cn-text.home-head .cn-statements { max-width: 820px; }
+
+@media (max-width: 600px) {
+  .home-page .cn-statements { font-size: clamp(28px, 8vw, 40px); }
+}
 
 /* Wider heading block so one-line headings stay on one line */
 .home-page .home-head,

@@ -2,8 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { ArrowDown, CircleHelp, Lightbulb } from "lucide-react";
+import Image from "next/image";
 import { researchStages } from "./researchStages";
 import ResearchStageScene from "./ResearchStageScenes";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
+import type { ResearchJourneyVisual } from "@/lib/content/research-visual-settings";
 
 /*
  * Research in Action as one connected path, from "Economic questions" to
@@ -18,13 +21,13 @@ import ResearchStageScene from "./ResearchStageScenes";
  * "reduce motion"; hiding-before-reveal starts only once the effect runs
  * (.is-anim). Data: researchStages.ts. Styles: .rj-* in economic-story.css.
  */
-export default function ResearchJourney() {
+export default function ResearchJourney({ text, identifyIllustration, visuals }: { text: PolicyResearchText["economic"]["approach"]; identifyIllustration?: string; visuals: ResearchJourneyVisual }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root || visuals.motion === "still" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     const update = () => {
@@ -61,27 +64,29 @@ export default function ResearchJourney() {
       io.disconnect();
       root.classList.remove("is-anim");
     };
-  }, []);
+  }, [visuals.motion]);
 
   return (
-    <div ref={rootRef} className="rj">
-      <span className="rj-line" aria-hidden="true">
+    <div ref={rootRef} className="rj" data-journey-motion={visuals.motion} data-journey-palette={visuals.palette}>
+      {visuals.showLine && <span className="rj-line" aria-hidden="true">
         <span ref={fillRef} className="rj-fill" />
-      </span>
+      </span>}
 
       <p className="rj-end">
         <span className="rj-end-icon" aria-hidden="true"><CircleHelp size={22} /></span>
-        Economic questions
+        {text.start}
       </p>
 
       <ol className="rj-stages">
-        {researchStages.map((stage, i) => {
-          const Icon = stage.icon;
+        {visuals.order.filter((n) => !visuals.hidden.includes(n)).map((stageIndex, orderIndex) => {
+          const data = researchStages[stageIndex];
+          const Icon = data.icon;
+          const stage = { ...data, ...text.stages[stageIndex], number: String(orderIndex + 1).padStart(2, "0") };
           return (
             <li
               key={stage.number}
               id={`economic-stage-${stage.number}`}
-              className={`rj-stage ${i % 2 ? "is-flip" : ""}`}
+              className={`rj-stage ${orderIndex % 2 ? "is-flip" : ""}`}
             >
               <span className="rj-dot" aria-hidden="true">
                 <Icon size={22} strokeWidth={1.8} />
@@ -89,27 +94,31 @@ export default function ResearchJourney() {
 
               <article className="rj-card" aria-labelledby={`economic-stage-${stage.number}-title`}>
                 <span className="rj-num">
-                  Research stage {stage.number}
+                  {text.stageLabel} {stage.number}
                   <small>{stage.subtitle}</small>
                 </span>
                 <h3 id={`economic-stage-${stage.number}-title`}>{stage.title}</h3>
                 <p>{stage.description}</p>
-                <h4>Key considerations</h4>
+                <h4>{text.listTitle}</h4>
                 <ul>
-                  {stage.activities.map((activity) => (
-                    <li key={activity}>{activity}</li>
+                  {stage.activities.map((activity, k) => (
+                    <li key={k}>{activity}</li>
                   ))}
                 </ul>
               </article>
 
-              <div className="rj-art">
-                <ResearchStageScene index={i} />
-              </div>
+              {visuals.showScenes && <div className="rj-art">
+                {visuals.images[String(stageIndex)]?.image ? <Image src={visuals.images[String(stageIndex)].image!} alt="" aria-hidden="true" width={320} height={190} className="rj-scene" /> : stageIndex === 0 && identifyIllustration ? (
+                  <Image src={identifyIllustration} alt="" aria-hidden="true" width={320} height={190} className="rj-scene" />
+                ) : (
+                  <ResearchStageScene index={stageIndex} />
+                )}
+              </div>}
 
               <p className="rj-handoff">
                 <ArrowDown size={16} aria-hidden="true" />
                 <span>
-                  <small>Expected contribution</small>
+                  <small>{text.outcomeLabel}</small>
                   {stage.outcome}
                 </span>
               </p>
@@ -120,7 +129,7 @@ export default function ResearchJourney() {
 
       <p className="rj-end is-finish">
         <span className="rj-end-icon" aria-hidden="true"><Lightbulb size={22} /></span>
-        Policy insights
+        {text.finish}
       </p>
     </div>
   );

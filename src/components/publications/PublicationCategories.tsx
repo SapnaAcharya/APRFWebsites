@@ -6,6 +6,8 @@ import { ArrowUpRight } from "lucide-react";
 import { EASE } from "@/components/motion/tokens";
 import TypeCover from "./graphics/TypeCover";
 import { families, typesInFamily } from "./graphics/publicationTypes";
+import { renderAccent } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
 /*
  * Publication categories, grouped by family. Each card shows a drawing of
@@ -13,7 +15,7 @@ import { families, typesInFamily } from "./graphics/publicationTypes";
  * site's existing wording; family names are pending APRF approval.
  * Styles: .pc-* in src/styles/pages/publications/graphics.css.
  */
-export default function PublicationCategories() {
+export default function PublicationCategories({ text }: { text: PublicationsText["overview"]["categories"] }) {
   const reduce = useReducedMotion();
 
   return (
@@ -26,16 +28,11 @@ export default function PublicationCategories() {
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">EXPLORE THE LIBRARY</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2>
-            Our Publication <span>Categories</span>
-          </h2>
+          <h2>{renderAccent(text.heading, (s, k) => <span key={k}>{s}</span>)}</h2>
 
-          <p>
-            Explore different forms of research and knowledge
-            through the publication categories of APRF.
-          </p>
+          <p>{text.description}</p>
         </motion.div>
 
         <div className="pc-families">
@@ -43,7 +40,7 @@ export default function PublicationCategories() {
             <div key={family.id} className={`pc-family fam-${family.id}`}>
               <h3 className="pc-family-name">
                 <span aria-hidden="true" />
-                {family.name}
+                {text.families[family.id] ?? family.name}
               </h3>
 
               <div className="pc-grid">
@@ -63,12 +60,12 @@ export default function PublicationCategories() {
                     <div className="pc-card-body">
                       <h4>
                         <Link href={type.href} className="pc-card-link">
-                          {type.title}
+                          {text.types[type.slug]?.title ?? type.title}
                         </Link>
                       </h4>
-                      <p>{type.description}</p>
+                      <p>{text.types[type.slug]?.description ?? type.description}</p>
                       <span className="pc-card-more" aria-hidden="true">
-                        Explore Category
+                        {text.cardAction}
                         <ArrowUpRight size={16} />
                       </span>
                     </div>

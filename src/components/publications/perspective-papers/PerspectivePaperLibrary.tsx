@@ -1,7 +1,9 @@
 import { BookOpen } from "lucide-react";
 import PublicationListing from "@/components/publications/PublicationListing";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-export default function PerspectivePaperLibrary() {
+export default function PerspectivePaperLibrary({ text }: { text: PublicationsText["perspectivePapers"]["library"] }) {
   return (
     <section
       className="section perspective-library"
@@ -10,45 +12,35 @@ export default function PerspectivePaperLibrary() {
       <div className="container">
         <div className="perspective-library-heading">
           <div>
-            <span className="section-label">
-              PERSPECTIVE PAPER COLLECTION
-            </span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Explore the{" "}
-              <span className="green-text">Paper Library</span>
-            </h2>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
           </div>
 
-          <p className="section-description">
-            Discover analytical perspectives and publications
-            addressing important policy and development questions.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <PublicationListing
           categories="perspective-papers"
-          searchLabel="Search papers, topics or authors"
+          searchLabel={text.searchLabel}
         >
           <div className="perspective-library-empty">
             <div className="perspective-empty-icon">
               <BookOpen size={30} />
             </div>
 
-            <span>PUBLICATION COLLECTION</span>
+            <span>{text.emptyLabel}</span>
 
-            <h3>Perspective Papers Coming Soon</h3>
+            <h3>{text.emptyTitle}</h3>
 
-            <p>
-              APRF perspective papers will be featured here as
-              verified publications become available.
-            </p>
+            <p>{text.emptyText}</p>
           </div>
         </PublicationListing>
 
         <div className="perspective-library-bottom">
-          <span>APRF PUBLICATIONS</span>
-          <span>Economic · Social · Environmental</span>
+          {text.footer.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </div>
       </div>
     </section>

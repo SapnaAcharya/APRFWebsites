@@ -10,12 +10,14 @@ import {
 } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function PerspectivePapersHero() {
+export default function PerspectivePapersHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="perspective-hero">
-      <PublicationsBreadcrumb current="Perspective Papers" />
-      <HeroPhoto name="perspectives" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="perspective-papers" fallback="perspectives" />
 
       <div className="perspective-hero-overlay" />
 
@@ -28,28 +30,19 @@ export default function PerspectivePapersHero() {
         >
           <span className="perspective-hero-label">
             <BookOpenText size={17} />
-            PERSPECTIVE PAPERS
+            {text.label}
           </span>
 
-          <h1>
-            Exploring Ideas.
-            {" "}
-            <br />
-            <span>Understanding Perspectives.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Examining important policy questions through
-            analytical perspectives, critical thinking, and
-            broader development considerations.
-          </p>
+          <p>{text.description}</p>
 
           <div className="perspective-hero-actions">
             <Link
               href="#perspective-library"
               className="perspective-primary-btn"
             >
-              Explore Papers
+{text.primaryAction}
               <ArrowUpRight size={18} />
             </Link>
 
@@ -57,16 +50,16 @@ export default function PerspectivePapersHero() {
               href="#perspective-introduction"
               className="perspective-secondary-btn"
             >
-              Discover More
+{text.secondaryAction}
               <ArrowDown size={17} />
             </Link>
           </div>
         </motion.div>
 
         <div className="perspective-hero-bottom">
-          <span>ANALYSIS</span>
-          <span>POLICY THINKING</span>
-          <span>DEVELOPMENT PERSPECTIVES</span>
+          {text.bottom.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </div>
       </div>
     </section>

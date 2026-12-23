@@ -25,7 +25,7 @@ export default function SectionHeading({
   id,
 }: {
   label?: string;
-  title: string;
+  title: ReactNode;
   /** Words after the title, shown in brand green. */
   accent?: string;
   intro?: ReactNode;

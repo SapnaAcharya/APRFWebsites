@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { STORY } from "./story";
+import { STORY as STEP_IDS, useStory } from "./story";
 
 /*
  * Sticky map of the About story: Pillars → Values → Objectives → Mission
@@ -11,6 +11,7 @@ import { STORY } from "./story";
  * Styles: .sp-* in src/app/about/about-story.css.
  */
 export default function StoryProgress() {
+  const STORY = useStory();
   const [current, setCurrent] = useState(-1);
 
   useEffect(() => {
@@ -19,7 +20,7 @@ export default function StoryProgress() {
       raf = 0;
       const line = window.innerHeight * 0.4;
       let idx = -1;
-      STORY.forEach((s, i) => {
+      STEP_IDS.forEach((s, i) => {
         const el = document.getElementById(s.id);
         if (el && el.getBoundingClientRect().top < line) idx = i;
       });

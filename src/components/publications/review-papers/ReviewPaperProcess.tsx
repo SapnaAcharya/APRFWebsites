@@ -10,6 +10,7 @@ import {
   FileText,
 } from "lucide-react";
 import { useScrollStep } from "@/components/publications/graphics/useScrollStep";
+import type { PublicationsText } from "@/content/pages/publications";
 
 /*
  * The review process as a funnel: many sources go in at the top, are
@@ -19,65 +20,25 @@ import { useScrollStep } from "@/components/publications/graphics/useScrollStep"
  * Styles: .rp-* in src/styles/pages/publications/graphics.css.
  */
 
-const stages = [
-  {
-    number: "01",
-    title: "Define the Research Question",
-    description:
-      "Establish the topic, scope, and central question that the review aims to explore.",
-    icon: Search,
-  },
-  {
-    number: "02",
-    title: "Explore Existing Literature",
-    description:
-      "Identify relevant publications, studies, reports, and other available sources.",
-    icon: BookOpen,
-  },
-  {
-    number: "03",
-    title: "Compare Research Findings",
-    description:
-      "Examine similarities, differences, and relationships across the selected sources.",
-    icon: GitCompareArrows,
-  },
-  {
-    number: "04",
-    title: "Synthesize Key Insights",
-    description:
-      "Organize the findings into themes and develop an overall understanding.",
-    icon: Lightbulb,
-  },
-  {
-    number: "05",
-    title: "Present Conclusions",
-    description:
-      "Communicate the overall insights, limitations, and possible areas for further research.",
-    icon: FileCheck,
-  },
-];
+/* One icon per stage, in order (wording: text.stages) */
+const STAGE_ICONS = [Search, BookOpen, GitCompareArrows, Lightbulb, FileCheck];
 
 /* Funnel band widths (percent of the funnel column), top edge of each band */
 const widths = [100, 84, 68, 52, 38, 28];
 
-export default function ReviewPaperProcess() {
+export default function ReviewPaperProcess({ text }: { text: PublicationsText["reviewPapers"]["process"] }) {
   const ref = useRef<HTMLDivElement>(null);
-  const { step } = useScrollStep(ref, stages.length);
+  const { step } = useScrollStep(ref, text.stages.length);
 
   return (
     <section className="review-process section">
       <div className="container">
         <div className="review-process-heading">
-          <span className="section-label">UNDERSTANDING THE PROCESS</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            From Existing Literature to Meaningful Insights.
-          </h2>
+          <h2 className="section-heading">{text.heading}</h2>
 
-          <p className="section-description">
-            Explore an illustrative sequence showing how existing research
-            may be examined and brought together in a review paper.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <div className="rp-funnel fam-research" ref={ref}>
@@ -89,16 +50,17 @@ export default function ReviewPaperProcess() {
           </div>
 
           <ol className="rp-stages">
-            {stages.map((stage, index) => {
-              const Icon = stage.icon;
+            {text.stages.map((stage, index) => {
+              const Icon = STAGE_ICONS[index % STAGE_ICONS.length];
+              const number = String(index + 1).padStart(2, "0");
               const state =
                 index < step ? " is-reached" : index === step ? " is-current" : "";
-              const top = widths[index];
-              const bottom = widths[index + 1];
+              const top = widths[Math.min(index, widths.length - 2)];
+              const bottom = widths[Math.min(index + 1, widths.length - 1)];
               const inset = (w: number) => `${(100 - w) / 2}%`;
 
               return (
-                <li key={stage.number} className={`rp-stage${state}`}>
+                <li key={index} className={`rp-stage${state}`}>
                   <div className="rp-band-wrap" aria-hidden="true">
                     <div
                       className="rp-band"
@@ -111,7 +73,7 @@ export default function ReviewPaperProcess() {
                   </div>
 
                   <div className="rp-text">
-                    <span className="rp-num">{stage.number}</span>
+                    <span className="rp-num">{number}</span>
                     <div>
                       <h3>{stage.title}</h3>
                       <p>{stage.description}</p>
@@ -128,14 +90,11 @@ export default function ReviewPaperProcess() {
             <span className="rp-output-doc" aria-hidden="true">
               <FileCheck size={24} strokeWidth={1.6} />
             </span>
-            <span className="rp-output-label">Review paper</span>
+            <span className="rp-output-label">{text.outputLabel}</span>
           </div>
         </div>
 
-        <p className="review-editorial-note">
-          Illustrative explanation only. Actual review methods and paper
-          structures depend on the research question and selected approach.
-        </p>
+        <p className="review-editorial-note">{text.note}</p>
       </div>
     </section>
   );

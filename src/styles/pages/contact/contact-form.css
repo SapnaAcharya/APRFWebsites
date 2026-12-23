@@ -259,3 +259,26 @@
     width: 100%;
   }
 }
+
+/* Honeypot field for spam bots: kept off-screen, never shown to people. */
+.contact-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-form-error {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #fef3f2;
+  color: #b42318;
+  font-size: 14px;
+}
+
+.contact-submit-button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}

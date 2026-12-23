@@ -4,6 +4,9 @@ import { useEffect, useRef } from "react";
 import { CircleHelp, Lightbulb } from "lucide-react";
 import { environmentalResearchStages } from "./environmentalResearchStages";
 import EnvironmentalStageScene from "./EnvironmentalStageScenes";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
+import type { ResearchJourneyVisual } from "@/lib/content/research-visual-settings";
+import Image from "next/image";
 
 /*
  * Our Research Journey as one connected path, from "Environmental
@@ -19,13 +22,13 @@ import EnvironmentalStageScene from "./EnvironmentalStageScenes";
  * (.is-anim). Data: environmentalResearchStages.ts.
  * Styles: .ej-* in src/app/policy-research/environmental/environmental-story.css.
  */
-export default function EnvironmentalResearchJourney() {
+export default function EnvironmentalResearchJourney({ text, visuals }: { text: PolicyResearchText["environmental"]["approach"]; visuals: ResearchJourneyVisual }) {
   const rootRef = useRef<HTMLDivElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const root = rootRef.current;
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!root || visuals.motion === "still" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let frame = 0;
     const update = () => {
@@ -62,49 +65,50 @@ export default function EnvironmentalResearchJourney() {
       io.disconnect();
       root.classList.remove("is-anim");
     };
-  }, []);
+  }, [visuals.motion]);
 
   return (
-    <div ref={rootRef} className="ej">
-      <span className="ej-line" aria-hidden="true">
+    <div ref={rootRef} className="ej" data-journey-motion={visuals.motion} data-journey-palette={visuals.palette}>
+      {visuals.showLine && <span className="ej-line" aria-hidden="true">
         <span ref={fillRef} className="ej-fill" />
-      </span>
+      </span>}
 
       <p className="ej-end">
         <span className="ej-end-icon" aria-hidden="true">
           <CircleHelp size={22} />
         </span>
-        Environmental challenges
+        {text.start}
       </p>
 
       <ol className="ej-stages">
-        {environmentalResearchStages.map((stage, i) => {
-          const Icon = stage.icon;
-          const id = `environmental-stage-${stage.number}`;
+        {visuals.order.filter((n) => !visuals.hidden.includes(n)).map((stageIndex, orderIndex) => {
+          const data = environmentalResearchStages[stageIndex];
+          const Icon = data.icon;
+          const stage = { ...data, ...text.stages[stageIndex] };
+          const number = String(orderIndex + 1).padStart(2, "0");
+          const id = `environmental-stage-${number}`;
           return (
-            <li key={stage.number} id={id} className={`ej-stage${i % 2 ? " is-flip" : ""}`}>
+            <li key={stageIndex} id={id} className={`ej-stage${orderIndex % 2 ? " is-flip" : ""}`}>
               <span className="ej-dot" aria-hidden="true">
                 <Icon size={22} strokeWidth={1.8} />
               </span>
 
               <article className="ej-card" aria-labelledby={`${id}-title`}>
                 <span className="ej-num">
-                  Research stage {stage.number}
+                  {text.stageLabel} {number}
                   <small>{stage.subtitle}</small>
                 </span>
                 <h3 id={`${id}-title`}>{stage.title}</h3>
                 <p>{stage.description}</p>
-                <h4>Key activities</h4>
+                <h4>{text.listTitle}</h4>
                 <ul>
-                  {stage.activities.map((activity) => (
-                    <li key={activity}>{activity}</li>
+                  {stage.activities.map((activity, k) => (
+                    <li key={k}>{activity}</li>
                   ))}
                 </ul>
               </article>
 
-              <div className="ej-art">
-                <EnvironmentalStageScene index={i} />
-              </div>
+              {visuals.showScenes && <div className="ej-art">{visuals.images[String(stageIndex)]?.image ? <Image src={visuals.images[String(stageIndex)].image!} alt="" aria-hidden="true" width={320} height={190} /> : <EnvironmentalStageScene index={stageIndex} />}</div>}
             </li>
           );
         })}
@@ -114,7 +118,7 @@ export default function EnvironmentalResearchJourney() {
         <span className="ej-end-icon" aria-hidden="true">
           <Lightbulb size={22} />
         </span>
-        Informed policy perspectives
+        {text.finish}
       </p>
     </div>
   );

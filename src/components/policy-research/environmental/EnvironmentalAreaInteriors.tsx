@@ -8,6 +8,7 @@
  * Parts with an ex-* class move gently once the area has scrolled into view
  * (styles in src/app/policy-research/environmental/environmental-story.css).
  */
+import { AREA_ICONS, type AreaIconKey } from "../areaRegistry";
 const C = {
   sky: "#edf5ef",
   pale: "#cfe5d6",
@@ -178,9 +179,30 @@ function SortingFacility() {
   );
 }
 
+/* An area added in the admin: an open landscape with its icon on a signboard */
+function OpenLandscape({ icon }: { icon: AreaIconKey }) {
+  const Icon = AREA_ICONS[icon];
+  return (
+    <Frame>
+      <path d="M0 180 L70 110 L130 160 L200 96 L280 168 L360 120 V180 Z" fill={C.mint} opacity="0.55" />
+      <circle cx="300" cy="44" r="16" fill={C.sun} />
+      <rect x="150" y="70" width="96" height="72" rx="8" fill={C.white} stroke={C.dark} strokeWidth="3" />
+      <rect x="194" y="142" width="8" height="38" fill={C.dark} />
+      <Icon x={174} y={82} width={48} height={48} color={C.green} strokeWidth={1.7} />
+      {[48, 92, 304].map((x) => (
+        <g key={x}>
+          <rect x={x - 2} y="150" width="4" height="30" fill={C.dark} />
+          <circle cx={x} cy="142" r="13" fill={C.green} />
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
 const INTERIORS = [ClimateField, SolarWorkshop, SortingFacility];
 
-export default function EnvironmentalAreaInterior({ index }: { index: number }) {
-  const Interior = INTERIORS[index];
-  return Interior ? <Interior /> : null;
+/** The original area's own close-up (index), or a generic landscape with its icon. */
+export default function EnvironmentalAreaInterior({ index, icon }: { index: number | null; icon: AreaIconKey }) {
+  const Interior = index === null ? undefined : INTERIORS[index];
+  return Interior ? <Interior /> : <OpenLandscape icon={icon} />;
 }

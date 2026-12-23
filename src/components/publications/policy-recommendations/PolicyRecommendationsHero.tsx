@@ -9,12 +9,14 @@ import {
 } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function PolicyRecommendationsHero() {
+export default function PolicyRecommendationsHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="policy-rec-hero">
-      <PublicationsBreadcrumb current="Policy Recommendations" />
-      <HeroPhoto name="policy" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="policy-recommendations" fallback="policy" />
 
       <div className="policy-rec-hero-overlay" />
 
@@ -27,29 +29,19 @@ export default function PolicyRecommendationsHero() {
         >
           <div className="policy-rec-eyebrow">
             <Lightbulb size={16} />
-            <span>APRF POLICY RECOMMENDATIONS</span>
+            <span>{text.label}</span>
           </div>
 
-          <h1>
-            From Research to{" "}
-            <span>Recommendations.</span>
-            {" "}
-            <br />
-            From Ideas to Action.
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p className="policy-rec-hero-description">
-            Exploring evidence-based policy perspectives and
-            practical recommendations for addressing economic,
-            social, and environmental development challenges.
-          </p>
+          <p className="policy-rec-hero-description">{text.description}</p>
 
           <div className="policy-rec-hero-actions">
             <a
               href="#recommendation-domains"
               className="primary-button"
             >
-              Explore Policy Domains
+{text.primaryAction}
               <ArrowUpRight size={17} />
             </a>
 
@@ -57,7 +49,7 @@ export default function PolicyRecommendationsHero() {
               href="#recommendation-domains"
               className="policy-rec-secondary-link"
             >
-              View Policy Domains
+{text.secondaryAction}
               <ArrowDown size={16} />
             </a>
           </div>
@@ -65,9 +57,9 @@ export default function PolicyRecommendationsHero() {
       </div>
 
       <div className="policy-rec-hero-bottom">
-        <span>RESEARCH EVIDENCE</span>
-        <span>POLICY PERSPECTIVES</span>
-        <span>INFORMED ACTION</span>
+        {text.bottom.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
       </div>
     </section>
   );

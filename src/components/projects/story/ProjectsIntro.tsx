@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { Target } from "lucide-react";
 import ReadAlong from "@/components/motion/ReadAlong";
 import { projectPages, type ProjectPageKey } from "./projectPages";
+import { applyText } from "@/lib/content/page-text";
+import type { ContentMap } from "@/lib/content/text";
 
 /*
  * Projects page intro (Ongoing and Completed): same layout as
@@ -22,8 +24,9 @@ const progress = (el: HTMLElement | null) => {
   return Math.min(1, Math.max(0, (vh * 0.85 - el.getBoundingClientRect().top) / (vh * 0.5)));
 };
 
-export default function ProjectsIntro({ page }: { page: ProjectPageKey }) {
-  const { intro } = projectPages[page];
+/* `saved`: wording edits from Admin → Page wording → Projects (SiteContent "page.projects.*"). */
+export default function ProjectsIntro({ page, saved }: { page: ProjectPageKey; saved: ContentMap }) {
+  const { intro } = applyText(projectPages[page], saved, `page.projects.${page}`);
   const ref = useRef<HTMLDivElement>(null);
   const [anim, setAnim] = useState(false);
   const [lit, setLit] = useState(4); // 0-3 strands lit, 4 = goal lit too

@@ -12,83 +12,31 @@ import {
   BookOpen,
   Handshake,
   ArrowUpRight,
+  type LucideIcon,
 } from "lucide-react";
+import type { AboutObjective } from "@/lib/content/about";
+import { renderAccent } from "@/lib/content/accent";
+import { textGetter, type ContentMap } from "@/lib/content/text";
+import type { AboutText } from "@/content/pages/about";
 
-export const objectives = [
-  {
-    id: "policy-research",
-    number: "01",
-    title: "Policy Research",
-    description: "In-depth research for better policies.",
-    detail:
-      "Conducting comprehensive and innovative research projects to analyze existing policies, identify structural gaps, and recommend solutions to influence economic, social, and environmental policy decisions. The foundation also facilitates policy formulation through stakeholder engagement and actionable implementation strategies.",
-    Icon: FileSearch,
-    color: "blue",
-  },
-  {
-    id: "market-research",
-    number: "02",
-    title: "Market Research",
-    description: "Understanding markets for informed decisions.",
-    detail:
-      "Delivering valuable market insight to businesses and organizations by analyzing market trends, consumer behavior, and competitive dynamics to assist in strategic operational decision-making.",
-    Icon: TrendingUp,
-    color: "purple",
-  },
-  {
-    id: "consulting-services",
-    number: "03",
-    title: "Consulting Services",
-    description: "Expert guidance for policy and development.",
-    detail:
-      "Offering specialist consulting to government and non-government agencies. This encompasses preparing long/short term plan and policy, conducting quality research, reviewing organizational documentation, executing monitoring and evaluation systems and designing execution roadmaps/guidelines.",
-    Icon: BriefcaseBusiness,
-    color: "rose",
-  },
-  {
-    id: "capacity-development",
-    number: "04",
-    title: "Capacity Development",
-    description: "Empowering people with knowledge and skills.",
-    detail:
-      "Designing and hosting training programs to upgrade the knowledge and skills of individuals and organizations in thematic areas related to policy research; specifically targeting economic, environmental and social policy dynamics.",
-    Icon: GraduationCap,
-    color: "green",
-  },
-  {
-    id: "policy-discourse",
-    number: "05",
-    title: "Policy Discourse",
-    description: "Facilitating meaningful dialogue and debate.",
-    detail:
-      "Organizing collaborative forums including conferences, seminars, workshops and round-table discussions to unite policymakers, domain experts and public stakeholders to actively debate and resolve critical policy issues.",
-    Icon: MessagesSquare,
-    color: "teal",
-  },
-  {
-    id: "research-publications",
-    number: "06",
-    title: "Research and Publications",
-    description: "Sharing knowledge for a better tomorrow.",
-    detail:
-      "Producing and widely disseminating research reports, articles, policy briefs, annual report, bulletin that actively shape public and academic discourse.",
-    Icon: BookOpen,
-    color: "gold",
-  },
-  {
-    id: "collaboration-partnerships",
-    number: "07",
-    title: "Collaboration and Partnerships",
-    description: "Building strong networks for greater impact.",
-    detail:
-      "Working in synergy with academic institutions, government agencies, research organizations and industry experts to champion interdisciplinary policy innovation.",
-    Icon: Handshake,
-    color: "indigo",
-  },
-];
+/* Objective text comes from the database (Objective table) and is passed
+   in by the page. Each objective's key picks its icon here. */
+const OBJECTIVE_ICONS: Record<string, LucideIcon> = {
+  "policy-research": FileSearch,
+  "market-research": TrendingUp,
+  "consulting-services": BriefcaseBusiness,
+  "capacity-development": GraduationCap,
+  "policy-discourse": MessagesSquare,
+  "research-publications": BookOpen,
+  "collaboration-partnerships": Handshake,
+};
 
-export default function KeyObjectives() {
-  const [activeId, setActiveId] = useState("policy-research");
+export default function KeyObjectives({ items, text, labels }: { items: AboutObjective[]; text: ContentMap; labels: AboutText["objectivesPage"] }) {
+  const t = textGetter(text);
+  const objectives = items.map((o) => ({ ...o, Icon: OBJECTIVE_ICONS[o.id] ?? FileSearch }));
+  const [activeId, setActiveId] = useState(objectives[0]?.id ?? "");
+
+  if (objectives.length === 0) return null;
 
   const activeObjective =
     objectives.find((item) => item.id === activeId) || objectives[0];
@@ -105,16 +53,13 @@ export default function KeyObjectives() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.55 }}
         >
-          <span className="section-label">Our Key Objectives</span>
+          <span className="section-label">{t("about.objectivesPage.label")}</span>
 
           <h2 className="section-heading">
-            Seven Pathways for <span>Lasting Impact</span>
+            {renderAccent(t("about.objectivesPage.heading"), (s, k) => <span key={k}>{s}</span>)}
           </h2>
 
-          <p className="section-description">
-            Through our key objectives, APRF advances evidence-based research
-            and policy solutions.
-          </p>
+          <p className="section-description">{t("about.objectivesPage.introduction")}</p>
         </motion.div>
 
         <div className="objectives-experience">
@@ -169,10 +114,10 @@ export default function KeyObjectives() {
               >
                 <div className="objective-detail-top">
                   <span className="objective-detail-number">
-                    OBJECTIVE {activeObjective.number}
+                    {labels.numberLabel} {activeObjective.number}
                   </span>
                   <span className="objective-detail-label">
-                    Our Key Objectives
+                    {t("about.objectivesPage.detailLabel")}
                   </span>
                 </div>
 
@@ -185,9 +130,9 @@ export default function KeyObjectives() {
                 <p>{activeObjective.detail}</p>
 
                 <div className="objective-detail-bottom">
-                  <span>One of seven pathways for lasting impact</span>
+                  <span>{t("about.objectivesPage.detailFooter")}</span>
                   <span className="objective-detail-count">
-                    {activeObjective.number} / 07
+                    {activeObjective.number} / {String(objectives.length).padStart(2, "0")}
                   </span>
                 </div>
               </motion.article>
@@ -195,7 +140,7 @@ export default function KeyObjectives() {
 
             <div className="objective-navigation-hint">
               <span className="objective-hint-line" />
-              Select an objective to explore
+              {labels.hint}
             </div>
           </div>
         </div>
@@ -209,8 +154,8 @@ export default function KeyObjectives() {
         >
           <div className="objectives-closing-line" />
           <div className="objectives-closing-content">
-            <span>Research Today.</span>
-            <strong>A Better Tomorrow.</strong>
+            <span>{labels.sloganLine1}</span>
+            <strong>{labels.sloganLine2}</strong>
           </div>
           <div className="objectives-closing-line" />
         </motion.div>

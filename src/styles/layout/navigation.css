@@ -273,3 +273,25 @@
     width: 165px;
   }
 }
+
+/* Tap targets and readable top bar on phones and tablets */
+.topbar {
+  font-size: 12px;
+}
+
+@media (max-width: 850px) {
+  .mobile-menu-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .topbar-contact a {
+    min-height: 36px;
+  }
+}
+
+@media (max-width: 480px) {
+  .topbar {
+    font-size: 12px;
+  }
+}

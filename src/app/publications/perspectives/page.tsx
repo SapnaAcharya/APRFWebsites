@@ -1,29 +1,27 @@
-
 import PerspectivePapersHero from "@/components/publications/perspective-papers/PerspectivePapersHero";
 import PerspectivePapersIntroduction from "@/components/publications/perspective-papers/PerspectivePapersIntroduction";
 import DomainStrip from "@/components/publications/graphics/DomainStrip";
 import PerspectivePaperStructure from "@/components/publications/perspective-papers/PerspectivePaperStructure";
 import PerspectivePaperLibrary from "@/components/publications/perspective-papers/PerspectivePaperLibrary";
+import { withGreen } from "@/lib/content/accent";
+import { getPageText } from "@/lib/db/page-text";
+import { PUBLICATIONS_TEXT_PREFIX, publicationsText } from "@/content/pages/publications";
+import { pageMetadata } from "@/lib/db/seo";
+import PublicationPageSections from "@/components/publications/PublicationPageSections";
 
-export const metadata = {
-  title: "Perspective Papers | APRF",
-  description:
-    "Explore analytical perspectives and policy discussions across economic, social, and environmental development.",
-};
+export function generateMetadata() {
+  return pageMetadata("/publications/perspectives");
+}
 
-export default function PerspectivePapersPage() {
+export default async function PerspectivePapersPage() {
+  const text = await getPageText(`${PUBLICATIONS_TEXT_PREFIX}.perspectivePapers`, publicationsText.perspectivePapers);
+
   return (
-    <>
-      <PerspectivePapersHero />
-      <PerspectivePapersIntroduction />
-      <DomainStrip
-        label="THEMATIC PERSPECTIVES"
-        heading={<>Three Domains. <span className="green-text">Multiple Dimensions.</span></>}
-        description="Perspective papers can explore policy questions across interconnected areas of economic, social, and environmental development."
+    <PublicationPageSections page="perspectives" sections={{ hero: <PerspectivePapersHero text={text.hero} />, intro: <PerspectivePapersIntroduction text={text.intro} />, domains: <DomainStrip
+        label={text.domains.label}
+        heading={withGreen(text.domains.heading)}
+        description={text.domains.description}
         categories="perspective-papers"
-      />
-      <PerspectivePaperStructure />
-      <PerspectivePaperLibrary />
-    </>
+      />, structure: <PerspectivePaperStructure text={text.structure} />, library: <PerspectivePaperLibrary text={text.library} /> }} />
   );
 }

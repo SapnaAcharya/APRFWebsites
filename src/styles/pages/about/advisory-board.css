@@ -119,7 +119,7 @@
 
 .advisory-hero-caption span {
   color: #829087;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .advisory-hero-decoration {
@@ -190,7 +190,7 @@
   border-radius: 5px;
   background: rgba(12, 39, 27, 0.8);
   color: #fff;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .chairperson-content {
@@ -296,7 +296,7 @@
 
 .board-member-role {
   color: var(--aprf-green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.5px;
   text-transform: uppercase;
@@ -551,11 +551,11 @@
   }
 
   .advisory-hero-caption strong {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .advisory-hero-caption span {
-    font-size: 9px;
+    font-size: 11px;
   }
 
   .chairperson-content h3 {

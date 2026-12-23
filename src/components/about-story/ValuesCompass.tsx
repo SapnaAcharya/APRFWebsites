@@ -4,9 +4,12 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { EASE } from "@/components/motion/tokens";
-import { values } from "@/components/about/InstitutionalValues";
+import type { AboutValue } from "@/lib/content/about";
 import { StepTag } from "./story";
-import { VALUE_ICONS } from "./icons";
+import { ValueIcon } from "./icons";
+import { withEm } from "@/lib/content/accent";
+import type { AboutValuesVisualSettings } from "@/lib/content/about-values-visuals";
+import Image from "next/image";
 
 /*
  * The five institutional values as a compass rose: values are "what
@@ -18,8 +21,6 @@ import { VALUE_ICONS } from "./icons";
  * panel) in src/app/about/about-story.css.
  */
 
-const N = values.length;
-const STEP = 360 / N; // degrees between two points
 const C = 200; // centre of the drawing (viewBox 0 0 400 400)
 
 /** Point at radius r and compass angle deg (0 = up, clockwise). */
@@ -29,8 +30,8 @@ function pt(r: number, deg: number) {
 }
 
 /** Where each value's button sits around the rose, in % of the stage. */
-function nodePlace(i: number) {
-  const a = ((i * STEP - 90) * Math.PI) / 180;
+function nodePlace(i: number, step: number) {
+  const a = ((i * step - 90) * Math.PI) / 180;
   const x = Math.cos(a);
   return {
     left: 50 + 41 * x,
@@ -40,13 +41,28 @@ function nodePlace(i: number) {
   };
 }
 
-export default function ValuesCompass() {
-  const reduce = !!useReducedMotion();
+export default function ValuesCompass({
+  values,
+  heading,
+  intro,
+  hint,
+  visuals,
+}: {
+  values: AboutValue[];
+  heading: string;
+  intro: string;
+  hint: string;
+  visuals: AboutValuesVisualSettings;
+}) {
+  const reduce = !!useReducedMotion() || visuals.motion === "still";
   const ref = useRef<HTMLDivElement>(null);
   const seen = useInView(ref, { once: true, amount: 0.5 });
   const [active, setActive] = useState(0);
   const [touched, setTouched] = useState(false);
   const [rot, setRot] = useState(0); // needle angle, kept continuous
+
+  const N = values.length;
+  const STEP = 360 / Math.max(N, 1); // degrees between two points
 
   const choose = (i: number) => {
     setActive(i);
@@ -65,17 +81,16 @@ export default function ValuesCompass() {
     document.getElementById(`vo-tab-${values[next].id}`)?.focus();
   };
 
-  const v = values[active];
-  const Icon = VALUE_ICONS[v.id];
+  if (N === 0) return null;
+  const v = values[Math.min(active, N - 1)];
 
   return (
-    <section className="ui-section is-dark ui-on-dark vo" id="values">
+    <section className="ui-section is-dark ui-on-dark vo" id="values" data-vc-motion={visuals.motion} data-vc-palette={visuals.palette}>
       <div className="ui-container">
         <StepTag ids={["values"]} />
         <SectionHeading
-          title="The principles"
-          accent="that guide us."
-          intro="Five core values shape our institutional identity, guide our work, and strengthen our commitment to meaningful impact."
+          title={withEm(heading)}
+          intro={intro}
           align="center"
         />
 
@@ -84,16 +99,16 @@ export default function ValuesCompass() {
             <svg viewBox="0 0 400 400" className="vc-svg" aria-hidden="true">
               <defs>
                 <radialGradient id="vc-face">
-                  <stop offset="0" stopColor="#1a5a3d" />
-                  <stop offset="1" stopColor="#0b2c1f" />
+                  <stop offset="0" stopColor="var(--vc-face-light, #1a5a3d)" />
+                  <stop offset="1" stopColor="var(--vc-face-dark, #0b2c1f)" />
                 </radialGradient>
               </defs>
 
               {/* dial: face, rings and degree ticks */}
-              <circle cx={C} cy={C} r="178" fill="url(#vc-face)" className="vc-dial" />
+              {visuals.showDial && <><circle cx={C} cy={C} r="178" fill="url(#vc-face)" className="vc-dial" />
               <circle cx={C} cy={C} r="168" className="vc-ring" />
-              <circle cx={C} cy={C} r="112" className="vc-ring is-inner" />
-              {Array.from({ length: 72 }, (_, k) => {
+              <circle cx={C} cy={C} r="112" className="vc-ring is-inner" /></>}
+              {visuals.showTicks && Array.from({ length: 72 }, (_, k) => {
                 const major = k % (72 / N) === 0;
                 const [x1, y1] = pt(major ? 150 : 160, k * 5).split(",");
                 const [x2, y2] = pt(168, k * 5).split(",");
@@ -101,7 +116,7 @@ export default function ValuesCompass() {
               })}
 
               {/* small in-between points */}
-              {values.map((_, i) => {
+              {visuals.showDial && values.map((_, i) => {
                 const ang = i * STEP + STEP / 2;
                 return (
                   <polygon
@@ -125,27 +140,24 @@ export default function ValuesCompass() {
               })}
 
               {/* needle: swings on arrival, then follows the chosen value */}
-              <motion.g
+              {visuals.showNeedle && <motion.g
                 className="vc-needle"
                 initial={false}
                 animate={{ rotate: seen || reduce ? rot : rot - 140 }}
-                transition={
-                  reduce ? { duration: 0 } : { type: "spring", stiffness: 55, damping: 8, mass: 0.9 }
-                }
+                transition={reduce ? { duration: 0 } : visuals.motion === "snap" ? { type: "tween", duration: 0.8, ease: "easeInOut" } : { type: "spring", stiffness: 55, damping: 8, mass: 0.9 }}
               >
                 <polygon points={`${C},${C - 162} ${C + 6},${C} ${C - 6},${C}`} className="vc-needle-n" />
                 <polygon points={`${C},${C + 162} ${C + 6},${C} ${C - 6},${C}`} className="vc-needle-s" />
-              </motion.g>
+              </motion.g>}
 
               {/* hub */}
-              <circle cx={C} cy={C} r="30" className="vc-hub" />
-              <text x={C} y={C} dy="0.35em" textAnchor="middle" className="vc-hub-text">APRF</text>
+              {visuals.showCenter && <><circle cx={C} cy={C} r="30" className="vc-hub" />
+              <text x={C} y={C} dy="0.35em" textAnchor="middle" className="vc-hub-text">{visuals.centerLabel}</text></>}
             </svg>
 
             <div className="vo-nodes" role="tablist" aria-label="Institutional values">
               {values.map((val, i) => {
-                const pos = nodePlace(i);
-                const NodeIcon = VALUE_ICONS[val.id];
+                const pos = nodePlace(i, STEP);
                 return (
                   <button
                     key={val.id}
@@ -165,7 +177,7 @@ export default function ValuesCompass() {
                     onKeyDown={(e) => onKey(e, i)}
                   >
                     <span className="vo-node-icon">
-                      <NodeIcon size={22} />
+                      {visuals.artwork[val.id]?.image ? <Image src={visuals.artwork[val.id].image!} alt="" width={22} height={22} /> : <ValueIcon id={visuals.artwork[val.id]?.scene ?? val.id} size={22} />}
                     </span>
                     <span className="vo-node-text">{val.title}</span>
                   </button>
@@ -187,7 +199,7 @@ export default function ValuesCompass() {
                 <div className="vo-panel-head">
                   <div className="vo-panel-top">
                     <span className="vo-panel-icon">
-                      <Icon size={28} />
+                      {visuals.artwork[v.id]?.image ? <Image src={visuals.artwork[v.id].image!} alt="" width={28} height={28} /> : <ValueIcon id={visuals.artwork[v.id]?.scene ?? v.id} size={28} />}
                     </span>
                     <span className="vo-num">Value {v.number} of 0{N}</span>
                   </div>
@@ -198,7 +210,7 @@ export default function ValuesCompass() {
                 </div>
               </motion.div>
             </AnimatePresence>
-            {!touched && <p className="vo-hint">Pick a value on the compass to explore it.</p>}
+            {!touched && <p className="vo-hint">{hint}</p>}
           </div>
         </div>
       </div>

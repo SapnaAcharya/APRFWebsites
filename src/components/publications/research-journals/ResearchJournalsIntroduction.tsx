@@ -2,6 +2,9 @@ import { Building2, GraduationCap, Users } from "lucide-react";
 import DomainTiles from "@/components/publications/graphics/DomainTiles";
 import ReachRow from "@/components/publications/graphics/ReachRow";
 import JournalAnatomy from "./JournalAnatomy";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
+
 
 /*
  * About Research Journals, as one illustrated panel: the three research
@@ -12,44 +15,31 @@ import JournalAnatomy from "./JournalAnatomy";
  * Styles: .ra-* / .rj-* in src/styles/pages/publications/research-articles.css.
  */
 
-const readers = [
-  { name: "Researchers", Icon: GraduationCap },
-  { name: "Institutions", Icon: Building2 },
-  { name: "Interested readers", Icon: Users },
-];
+/* One icon per reader group, in order (wording: text.readers) */
+const READER_ICONS = [GraduationCap, Building2, Users];
 
-export default function ResearchJournalsIntroduction() {
+export default function ResearchJournalsIntroduction({ text }: { text: PublicationsText["researchJournals"]["intro"] }) {
   return (
     <section className="research-journals-intro section">
       <div className="container">
         <div className="research-journals-intro-heading">
           <div>
-            <span className="section-label">ABOUT RESEARCH JOURNALS</span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Advancing Scholarship.
-              <span className="green-text"> Connecting Knowledge.</span>
-            </h2>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
           </div>
 
-          <p className="section-description">
-            Research journals provide a platform for sharing scholarly
-            contributions, examining emerging ideas, and engaging with
-            research across different fields. They help make academic
-            knowledge accessible to researchers, institutions, and
-            interested readers.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <div className="ra-panel fam-research">
-          <DomainTiles lead="Research journals connect academic thinking with economic, social, and environmental development questions." />
+          <DomainTiles lead={text.domainsLead} />
 
-          <p className="ra-anno-caption">What research journals offer</p>
-          <JournalAnatomy />
+          <p className="ra-anno-caption">{text.partsCaption}</p>
+          <JournalAnatomy parts={text.parts} />
 
-          <ReachRow readers={readers}>
-            Research journals help make academic knowledge accessible to
-            researchers, institutions, and interested readers.
+          <ReachRow readers={text.readers.map((name, i) => ({ name, Icon: READER_ICONS[i % READER_ICONS.length] }))}>
+            {text.reach}
           </ReachRow>
         </div>
       </div>

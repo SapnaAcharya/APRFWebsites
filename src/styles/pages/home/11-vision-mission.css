@@ -1,336 +1,227 @@
-/* Vision & Mission: the climb + icon equations (VisionMission.tsx) */
-
-/* =====================================================================
-   VISION & MISSION AS PICTURES (VisionMission.tsx)
-   Desktop: "the climb" (pinned). Phones / reduced motion: icon equations.
-   ===================================================================== */
-
-/* Which version shows (decided by CSS so nothing jumps on load) */
-@media (max-width: 999px), (prefers-reduced-motion: reduce) {
-  .vm-desktop { display: none; }
-}
-
-@media (min-width: 1000px) and (prefers-reduced-motion: no-preference) {
-  .vm-mobile { display: none; }
-}
+/* Homepage Vision & Mission: two clear editorial cards, no photo background. */
 
 .vm-section {
-  background: linear-gradient(180deg, #e9f3ec 0%, #f6faf7 100%);
+  padding: clamp(64px, 8vw, 112px) 0;
   color: var(--aprf-dark);
+  background: linear-gradient(180deg, #f2f7f3 0%, #fff 100%);
 }
 
-.vm-section h2 {
-  margin: 14px 0 26px;
-  font-family: var(--font-playfair), serif;
-  font-size: clamp(32px, 3.4vw, 46px);
-  font-weight: 500;
-  line-height: 1.12;
-  color: var(--aprf-dark);
+.vm-section[data-vm-palette="blue"] { --vm-accent: #286a93; --vm-accent-soft: #eaf4f8; }
+.vm-section[data-vm-palette="gold"] { --vm-accent: #9a6818; --vm-accent-soft: #fbf5e8; }
+.vm-section[data-vm-palette="green"] { --vm-accent: var(--aprf-green-ink); --vm-accent-soft: #eff7f1; }
+
+.vm-layout { width: min(1180px, calc(100% - 48px)); }
+
+.vm-overview-head {
+  max-width: 760px;
+  margin: 0 auto clamp(32px, 5vw, 56px);
+  text-align: center;
 }
 
-.vm-kicker {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .16em;
-  color: var(--aprf-green-ink);
-}
-
-.vm-official {
-  margin: 0 0 12px;
-  font-family: var(--font-playfair), serif;
-  font-size: 19px;
-  line-height: 1.5;
-  color: var(--aprf-dark);
-}
-
-/* Shared icon circle */
-.vm-icon {
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #fff;
-  border: 1px solid color-mix(in srgb, var(--aprf-green-ink) 35%, transparent);
-  color: var(--aprf-green-ink);
-}
-
-.vm-icon.is-small {
-  width: 40px;
-  height: 40px;
-}
-
-/* Nepal outline inside an icon: thin strokes so it reads as a map, not a blob */
-.vm-icon svg svg path,
-.vm-node-icon svg path {
-  stroke-width: 1;
-}
-
-.vm-icon svg,
-.vm-node-icon {
-  width: 60%;
-  height: 60%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-/* ---------- Desktop: the climb ---------- */
-
-.vm-climb {
-  position: relative;
-  height: 280vh;
-}
-
-.vm-sticky {
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  display: flex;
-  align-items: center;
-  padding-top: 60px;
-  overflow: hidden;
-}
-
-.vm-grid {
-  display: grid;
-  grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr);
-  gap: 48px;
-  align-items: center;
-  width: 100%;
-}
-
-.vm-statement {
-  padding: 16px 0 16px 20px;
-  margin-bottom: 10px;
-  border-left: 3px solid var(--aprf-border);
-  opacity: .42;
-  transition: opacity .5s ease, border-color .5s ease;
-}
-
-.vm-statement.is-active {
-  opacity: 1;
-  border-left-color: var(--aprf-green-ink);
-}
-
-.vm-scene {
-  position: relative;
-}
-
-.vm-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-
-.vm-ridge { fill: #cfe3d6; }
-.vm-peak { stroke: rgba(255, 255, 255, .15); stroke-width: 1; }
-.vm-snow { fill: #f4f8f5; }
-
-.vm-rings circle {
-  fill: none;
-  stroke: color-mix(in srgb, var(--aprf-green-ink) 35%, transparent);
-  stroke-width: 1.2;
-  stroke-dasharray: 4 6;
-}
-
-.vm-trail-ghost {
-  fill: none;
-  stroke: rgba(255, 255, 255, .22);
-  stroke-width: 2;
-  stroke-dasharray: 3 7;
-  stroke-linecap: round;
-}
-
-.vm-trail {
-  fill: none;
-  stroke: var(--aprf-mint);
-  stroke-width: 3.5;
-  stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(57, 201, 121, .6));
-}
-
-.vm-milestone {
-  opacity: .35;
-  transition: opacity .5s ease;
-}
-
-.vm-milestone.is-on {
-  opacity: 1;
-}
-
-.vm-node {
-  fill: #0d3323;
-  stroke: var(--aprf-mint-soft);
-  stroke-width: 1.5;
-  transition: fill .5s ease;
-}
-
-.vm-milestone.is-on .vm-node {
-  fill: #fff;
-}
-
-.vm-node-icon {
-  color: var(--aprf-mint-soft);
-  stroke-width: 4;
-  transition: color .5s ease;
-}
-
-.vm-milestone.is-on .vm-node-icon {
-  color: var(--aprf-green-ink);
-}
-
-.vm-node-label {
-  fill: #fff;
-  font-size: 15px;
-  font-weight: 600;
-  paint-order: stroke;
-  stroke: #0d3323;
-  stroke-width: 4px;
-  stroke-linejoin: round;
-}
-
-.vm-flag {
-  opacity: 0;
-  transition: opacity .4s ease;
-}
-
-.vm-flag.is-on { opacity: 1; }
-
-.vm-flag-pole {
-  stroke: #fff;
-  stroke-width: 2.5;
-  stroke-linecap: round;
-}
-
-.vm-flag-cloth {
-  fill: var(--domain-social); /* Nepal crimson */
-}
-
-/* Vision tags, top-left of the scene (empty sky, clear of the summit) */
-.vm-tags {
-  position: absolute;
-  top: 0;
-  left: 0;
-  display: grid;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vm-tags li {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 5px 14px 5px 5px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--aprf-dark);
-  background: #fff;
-  border: 1px solid var(--aprf-border);
-  border-radius: 999px;
-  box-shadow: 0 10px 24px rgba(18, 60, 43, .1);
-  opacity: 0;
-  transform: translateX(-16px);
-  transition: opacity .5s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
-}
-
-.vm-tags li.is-on {
-  opacity: 1;
-  transform: none;
-}
-
-.vm-progress {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-top: 18px;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--aprf-muted);
-}
-
-.vm-progress span.is-active { color: var(--aprf-green-ink); }
-
-.vm-progress i {
-  flex: 1;
-  height: 2px;
-  background: var(--aprf-border);
-}
-
-.vm-progress b {
-  display: block;
-  height: 100%;
-  background: var(--aprf-green-ink);
-  transform-origin: left;
-}
-
-/* ---------- Phones / reduced motion: icon equations ---------- */
-
-.vm-mobile {
-  padding: 70px 0;
-}
+.vm-overview-head .section-heading { margin-bottom: 0; }
 
 .vm-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 32px);
+  align-items: stretch;
 }
 
 .vm-card {
-  padding: 26px 22px;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 3vw, 40px);
+  overflow: hidden;
   background: #fff;
   border: 1px solid var(--aprf-border);
-  border-top: 3px solid var(--aprf-green-ink);
-  border-radius: 8px;
+  border-top: 3px solid var(--vm-accent);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(18, 60, 43, .06);
+}
+
+.vm-card-topline {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--aprf-muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.vm-card-topline span:first-child {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  color: var(--vm-accent);
+  background: var(--vm-accent-soft);
+  border-radius: 50%;
+  letter-spacing: 0;
+}
+
+.vm-card h3 {
+  margin: 24px 0 0;
+  color: var(--vm-accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+/* The mission road leads to the vision sunrise (JourneyRoad in VisionMission.tsx) */
+.vj {
+  --p: 0;
+  width: min(100%, 680px);
+  margin: 0 auto clamp(24px, 3.5vw, 40px);
+  overflow: hidden;
+  background: #fdf8ec;
+  border: 1px solid var(--aprf-border);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(18, 60, 43, .06);
+}
+.vj-svg { display: block; width: 100%; height: auto; }
+.vj-sky { fill: url(#vj-sky-g); }
+.vj-ground { fill: url(#vj-ground-g); }
+.vj-range { fill: url(#vj-range-g); }
+.vj-snow { fill: #fff; filter: drop-shadow(0 1px 1px rgba(40, 70, 100, .25)); }
+.vj-hill { fill: #7fae6e; opacity: .9; }
+.vj-terrace { fill: none; stroke: #6f9f5f; opacity: .55; }
+.vj-road { fill: #6b5a47; }
+.vj-centre { stroke: #f3e7cf; stroke-width: 2; stroke-dasharray: 8 12; opacity: .7; fill: none; }
+.vj-trail { stroke: #f5c451; stroke-width: 4; stroke-linecap: round; opacity: .85; }
+.vj-pine path { fill: #2f6b45; }
+.vj-pine .vj-pine-trunk { stroke: #5b4a36; fill: none; }
+.vj-pine .vj-pine-shadow { fill: rgba(0, 0, 0, .1); }
+
+/* the sun climbs and brightens with the walk (--p, 0 → 1) */
+.vj-sunrise {
+  transform: translateY(calc((1 - var(--p)) * 46px));
+  opacity: calc(.45 + var(--p) * .55);
+}
+.vj-glow { fill: #ffd27a; opacity: .35; }
+.vj-sun { fill: #ffb43a; }
+.vj-rays line { stroke: #ffc766; stroke-width: 2.2; stroke-linecap: round; opacity: .8; }
+.vj-dest { fill: var(--vm-accent); font-size: 13px; font-weight: 800; letter-spacing: .16em; opacity: calc(.3 + var(--p) * .7); }
+
+.vj-cloud { fill: #fff; opacity: .85; }
+.vj-birds path { fill: none; stroke: color-mix(in srgb, var(--vm-accent) 60%, #0b291e); stroke-width: 1.4; stroke-linecap: round; transform: translate(430px, 6px); }
+
+/* milestones light up as the walker passes them */
+.vj-stop-dot { fill: #fff; stroke: var(--vm-accent); stroke-width: 1.5; }
+.vj-post { stroke: color-mix(in srgb, var(--vm-accent) 60%, #fff); stroke-width: 1.5; }
+.vj-sign { fill: #fff; stroke: var(--vm-accent); stroke-width: 1.5; transition: fill .4s ease; }
+.vj-sign-num { fill: var(--vm-accent); font-weight: 800; transition: fill .4s ease; }
+.vj-stop-label { fill: color-mix(in srgb, var(--aprf-dark) 55%, #fff); font-weight: 700; transition: fill .4s ease; }
+.vj-stop.is-reached .vj-sign { fill: var(--vm-accent); }
+.vj-stop.is-reached .vj-sign-num { fill: #fff; }
+.vj-stop.is-reached .vj-stop-label { fill: var(--aprf-dark); }
+.vj-stop.is-reached .vj-stop-dot { fill: var(--vm-accent); }
+
+/* the walker */
+.vj-walker-shadow { fill: rgba(0, 0, 0, .18); }
+.vj-walker-body { fill: var(--vm-accent); }
+.vj-walker-pack { fill: color-mix(in srgb, var(--vm-accent) 60%, #000); }
+.vj-walker-head { fill: #e0b48f; }
+.vj-walker-body { stroke: #fff; stroke-width: .8; }
+.vj-leg { stroke: color-mix(in srgb, var(--vm-accent) 55%, #000); stroke-width: 3.4; stroke-linecap: round; transform-box: fill-box; transform-origin: top center; }
+
+/* the start gate (mission) */
+.vj-gate path { stroke: var(--vm-accent); stroke-width: 2.5; fill: none; }
+.vj-gate rect { fill: var(--vm-accent); }
+.vj-gate text { fill: #fff; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .vm-section:not([data-vm-motion="still"]) .vj-rays { transform-box: fill-box; transform-origin: center; animation: vm-spin 40s linear infinite; }
+  .vm-section:not([data-vm-motion="still"]) .vj-glow { animation: vm-breathe 5s ease-in-out infinite; }
+  .vm-section:not([data-vm-motion="still"]) .vj-cloud.is-1 { animation: vj-drift 60s linear infinite; }
+  .vm-section:not([data-vm-motion="still"]) .vj-cloud.is-2 { animation: vj-drift 90s linear infinite reverse; }
+  .vj.is-walking .vj-leg.is-l { animation: vj-step .45s ease-in-out infinite alternate; }
+  .vj.is-walking .vj-leg.is-r { animation: vj-step .45s ease-in-out infinite alternate-reverse; }
+}
+@keyframes vj-drift { from { transform: translateX(-60px); } to { transform: translateX(660px); } }
+@keyframes vj-step { from { transform: rotate(-18deg); } to { transform: rotate(18deg); } }
+@keyframes vm-spin { to { transform: rotate(360deg); } }
+@keyframes vm-breathe { 50% { opacity: .26; } }
+
+/* The mission leads to the vision: the Vision card lights up on arrival */
+.vm-card { transition: box-shadow .6s ease, transform .6s ease; }
+.vm-section.is-arrived .vm-card-vision {
+  box-shadow: 0 22px 56px color-mix(in srgb, var(--vm-accent) 22%, transparent);
+  transform: translateY(-4px);
 }
 
 .vm-equation {
   display: flex;
+  width: 100%;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 12px 10px;
-  margin: 10px 0 20px;
+  align-items: center;
+  gap: 16px 10px;
+  margin: 20px 0 24px;
   padding: 0;
   list-style: none;
 }
 
 .vm-term {
   display: flex;
+  width: 76px;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  width: 84px;
-  text-align: center;
-  font-size: 11.5px;
-  font-weight: 600;
-  line-height: 1.3;
+  gap: 8px;
   color: var(--aprf-dark);
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
 }
+
+.vm-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: var(--vm-accent);
+  background: var(--vm-accent-soft);
+  border: 1px solid color-mix(in srgb, var(--vm-accent) 18%, transparent);
+  border-radius: 16px;
+}
+
+.vm-icon img { width: 62%; height: 62%; object-fit: contain; }
+.vm-icon svg { width: 62%; height: 62%; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.vm-icon svg svg path { stroke-width: 1; }
 
 .vm-op {
   align-self: center;
-  margin-top: -18px;
-  font-size: 22px;
+  margin-top: -22px;
+  color: var(--vm-accent);
+  font-size: 20px;
   font-weight: 300;
-  color: var(--aprf-green-ink);
 }
 
-.vm-card .vm-official {
-  font-size: 17px;
+.vm-official {
+  margin: 0 0 24px;
+  color: var(--aprf-dark);
+  font-family: var(--font-playfair), serif;
+  font-size: clamp(18px, 2vw, 23px);
+  line-height: 1.55;
 }
 
-@media (max-width: 560px) {
-  .vm-equation { gap: 10px 4px; }
-  .vm-term { width: 62px; font-size: 10.5px; }
-  .vm-op { font-size: 18px; }
+.vm-card .text-link { margin-top: auto; color: var(--vm-accent); }
+
+@media (max-width: 760px) {
+  .vm-cards { grid-template-columns: 1fr; }
+  .vm-card { padding: 26px 22px; }
+}
+
+@media (max-width: 420px) {
+  .vm-layout { width: calc(100% - 32px); }
+  .vm-equation { gap: 14px 4px; }
+  .vm-term { width: 68px; font-size: 10.5px; }
+  .vm-icon { width: 46px; height: 46px; border-radius: 14px; }
 }

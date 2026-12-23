@@ -12,20 +12,35 @@ import {
 } from "framer-motion";
 import RidgeLines from "./RidgeLines";
 import CollabPicker from "./CollabPicker";
+import type { HomeText } from "@/content/pages/home";
+import { renderAccent } from "@/lib/content/accent";
+import type { HomeCollaborationSettings } from "@/lib/content/home-collaboration";
 
-/* Edit the closing statements here; they light up one by one. */
-const STATEMENTS: ReactNode[] = [
-  "Better evidence.",
-  "Better policies.",
-  <em key="future">A better future.</em>,
-];
-
-const INTRO =
-  "Join the conversation and contribute to research and ideas shaping sustainable development.";
+/*
+ * The label, closing statements (they light up one by one) and introduction
+ * come from the database (SiteContent keys home.collaborate.*).
+ * In a statement, *starred* words are emphasised.
+ */
+export type CtaStoryText = {
+  label: string;
+  statements: string[];
+  introduction: string;
+};
 
 /* Timing (0–1 across the PLAY_SECONDS sequence) */
 const PLAY_SECONDS = 3;
 const INTRO_IN = [0.7, 0.9] as const;
+
+function uniqueStatements(items: string[]): string[] {
+  const seen = new Set<string>();
+  return items.flatMap((item) => {
+    const statement = item.trim();
+    const key = statement.toLocaleLowerCase().replace(/[.!?,;:]+$/g, "").replace(/\s+/g, " ");
+    if (!statement || seen.has(key)) return [];
+    seen.add(key);
+    return [statement];
+  });
+}
 
 function Statement({
   children,
@@ -53,7 +68,26 @@ function Statement({
  * how they would like to work with APRF (CollabPicker.tsx).
  * Reduced motion: shown complete at once.
  */
-export default function CtaStory() {
+export default function CtaStory({
+  label,
+  statements,
+  introduction,
+  text,
+  backgroundImage,
+  settings,
+}: CtaStoryText & { text: HomeText["collaborate"]; backgroundImage?: string; settings: HomeCollaborationSettings }) {
+  const closingStatements = uniqueStatements(statements);
+  // The same Media item can be selected as the section background and as
+  // option artwork. Keep it in the wide background and use the icon in the
+  // option so the same picture is not repeated in two visual roles.
+  const pickerSettings = backgroundImage
+    ? {
+        ...settings,
+        ways: settings.ways.map((way) =>
+          way.image === backgroundImage ? { ...way, image: null, mediaId: null } : way,
+        ),
+      }
+    : settings;
   const ref = useRef<HTMLElement>(null);
   const reduce = !!useReducedMotion();
   const progress = useMotionValue(0);
@@ -68,33 +102,46 @@ export default function CtaStory() {
   const introY = useTransform(introOpacity, [0, 1], [16, 0]);
 
   return (
-    <section className="cs cn is-static" id="collaborate" ref={ref}>
+    <section
+      className={backgroundImage ? "cs cn is-static has-bg" : "cs cn is-static"}
+      id="collaborate"
+      data-collab-palette={settings.palette}
+      ref={ref}
+    >
       <div className="cs-sticky">
-        <RidgeLines />
+        {backgroundImage && (
+          <div
+            className="cn-background"
+            aria-hidden="true"
+            style={{ backgroundImage: `url(${JSON.stringify(backgroundImage)})` }}
+          />
+        )}
+        {/* Keep the backdrop still; the collaboration picker carries the motion. */}
+        {settings.showRidges && <RidgeLines still />}
 
         <div className="container cn-grid">
           {/* Centred section heading (same pattern on every section) */}
           <header className="cn-text home-head">
-            <span className="section-label">COLLABORATE WITH APRF</span>
+            <span className="section-label">{label}</span>
 
             <h2 className="section-heading cn-statements">
-              {STATEMENTS.map((s, i) => (
-                <Statement key={i} index={i} progress={progress} full={reduce}>
-                  {s}
+              {closingStatements.map((s, i) => (
+                <Statement key={i} index={i} progress={progress} full={reduce || settings.motion === "still"}>
+                  {renderAccent(s, (text, k) => <em key={k}>{text}</em>)}
                 </Statement>
               ))}
             </h2>
 
             <motion.p
               className="cn-intro"
-              style={reduce ? undefined : { opacity: introOpacity, y: introY }}
+              style={reduce || settings.motion === "still" ? undefined : { opacity: introOpacity, y: introY }}
             >
-              {INTRO}
+              {introduction}
             </motion.p>
           </header>
 
-          <div className="cn-visual">
-            <CollabPicker />
+          <div className="cn-visual" id="collaboration-art">
+            <CollabPicker text={text} settings={pickerSettings} />
           </div>
         </div>
       </div>

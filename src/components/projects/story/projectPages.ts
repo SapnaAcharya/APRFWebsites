@@ -42,6 +42,9 @@ export interface ProjectPage {
     image: string;
     imagePosition: string;
     primary: string;
+    /** the link back to the Projects page, in the breadcrumb */
+    parentCrumb: string;
+    secondary: string;
   };
   domains: {
     label: string;
@@ -50,6 +53,17 @@ export interface ProjectPage {
     slotTitle: string;
     slotText: string;
     note: string;
+    /** the green word after the heading */
+    headingAccent: string;
+    /** the three domain group titles, in the order economic, social, environmental */
+    domainTitles: string[];
+    otherTitle: string;
+    areaLink: string;
+    stage: string;
+    of: string;
+    viewProject: string;
+    exploreArea: string;
+    contactLink: string;
   };
   /** How a project moves through its stages, worded for this page */
   workflow: {
@@ -152,6 +166,8 @@ export const projectPages: Record<ProjectPageKey, ProjectPage> = {
       image: "/images/hero/about/intro.jpg",
       imagePosition: "50% 62%",
       primary: "Explore Ongoing Projects",
+      parentCrumb: "Projects",
+      secondary: "Connect With APRF",
     },
     domains: {
       label: "Project portfolio",
@@ -160,6 +176,15 @@ export const projectPages: Record<ProjectPageKey, ProjectPage> = {
       slotTitle: "Project details coming soon",
       slotText: "Verified projects will be listed here.",
       note: "For enquiries about research initiatives and project collaborations, please",
+      headingAccent: "Projects.",
+      domainTitles: ["Economic Policy Research", "Social Policy Research", "Environmental Policy Research"],
+      otherTitle: "Other projects",
+      areaLink: "About this research area",
+      stage: "Stage",
+      of: "of",
+      viewProject: "View project",
+      exploreArea: "Explore the research area",
+      contactLink: "get in touch with APRF",
     },
     workflow: {
       label: "How we carry out our projects",
@@ -196,6 +221,8 @@ export const projectPages: Record<ProjectPageKey, ProjectPage> = {
       image: "/images/hero/hero.webp",
       imagePosition: "50% 55%",
       primary: "Explore Completed Projects",
+      parentCrumb: "Projects",
+      secondary: "Connect With APRF",
     },
     domains: {
       label: "Project archive",
@@ -204,6 +231,15 @@ export const projectPages: Record<ProjectPageKey, ProjectPage> = {
       slotTitle: "Project archive coming soon",
       slotText: "Verified completed projects will be listed here.",
       note: "For information about completed research and available publications, please",
+      headingAccent: "Projects.",
+      domainTitles: ["Economic Policy Research", "Social Policy Research", "Environmental Policy Research"],
+      otherTitle: "Other projects",
+      areaLink: "About this research area",
+      stage: "Stage",
+      of: "of",
+      viewProject: "View project",
+      exploreArea: "Explore the research area",
+      contactLink: "get in touch with APRF",
     },
     workflow: {
       label: "How our projects are completed",

@@ -1,22 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import {
-  ArrowDown,
-  BookOpen,
-  Droplets,
-  HeartPulse,
-  Sprout,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowDown, Sprout } from "lucide-react";
 import ReadAlong from "@/components/motion/ReadAlong";
 import {
   AccessArt,
   OpportunityArt,
   ParticipateArt,
 } from "./SocialIllustrations";
-import { HealthScene, SchoolScene, WaterScene } from "./SocialAreaScenes";
-import { socialAreaAnchor } from "./socialAreas";
+import { GenericStreetScene, HealthScene, SchoolScene, WaterScene } from "./SocialAreaScenes";
+import { areaIcon, columnsFor, type PolicyArea } from "../areaRegistry";
+import type { PolicyResearchText } from "@/content/pages/policy-research";
+import type { InfluenceIdOf, InfluenceItem } from "@/lib/influence-graphic";
 
 /*
  * "Understanding Social Development" as graphics, in three steps that build
@@ -24,9 +19,11 @@ import { socialAreaAnchor } from "./socialAreas";
  * perspective):
  *  1. Influence flow: the three things the intro sentence says social
  *     policies influence, merging into "Supporting inclusive development".
- *  2. One street: the three official research areas as windows (school,
- *     health post, water tap) standing on one shared street, with people
- *     walking along it and dots linking the windows.
+ *  2. One street: the research areas (Admin → Research areas) as windows
+ *     (school, health post, water tap; a community hall for an area added
+ *     in the admin) standing on one shared street, with people walking
+ *     along it and dots linking the windows. Up to 4 windows share a row,
+ *     more wrap 3 to a row.
  *  3. Link to the research areas section.
  * Wording comes only from the section's own paragraphs and APRF's official
  * area titles; the full paragraphs stay as captions.
@@ -35,44 +32,17 @@ import { socialAreaAnchor } from "./socialAreas";
  * Styles: .sp-* in src/app/policy-research/social/social-story.css.
  */
 
-const INTRO =
-  "Social policies influence how people access essential services, develop opportunities, and participate in society. Understanding these policies is important for addressing social challenges and supporting inclusive development.";
-const AREAS_TEXT =
-  "Through its social policy research domain, APRF focuses on three interconnected areas: education, healthcare, and water and sanitation.";
+/* Each influence item's drawing, by its stable id. Order, hiding, titles,
+   descriptions and pictures come from Admin → Policy Research
+   (src/lib/influence-graphic.ts); drawings and motion stay here. */
+const INFLUENCE_ART: Record<InfluenceIdOf<"social">, () => React.JSX.Element> = {
+  access: AccessArt,
+  opportunity: OpportunityArt,
+  participate: ParticipateArt,
+};
 
-const INFLUENCES = [
-  { label: "How people access essential services", Art: AccessArt },
-  { label: "How people develop opportunities", Art: OpportunityArt },
-  { label: "How people participate in society", Art: ParticipateArt },
-];
-
-/* Official area titles, in the official order, each with its window scene */
-/* Each window links to that area in the research areas section */
-const AREAS: {
-  id: string;
-  label: string;
-  icon: LucideIcon;
-  Scene: () => React.JSX.Element;
-}[] = [
-  {
-    id: "education",
-    label: "Education Policy",
-    icon: BookOpen,
-    Scene: SchoolScene,
-  },
-  {
-    id: "healthcare",
-    label: "Healthcare Policy",
-    icon: HeartPulse,
-    Scene: HealthScene,
-  },
-  {
-    id: "water-sanitation",
-    label: "Water and Sanitation Policy",
-    icon: Droplets,
-    Scene: WaterScene,
-  },
-];
+/* The original areas' window scenes, by their place (PolicyArea.artIndex) */
+const SCENES = [SchoolScene, HealthScene, WaterScene];
 
 /* People walking along the shared street (decorative) */
 const WALKERS = [
@@ -91,20 +61,33 @@ const progress = (el: HTMLElement | null) => {
   );
 };
 
-export default function SocialPerspective() {
+export default function SocialPerspective({
+  text,
+  areas,
+  items,
+}: {
+  text: PolicyResearchText["social"]["overview"];
+  areas: PolicyArea[];
+  /** step 1's shown items, in order */
+  items: InfluenceItem<InfluenceIdOf<"social">>[];
+}) {
+  const n = areas.length;
+  const cols = columnsFor(n);
+  const count = items.length;
   const flowRef = useRef<HTMLDivElement>(null);
   const streetRef = useRef<HTMLDivElement>(null);
   const [anim, setAnim] = useState(false);
-  const [flowLit, setFlowLit] = useState(4); // 0-3 nodes lit, 4 = goal lit too
-  const [streetLit, setStreetLit] = useState(4); // 0-3 windows lit, 4 = street lit too
+  const [flowLit, setFlowLit] = useState(count + 1); // 0..count nodes lit, count + 1 = goal lit too
+  const [streetLit, setStreetLit] = useState(n + 1); // 0-n windows lit, n + 1 = street lit too
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      setFlowLit(Math.floor(progress(flowRef.current) * 4.999));
-      setStreetLit(Math.floor(progress(streetRef.current) * 4.999));
+      // integer arithmetic: 3 items give 4.999, as before
+      setFlowLit(Math.floor(progress(flowRef.current) * ((count * 1000 + 1999) / 1000)));
+      setStreetLit(Math.floor(progress(streetRef.current) * (n + 1.999)));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -120,7 +103,7 @@ export default function SocialPerspective() {
       window.removeEventListener("resize", onScroll);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [n, count]);
 
   const lit = (on: boolean) => (on ? "is-lit" : undefined);
 
@@ -129,16 +112,25 @@ export default function SocialPerspective() {
       {/* 1. What social policies influence */}
       <figure className="sp-figure">
         <figcaption className="sp-step">
-          <span aria-hidden="true">1</span> Social policies influence
+          <span aria-hidden="true">1</span> {text.step1}
         </figcaption>
         <div ref={flowRef} className="sp-card">
-          <ul className="sp-nodes">
-            {INFLUENCES.map(({ label, Art }, i) => (
-              <li key={label} className={lit(flowLit > i)}>
-                <Art />
-                {label}
+          <ul className="sp-nodes" style={count === 3 ? undefined : ({ "--sp-count": count } as CSSProperties)}>
+            {items.map(({ id, title, description, image }, i) => {
+              const Art = INFLUENCE_ART[id];
+              return (
+              <li key={id} className={lit(flowLit > i)}>
+                {image ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- a Media library picture, served as uploaded
+                  <img className="sp-illus sp-illus-image" src={image.src} alt="" loading="lazy" />
+                ) : (
+                  <Art />
+                )}
+                {title}
+                {description ? <span className="sp-node-desc">{description}</span> : null}
               </li>
-            ))}
+              );
+            })}
           </ul>
           <svg
             className="sp-merge"
@@ -146,9 +138,9 @@ export default function SocialPerspective() {
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            {[50, 150, 250].map((x, i) => (
+            {items.map((_, i) => (i + 0.5) * (300 / count)).map((x, i) => (
               <path
-                key={x}
+                key={i}
                 className={lit(flowLit > i)}
                 d={`M${x} 0 C ${x} 34, 150 26, 150 60`}
                 vectorEffect="non-scaling-stroke"
@@ -158,42 +150,45 @@ export default function SocialPerspective() {
           <span className="sp-merge-arrow" aria-hidden="true">
             <ArrowDown size={22} />
           </span>
-          <p className={`sp-goal ${flowLit > 3 ? "is-lit" : ""}`}>
+          <p className={`sp-goal ${flowLit > count ? "is-lit" : ""}`}>
             <Sprout size={20} aria-hidden="true" />
             <span>
-              <small>supporting</small>Inclusive development
+              <small>{text.goalLead}</small>{text.goal}
             </span>
           </p>
-          <ReadAlong className="sp-caption" text={INTRO} />
+          <ReadAlong className="sp-caption" text={text.intro} />
         </div>
       </figure>
 
-      {/* 2. The three research areas as windows onto one street */}
+      {/* 2. The research areas as windows onto one street */}
       <figure className="sp-figure">
         <figcaption className="sp-step">
-          <span aria-hidden="true">2</span> Three interconnected areas
+          <span aria-hidden="true">2</span> {text.step2}
         </figcaption>
         <div ref={streetRef} className="sp-card">
-          <div className={`ss${streetLit > 3 ? " is-lit" : ""}`}>
-            <ol className="ss-windows">
-              {AREAS.map(({ id, label, icon: Icon, Scene }, i) => (
+          <div className={`ss${streetLit > n ? " is-lit" : ""}`}>
+            <ol className="ss-windows" style={{ "--cols": cols } as CSSProperties}>
+              {areas.map(({ anchor, title: label, icon, artIndex }, i) => {
+                const Icon = areaIcon(icon);
+                const Scene = artIndex === null ? undefined : SCENES[artIndex];
+                return (
                 <li
-                  key={label}
+                  key={anchor}
                   className={`ss-window${streetLit > i ? " is-lit" : ""}`}
                 >
-                  <a className="ss-go" href={`#${socialAreaAnchor(id)}`}>
+                  <a className="ss-go" href={`#${anchor}`}>
                     <p className="ss-title">
                       <span className="ss-icon" aria-hidden="true">
                         <Icon size={18} strokeWidth={2} />
                       </span>
                       <span>
-                        <small>0{i + 1}</small>
+                        <small>{String(i + 1).padStart(2, "0")}</small>
                         {label}
                       </span>
                     </p>
-                    <Scene />
+                    {Scene ? <Scene /> : <GenericStreetScene icon={icon} />}
                   </a>
-                  {i < AREAS.length - 1 && (
+                  {i < n - 1 && (i + 1) % cols !== 0 && (
                     <span className="ss-link" aria-hidden="true">
                       <i />
                       <i />
@@ -201,7 +196,8 @@ export default function SocialPerspective() {
                     </span>
                   )}
                 </li>
-              ))}
+                );
+              })}
             </ol>
             <div className="ss-street" aria-hidden="true">
               {WALKERS.map((w, i) => (
@@ -230,13 +226,13 @@ export default function SocialPerspective() {
               ))}
             </div>
           </div>
-          <ReadAlong className="sp-caption" text={AREAS_TEXT} />
+          <ReadAlong className="sp-caption" text={text.areasText} />
         </div>
       </figure>
 
       {/* 3. On to the research areas */}
       <a href="#social-research-areas" className="sp-step sp-step-link">
-        <span aria-hidden="true">3</span> Explore Research Areas
+        <span aria-hidden="true">3</span> {text.step3}
       </a>
     </div>
   );

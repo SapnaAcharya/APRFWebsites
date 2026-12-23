@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { DURATION, EASE, STAGGER } from "@/components/motion/tokens";
+import type { HomeHowWeWorkVisualSettings } from "@/lib/content/home-how-we-work";
 
 export type WorkIconName = "research" | "consulting" | "dialogue" | "policy" | "partner";
 type IconName = WorkIconName;
@@ -9,14 +11,15 @@ type IconName = WorkIconName;
 /*
  * APRF's way of working, taken from the About text: "applied research,
  * high-level expert consulting, and collaborative policy dialogues to
- * formulate impactful policies." Edit the steps here.
+ * formulate impactful policies." The steps come from the database
+ * (HomeStep table); each step's key picks its icon below.
  */
-const STEPS: { title: string; icon: IconName }[] = [
-  { title: "Applied research", icon: "research" },
-  { title: "High-level expert consulting", icon: "consulting" },
-  { title: "Collaborative policy dialogues", icon: "dialogue" },
-  { title: "Impactful policies", icon: "policy" },
-];
+const ICON_NAMES: readonly IconName[] = ["research", "consulting", "dialogue", "policy", "partner"];
+
+const iconFor = (key: string): IconName =>
+  (ICON_NAMES as readonly string[]).includes(key) ? (key as IconName) : "research";
+
+export type HowWeWorkStep = { key: string; title: string; image?: { src: string; alt: string } };
 
 /** Line icons on a 48 x 48 grid. Also used by CollabPicker.tsx. */
 export function WorkIcon({ name }: { name: IconName }) {
@@ -76,63 +79,94 @@ export function WorkIcon({ name }: { name: IconName }) {
  * when scrolled into view; each step appears as the line reaches it.
  * Phones: the steps stack and the line runs down the left side.
  */
-export default function HowWeWork() {
-  const reduce = useReducedMotion();
-  const step = DURATION.draw / STEPS.length;
+export default function HowWeWork({
+  heading,
+  caption,
+  steps,
+  image,
+  visuals,
+}: {
+  heading: string;
+  caption: string;
+  steps: HowWeWorkStep[];
+  /** Optional faded background photo (Admin → Homepage → How APRF works). */
+  image?: string;
+  visuals: HomeHowWeWorkVisualSettings;
+}) {
+  const reduce = !!useReducedMotion();
+  const still = reduce || visuals.motion === "still";
+  const STEPS = steps.map((s) => ({ title: s.title, icon: iconFor(s.key), image: s.image }));
+  const step = DURATION.draw / Math.max(STEPS.length, 1);
+  const listStyle = {
+    "--hw-step-count": Math.max(STEPS.length, 1),
+    "--hw-line-right": `calc((100% - ${Math.max(STEPS.length - 1, 0) * 24}px) / ${Math.max(STEPS.length, 1)} - 32px)`,
+  } as React.CSSProperties;
+
+  if (STEPS.length === 0) return null;
 
   return (
     <motion.div
-      className="hw"
-      initial={reduce ? false : "hidden"}
+      className={image && visuals.background !== "none" ? "hw has-bg" : "hw"}
+      id="how-we-work"
+      data-hw-palette={visuals.palette}
+      data-hw-background={visuals.background}
+      data-hw-motion={visuals.motion}
+      style={image ? ({ "--hw-bg": `url(${JSON.stringify(image)})` } as React.CSSProperties) : undefined}
+      initial={still ? false : "hidden"}
       whileInView="show"
       viewport={{ once: true, amount: 0.4 }}
     >
       <div className="hw-head">
-        <span className="hw-label">How APRF works</span>
-        <span className="hw-caption">An interdisciplinary approach</span>
+        <span className="hw-label">{heading}</span>
+        <span className="hw-caption">{caption}</span>
       </div>
 
-      <ol className="hw-steps">
+      <ol className="hw-steps" style={listStyle}>
         {/* Connecting line behind the icons */}
-        <motion.li
+        {visuals.showConnector && <motion.li
           className="hw-line"
           aria-hidden="true"
           variants={{
-            hidden: { scaleX: 0, scaleY: 0 },
+            hidden: visuals.motion === "draw" ? { scaleX: 0, scaleY: 0 } : { opacity: 0 },
             show: {
+              opacity: 1,
               scaleX: 1,
               scaleY: 1,
-              transition: { duration: DURATION.draw, ease: EASE },
+              transition: { duration: still ? 0 : visuals.motion === "draw" ? DURATION.draw : DURATION.base, ease: EASE },
             },
           }}
         >
           {/* Keeps travelling from research to policy once drawn */}
-          {!reduce && <i className="hw-pulse" />}
-        </motion.li>
+          {!still && visuals.showPulse && <i className="hw-pulse" />}
+        </motion.li>}
 
         {STEPS.map((s, i) => (
           <motion.li
             key={s.title}
-            className={`hw-step${i === STEPS.length - 1 ? " is-goal" : ""}`}
+            className={`hw-step${visuals.highlightFinalStep && i === STEPS.length - 1 ? " is-goal" : ""}`}
             variants={{
-              hidden: { opacity: 0, y: 14 },
+              hidden: visuals.motion === "draw" ? { opacity: 0, y: 14 } : { opacity: 0 },
               show: {
                 opacity: 1,
                 y: 0,
                 transition: {
-                  duration: DURATION.base,
-                  delay: i * step + STAGGER,
+                  duration: still ? 0 : DURATION.base,
+                  delay: still ? 0 : i * step + STAGGER,
                   ease: EASE,
                 },
               },
             }}
           >
-            <span className="hw-icon">
-              <svg viewBox="0 0 48 48" aria-hidden="true">
-                <WorkIcon name={s.icon} />
-              </svg>
-            </span>
-            <span className="hw-num">0{i + 1}</span>
+            {visuals.showIcons && <span className="hw-icon">
+              {s.image ? (
+                <Image className="hw-photo" src={s.image.src} alt={s.image.alt} width={128} height={128} sizes="64px" />
+              ) : (
+                <svg viewBox="0 0 48 48" aria-hidden="true">
+                  <WorkIcon name={s.icon} />
+                </svg>
+              )}
+            </span>}
+            {visuals.showNumbers && <span className="hw-num">{String(i + 1).padStart(2, "0")}</span>}
             <strong>{s.title}</strong>
           </motion.li>
         ))}

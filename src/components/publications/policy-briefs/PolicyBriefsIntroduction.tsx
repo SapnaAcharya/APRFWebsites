@@ -1,6 +1,10 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { InsightsScene, PerspectivesScene, DecisionsScene } from "./PolicyBriefScenes";
+import { withGreen } from "@/lib/content/accent";
+import PagePhoto, { type PageImage } from "@/components/publications/graphics/PageImage";
+import type { PublicationsText } from "@/content/pages/publications";
+
 
 /*
  * About Policy Briefs: three parts, each a drawn scene beside its existing
@@ -9,54 +13,47 @@ import { InsightsScene, PerspectivesScene, DecisionsScene } from "./PolicyBriefS
  * Styles: .pb-* and .ps-* in src/styles/pages/publications/policy-briefs.css.
  */
 
+/* One drawing per card, in order */
+const SCENES = [InsightsScene, PerspectivesScene, DecisionsScene];
+
 const domains = [
   { name: "Economic", href: "/policy-research/economic", tone: "economic" },
   { name: "Social", href: "/policy-research/social", tone: "social" },
   { name: "Environmental", href: "/policy-research/environmental", tone: "environmental" },
 ];
 
-export default function PolicyBriefsIntroduction() {
+export default function PolicyBriefsIntroduction({
+  text,
+  images = [],
+}: {
+  text: PublicationsText["policyBriefs"]["intro"];
+  /** photos chosen in the admin, one per card in order; null keeps the drawing */
+  images?: (PageImage | null)[];
+}) {
   return (
     <section className="policy-briefs-intro section">
       <div className="container">
         <div className="policy-briefs-intro-heading">
           <div>
-            <span className="section-label">ABOUT POLICY BRIEFS</span>
-            <h2 className="section-heading">
-              Research Made Accessible.
-              <span className="green-text"> Insights Made Relevant.</span>
-            </h2>
+            <span className="section-label">{text.label}</span>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
           </div>
 
-          <p className="section-description">
-            Policy briefs communicate research findings and policy issues in
-            a focused, accessible format. They help readers engage with
-            evidence, understand key considerations, and explore relevant
-            policy perspectives.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <div className="pb-scenes fam-policy">
-          <article className="pb-scene-card">
-            <div className="pb-scene-art">
-              <InsightsScene />
+          {text.cards.map((card, i) => {
+            const Scene = SCENES[i % SCENES.length];
+            return (
+          <article className="pb-scene-card" key={i}>
+            <div className={`pb-scene-art${images[i] ? " has-photo" : ""}`}>
+              {images[i] ? <PagePhoto image={images[i]} className="pb-scene-photo" sizes="(max-width: 900px) 100vw, 360px" /> : <Scene />}
             </div>
-            <h3>Research-Based Insights</h3>
-            <p>
-              Presenting research and evidence in a concise format to help
-              readers understand important policy issues.
-            </p>
-          </article>
-
-          <article className="pb-scene-card">
-            <div className="pb-scene-art">
-              <PerspectivesScene />
-            </div>
-            <h3>Policy Perspectives</h3>
-            <p>
-              Highlighting relevant perspectives and considerations around
-              economic, social, and environmental policy.
-            </p>
+            <h3>{card.title}</h3>
+            <p>{card.description}</p>
+            {/* the domain links sit under the "perspectives" card */}
+            {i === 1 && (
             <ul className="pb-scene-links">
               {domains.map(({ name, href, tone }) => (
                 <li key={name}>
@@ -67,18 +64,10 @@ export default function PolicyBriefsIntroduction() {
                 </li>
               ))}
             </ul>
+            )}
           </article>
-
-          <article className="pb-scene-card">
-            <div className="pb-scene-art">
-              <DecisionsScene />
-            </div>
-            <h3>Informed Decisions</h3>
-            <p>
-              Making research knowledge more accessible to policymakers,
-              institutions, practitioners, and interested readers.
-            </p>
-          </article>
+            );
+          })}
         </div>
       </div>
     </section>

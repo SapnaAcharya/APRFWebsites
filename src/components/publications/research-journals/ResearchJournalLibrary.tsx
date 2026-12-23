@@ -5,8 +5,10 @@ import {
   Library,
 } from "lucide-react";
 import PublicationListing from "@/components/publications/PublicationListing";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-export default function ResearchJournalLibrary() {
+export default function ResearchJournalLibrary({ text }: { text: PublicationsText["researchJournals"]["library"] }) {
   return (
     <section
       className="research-journal-library section"
@@ -15,62 +17,48 @@ export default function ResearchJournalLibrary() {
       <div className="container">
         <div className="research-journal-library-heading">
           <div>
-            <span className="section-label">
-              JOURNAL COLLECTION
-            </span>
+            <span className="section-label">{text.label}</span>
 
-            <h2 className="section-heading">
-              Explore Research
-              <span className="green-text"> Journals</span>
-            </h2>
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
 
-            <p className="section-description">
-              A dedicated space for scholarly publications and
-              research-based contributions.
-            </p>
+            <p className="section-description">{text.description}</p>
           </div>
 
           <div className="research-journal-library-label">
             <Library size={19} />
-            <span>Research Journal Collection</span>
+            <span>{text.collectionLabel}</span>
           </div>
         </div>
 
         <PublicationListing
           categories="research-journals"
-          searchLabel="Search research journals"
+          searchLabel={text.searchLabel}
         >
         <div className="research-journal-empty">
           <div className="research-journal-empty-icon">
             <FileSearch size={35} strokeWidth={1.4} />
           </div>
 
-          <span className="research-journal-empty-label">
-            JOURNAL ARCHIVE
-          </span>
+          <span className="research-journal-empty-label">{text.emptyLabel}</span>
 
-          <h3>Research Journals Coming Soon</h3>
+          <h3>{text.emptyTitle}</h3>
 
-          <p>
-            Journal information and verified publications will be
-            featured here as materials become available. Please
-            revisit this collection for future academic and
-            research resources.
-          </p>
+          <p>{text.emptyText}</p>
 
           <Link
             href="/contact"
             className="research-journal-contact-link"
           >
-            Contact APRF
+            {text.contactAction}
             <ArrowRight size={17} />
           </Link>
         </div>
         </PublicationListing>
 
         <div className="research-journal-library-footer">
-          <span>APRF PUBLICATIONS</span>
-          <span>Research Journals</span>
+          {text.footer.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </div>
       </div>
     </section>

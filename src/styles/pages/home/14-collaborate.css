@@ -79,7 +79,7 @@
   font-weight: 600;
   text-align: left;
   cursor: pointer;
-  transition: background .3s ease, border-color .3s ease, color .3s ease;
+  transition: background .3s ease, border-color .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease;
 }
 
 .cp-tab:hover { color: #fff; border-color: rgba(113, 212, 155, .5); }
@@ -88,6 +88,8 @@
   background: rgba(57, 201, 121, .16);
   border-color: var(--aprf-mint);
   color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11, 41, 30, .1);
 }
 
 .cp-tab:focus-visible {
@@ -112,8 +114,7 @@
   color: #0b291e;
 }
 
-.cp-tab-icon svg,
-.cp-chip-icon {
+.cp-tab-icon svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
@@ -122,6 +123,9 @@
 }
 
 .cp-tab-icon svg { width: 22px; height: 22px; }
+.cp-artwork-motion,
+.cp-artwork-motion img { display: block; width: 24px; height: 24px; }
+.cp-artwork-motion img { object-fit: contain; }
 
 /* You → APRF → outcome */
 .cp-flow {
@@ -174,22 +178,14 @@
 .cp .hw-a-bubble,
 .cp .hw-a-tick { animation: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .cp-tab:is(:hover, .is-active) .hw-a-bar,
-  .cp-chip-icon .hw-a-bar { animation: hw-bar 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
-  .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(2),
-  .cp-chip-icon .hw-a-bar:nth-of-type(2) { animation-delay: .1s; }
-  .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(3),
-  .cp-chip-icon .hw-a-bar:nth-of-type(3) { animation-delay: .2s; }
-  .cp-tab:is(:hover, .is-active) .hw-a-dot,
-  .cp-chip-icon .hw-a-dot { animation: hw-dot 1.8s ease infinite both; }
-  .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(4),
-  .cp-chip-icon .hw-a-dot:nth-of-type(4) { animation-delay: .15s; }
-  .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(5),
-  .cp-chip-icon .hw-a-dot:nth-of-type(5) { animation-delay: .3s; }
-  .cp-tab:is(:hover, .is-active) .hw-a-bubble,
-  .cp-chip-icon .hw-a-bubble { animation: hw-bubble 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
-  .cp-tab:is(:hover, .is-active) .hw-a-bubble.is-reply,
-  .cp-chip-icon .hw-a-bubble.is-reply { animation-delay: .35s; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-bar { animation: hw-bar 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(2) { animation-delay: .1s; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-bar:nth-of-type(3) { animation-delay: .2s; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-dot { animation: hw-dot 1.8s ease infinite both; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(4) { animation-delay: .15s; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-dot:nth-of-type(5) { animation-delay: .3s; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-bubble { animation: hw-bubble 1.8s cubic-bezier(.22, 1, .36, 1) infinite both; }
+  .cp:not([data-cp-motion="still"]) .cp-tab:is(:hover, .is-active) .hw-a-bubble.is-reply { animation-delay: .35s; }
 }
 
 .cp-halo { fill: rgba(57, 201, 121, .12); }
@@ -200,9 +196,6 @@
   font-size: 17px;
   font-style: italic;
 }
-
-.cp-chip { fill: #0e3b2a; stroke: var(--aprf-mint); stroke-width: 1.5; }
-.cp-chip-icon { color: var(--aprf-mint); stroke-width: 3.5; }
 
 .cp-hub { fill: var(--aprf-green-ink); stroke: var(--aprf-mint); stroke-width: 1.5; }
 .cp-hub-halo {

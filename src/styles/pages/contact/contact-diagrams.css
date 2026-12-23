@@ -46,6 +46,7 @@
 }
 
 .cpath-art { display: block; width: 100%; height: auto; overflow: visible; }
+.cpath-uploaded-art { display: block; width: min(100%, 900px); height: auto; max-height: 360px; object-fit: contain; margin: 24px auto 0; }
 .cpath-art.is-narrow { display: none; max-width: 320px; margin: 0 auto; }
 
 .cpath-line-base { fill: none; stroke: #d6e6db; stroke-width: 2.5; }

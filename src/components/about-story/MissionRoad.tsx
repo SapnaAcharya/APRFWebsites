@@ -5,7 +5,11 @@ import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScro
 import SectionHeading from "@/components/ui/SectionHeading";
 import { EASE } from "@/components/motion/tokens";
 import { StepTag } from "./story";
-import { missionPrinciples } from "@/components/about/MissionSection";
+import { withEm } from "@/lib/content/accent";
+import type { MissionPrinciple } from "@/lib/content/mission";
+import { textGetter, type ContentMap } from "@/lib/content/text";
+import type { AboutText } from "@/content/pages/about";
+import type { AboutStoryVisualSettings } from "@/lib/content/about-story-visuals";
 
 /*
  * Mission → Vision as a road through a Nepali landscape, in perspective:
@@ -14,13 +18,11 @@ import { missionPrinciples } from "@/components/about/MissionSection";
  * the mission's three commitments are milestones along the road, and the
  * vision is the destination glowing on the horizon.
  *
- * The two statements below are APRF's official wording; do not edit.
+ * The mission and vision are APRF's official statements, stored once
+ * (home.mission, home.vision) and edited under Admin → Homepage. The
+ * heading and labels are edited in Admin → About content.
  * Styles: .mr-* in src/app/about/about-story.css.
  */
-const MISSION =
-  "Fostering sustainable development in Nepal and beyond through evidence-based, innovative policy research.";
-const VISION =
-  "To be the premier center for evidence-based policy innovation, driving sustainable impact both in Nepal and globally.";
 
 /* Road geometry (viewBox 0 0 600 520): edges meet towards the horizon */
 const HORIZON = 150;
@@ -58,28 +60,34 @@ function Pine({ x, y, k }: { x: number; y: number; k: number }) {
 }
 
 /* The three phrases of the mission sentence that the milestones stand for
-   (milestone number → exact phrase in MISSION). The sentence is never
-   retyped, only split around these phrases, so the wording stays verbatim. */
+   (milestone number → exact phrase in the mission). The sentence is never
+   retyped, only split around these phrases, so the wording stays verbatim.
+   A phrase missing from an edited mission is simply not highlighted. */
 const KEYS: [number, string][] = [
   [1, "evidence-based"],
   [2, "innovative policy research"],
   [3, "sustainable development"],
 ];
-const missionParts = (() => {
-  const re = new RegExp(`(${KEYS.map(([, k]) => k).join("|")})`, "i");
-  return MISSION.split(re).map((text) => {
+const KEY_PATTERN = new RegExp(`(${KEYS.map(([, k]) => k).join("|")})`, "i");
+const splitMission = (mission: string) =>
+  mission.split(KEY_PATTERN).map((text) => {
     const key = KEYS.find(([, k]) => k.toLowerCase() === text.toLowerCase());
     return { text, n: key ? key[0] : 0 };
   });
-})();
 
 /* The caption on the picture at each step of the walk */
-const captionFor = (step: number) =>
+const captionFor = (step: number, principles: MissionPrinciple[], labels: AboutText["mission"]) =>
   step === 0
-    ? "Setting out from our mission"
+    ? labels.startCaption
     : step <= 3
-      ? missionPrinciples[step - 1].title
-      : "Arriving at our vision";
+      ? (principles[step - 1]?.title ?? "")
+      : labels.endCaption;
+
+/* "Evidence-Based Research" → ["Evidence-Based", "Research"]; one word → [word, ""] */
+const splitLast = (title: string): [string, string] => {
+  const at = title.lastIndexOf(" ");
+  return at < 0 ? [title, ""] : [title.slice(0, at), title.slice(at + 1)];
+};
 
 /* Milestones, nearest first; labels alternate sides of the road */
 const STOPS = [
@@ -88,8 +96,20 @@ const STOPS = [
   { y: 200, side: 1 },
 ];
 
-export default function MissionRoad() {
-  const reduce = !!useReducedMotion();
+export default function MissionRoad({
+  text,
+  principles,
+  labels,
+  visuals,
+}: {
+  text: ContentMap;
+  principles: MissionPrinciple[];
+  labels: AboutText["mission"];
+  visuals: AboutStoryVisualSettings["mission"];
+}) {
+  const t = textGetter(text);
+  const missionParts = splitMission(t("home.mission"));
+  const reduce = !!useReducedMotion() || visuals.motion === "still";
   const show = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 14 },
     whileInView: { opacity: 1, y: 0 },
@@ -164,19 +184,20 @@ export default function MissionRoad() {
       ref={ref}
       className={`ui-section is-neutral mr${passed >= 4 ? " is-arrived" : ""}${hot === "vision" ? " is-vision-hot" : ""}`}
       id="mission"
+      data-mr-motion={visuals.motion}
+      data-mr-palette={visuals.palette}
     >
       <div className="mr-pin">
       <div className="ui-container mr-grid">
         <div className="mr-text">
           <StepTag ids={["mission", "vision"]} align="left" />
           <SectionHeading
-            title="The road to"
-            accent="our vision."
-            intro="Our mission is the path we walk every day; our vision is where it leads."
+            title={withEm(t("about.missionRoad.heading"))}
+            intro={t("about.missionRoad.introduction")}
           />
 
           <motion.article className="mr-card is-mission" {...show(0.1)}>
-            <span className="mr-card-kicker">Our mission · where the road begins</span>
+            <span className="mr-card-kicker">{t("about.missionRoad.missionLabel")}</span>
             <p>
               {missionParts.map((part, i) =>
                 part.n ? (
@@ -200,7 +221,7 @@ export default function MissionRoad() {
             <span className="mr-link-track">
               <motion.span className="mr-link-fill" style={{ scaleY: reduce ? 1 : linkFill }} />
             </span>
-            <span className="mr-link-text">leads to</span>
+            <span className="mr-link-text">{labels.link}</span>
           </div>
 
           <motion.article
@@ -210,8 +231,8 @@ export default function MissionRoad() {
             onMouseLeave={() => setHot(null)}
             {...show(0.25)}
           >
-            <span className="mr-card-kicker">Our vision · where the road leads</span>
-            <p>{VISION}</p>
+            <span className="mr-card-kicker">{t("about.missionRoad.visionLabel")}</span>
+            <p>{t("home.vision")}</p>
           </motion.article>
         </div>
 
@@ -219,28 +240,28 @@ export default function MissionRoad() {
           <svg viewBox="0 0 600 520" className="mr-svg">
             <defs>
               <linearGradient id="mr-road" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stopColor="#123c2b" />
-                <stop offset="1" stopColor="#123c2b" stopOpacity=".25" />
+                <stop offset="0" stopColor="var(--mr-road-color, #123c2b)" />
+                <stop offset="1" stopColor="var(--mr-road-color, #123c2b)" stopOpacity=".25" />
               </linearGradient>
               <linearGradient id="mr-sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#e8f3ec" />
-                <stop offset="1" stopColor="#fdf4e3" />
+                <stop offset="0" stopColor="var(--mr-sky-top, #e8f3ec)" />
+                <stop offset="1" stopColor="var(--mr-sky-bottom, #fdf4e3)" />
               </linearGradient>
               <linearGradient id="mr-ground" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0" stopColor="#d9eadf" />
-                <stop offset="1" stopColor="#f7f6f2" />
+                <stop offset="0" stopColor="var(--mr-ground-top, #d9eadf)" />
+                <stop offset="1" stopColor="var(--mr-ground-bottom, #f7f6f2)" />
               </linearGradient>
               <radialGradient id="mr-sun">
-                <stop offset="0" stopColor="#71d49b" stopOpacity=".9" />
-                <stop offset="1" stopColor="#71d49b" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--mr-sun-color, #71d49b)" stopOpacity=".9" />
+                <stop offset="1" stopColor="var(--mr-sun-color, #71d49b)" stopOpacity="0" />
               </radialGradient>
             </defs>
 
 
             {/* dawn sky, and the vision rising like the sun behind the mountains */}
             <rect x="0" y="0" width="600" height={HORIZON} fill="url(#mr-sky)" />
-            <rect x="0" y="0" width="600" height={HORIZON} className="mr-dawn" />
-            <g className="mr-sunrise">
+            {visuals.showSunrise && <rect x="0" y="0" width="600" height={HORIZON} className="mr-dawn" />}
+            {visuals.showSunrise && <g className="mr-sunrise">
               <circle cx={CX} cy={HORIZON - 30} r="90" fill="url(#mr-sun)" className="mr-glow" />
               <g className="mr-rays">
                 {Array.from({ length: 12 }, (_, i) => {
@@ -257,11 +278,11 @@ export default function MissionRoad() {
                 })}
               </g>
               <circle cx={CX} cy={HORIZON - 30} r="28" className="mr-sun-disc" />
-            </g>
+            </g>}
 
             {/* the Himalaya: far range with snow caps */}
-            <path d={`M${RANGE.map((q) => q.join(" ")).join(" L")} L600 ${HORIZON} L0 ${HORIZON} Z`} className="mr-range" />
-            {SNOW.map((i) => {
+            {visuals.showMountains && <path d={`M${RANGE.map((q) => q.join(" ")).join(" L")} L600 ${HORIZON} L0 ${HORIZON} Z`} className="mr-range" />}
+            {visuals.showMountains && SNOW.map((i) => {
               const pk = RANGE[i];
               const a = lerp(pk, RANGE[i - 1], 0.32);
               const b = lerp(pk, RANGE[i + 1], 0.32);
@@ -277,12 +298,12 @@ export default function MissionRoad() {
             })}
 
             {/* green hills */}
-            <path d={`M0 ${HORIZON - 14} C70 ${HORIZON - 34} 140 ${HORIZON - 30} 210 ${HORIZON - 12} S320 ${HORIZON - 6} 380 ${HORIZON - 16} S520 ${HORIZON - 38} 600 ${HORIZON - 18} V${HORIZON} H0 Z`} className="mr-hill" />
-            <path d={`M0 ${HORIZON - 2} C50 ${HORIZON - 14} 110 ${HORIZON - 12} 170 ${HORIZON - 2} Z M430 ${HORIZON} C480 ${HORIZON - 16} 550 ${HORIZON - 18} 600 ${HORIZON - 8} V${HORIZON} Z`} className="mr-hill is-near" />
+            {visuals.showMountains && <><path d={`M0 ${HORIZON - 14} C70 ${HORIZON - 34} 140 ${HORIZON - 30} 210 ${HORIZON - 12} S320 ${HORIZON - 6} 380 ${HORIZON - 16} S520 ${HORIZON - 38} 600 ${HORIZON - 18} V${HORIZON} H0 Z`} className="mr-hill" />
+            <path d={`M0 ${HORIZON - 2} C50 ${HORIZON - 14} 110 ${HORIZON - 12} 170 ${HORIZON - 2} Z M430 ${HORIZON} C480 ${HORIZON - 16} 550 ${HORIZON - 18} 600 ${HORIZON - 8} V${HORIZON} Z`} className="mr-hill is-near" /></>}
 
             {/* ground with terraced fields either side of the road */}
             <rect x="0" y={HORIZON} width="600" height={BOTTOM - HORIZON} fill="url(#mr-ground)" />
-            {TERRACES.map((y, k) => {
+            {visuals.showTerraces && TERRACES.map((y, k) => {
               const edge = halfWidth(y) + 8;
               const bow = 4 + k * 1.5;
               return (
@@ -292,14 +313,14 @@ export default function MissionRoad() {
                 </g>
               );
             })}
-            {TREES.map(([y, side, gap]) => {
+            {visuals.showTrees && TREES.map(([y, side, gap]) => {
               const k = scaleAt(y);
               return <Pine key={y} x={CX + side * (halfWidth(y) + gap * k)} y={y} k={k} />;
             })}
-            <g className="mr-flag">
+            {visuals.showFlag && <g className="mr-flag">
               <path d={`M${CX} ${HORIZON - 2} V${HORIZON - 58}`} />
               <path d={`M${CX} ${HORIZON - 58} L${CX + 30} ${HORIZON - 49} L${CX} ${HORIZON - 40} Z`} className="mr-flag-cloth" />
-            </g>
+            </g>}
             {/* drifting clouds and a few birds keep the sky alive */}
             <g className="mr-cloud is-1"><ellipse cx="0" cy="40" rx="30" ry="9" /><ellipse cx="14" cy="33" rx="17" ry="10" /><ellipse cx="-12" cy="35" rx="12" ry="8" /></g>
             <g className="mr-cloud is-2"><ellipse cx="0" cy="72" rx="24" ry="7" /><ellipse cx="9" cy="66" rx="13" ry="8" /></g>
@@ -309,7 +330,7 @@ export default function MissionRoad() {
               <path d="M24 50 q4 -4 8 0 q4 -4 8 0" />
               <path d="M14 70 q3.5 -3.5 7 0 q3.5 -3.5 7 0" />
             </g>
-            <text x={CX} y={HORIZON - 98} textAnchor="middle" className="mr-dest">VISION</text>
+            <text x={CX} y={HORIZON - 98} textAnchor="middle" className="mr-dest">{t("about.missionRoad.visionLabel").toUpperCase()}</text>
 
             {/* the road */}
             <path d={roadPath} fill="url(#mr-road)" />
@@ -318,14 +339,14 @@ export default function MissionRoad() {
             <line ref={trailRef} x1={CX} y1={BOTTOM} x2={CX} y2={reduce ? HORIZON + 6 : BOTTOM - 8} className="mr-trail" />
 
             {/* milestones: the mission's three commitments */}
-            {STOPS.map((s, i) => {
-              const p = missionPrinciples[i];
+            {visuals.showMilestones && STOPS.map((s, i) => {
+              const p = principles[i] ?? { number: String(i + 1).padStart(2, "0"), title: "" };
               const k = scaleAt(s.y);
               const postX = CX + s.side * (halfWidth(s.y) + 18 * k);
               const labelX = postX + s.side * 24 * k;
               return (
                 <motion.g
-                  key={p.title}
+                  key={i}
                   className={`mr-stop${lit(i + 1)}`}
                   onMouseEnter={() => setHot(i + 1)}
                   initial={reduce ? false : { opacity: 0, y: 10 }}
@@ -347,16 +368,16 @@ export default function MissionRoad() {
                     className="mr-stop-label"
                     style={{ fontSize: Math.min(16, Math.max(13, 17 * k)) }}
                   >
-                    {/* two lines, e.g. "Evidence-Based" / "Research" */}
-                    <tspan x={labelX} dy="-0.25em">{p.title.slice(0, p.title.lastIndexOf(" "))}</tspan>
-                    <tspan x={labelX} dy="1.2em">{p.title.slice(p.title.lastIndexOf(" ") + 1)}</tspan>
+                    {/* two lines, e.g. "Evidence-Based" / "Research" (one line for a single word) */}
+                    <tspan x={labelX} dy="-0.25em">{splitLast(p.title)[0]}</tspan>
+                    <tspan x={labelX} dy="1.2em">{splitLast(p.title)[1]}</tspan>
                   </text>
                 </motion.g>
               );
             })}
 
             {/* the walker (seen from behind), going up the road as the page scrolls */}
-            {!reduce && (
+            {!reduce && visuals.showWalker && (
               <g ref={walkerRef} className="mr-walker" transform={`translate(${CX} ${BOTTOM - 10}) scale(${scaleAt(BOTTOM - 10) * 2})`}>
                 <ellipse cx="0" cy="0" rx="9" ry="2.6" className="mr-walker-shadow" />
                 <path d="M-2.6 -13 L-2.6 0" className="mr-walker-leg is-l" />
@@ -369,12 +390,12 @@ export default function MissionRoad() {
               </g>
             )}
             {/* the start gate: the mission, where the road begins; drawn last so the walker steps out through it */}
-            <g className="mr-gate">
+            {visuals.showStartGate && <g className="mr-gate">
               <path d={`M${CX - 128} 520 V466 M${CX + 128} 520 V466`} className="mr-gate-post" />
               <rect x={CX - 92} y="474" width="184" height="26" rx="13" className="mr-gate-banner" />
-              <text x={CX} y="487" dy="0.35em" textAnchor="middle" className="mr-gate-text">MISSION</text>
+              <text x={CX} y="487" dy="0.35em" textAnchor="middle" className="mr-gate-text">{t("about.missionRoad.missionLabel").toUpperCase()}</text>
               <path d={`M${CX - 128} 487 H${CX - 92} M${CX + 92} 487 H${CX + 128}`} className="mr-gate-post" />
-            </g>
+            </g>}
           </svg>
           {/* what is happening in the picture, step by step */}
           <div className="mr-caption">
@@ -387,7 +408,7 @@ export default function MissionRoad() {
                 transition={{ duration: 0.25 }}
               >
                 <i className={`mr-caption-dot${passed >= 4 ? " is-done" : ""}`} />
-                {captionFor(passed)}
+                {captionFor(passed, principles, labels)}
               </motion.span>
             </AnimatePresence>
           </div>

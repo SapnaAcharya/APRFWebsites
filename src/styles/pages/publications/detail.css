@@ -1,0 +1,175 @@
+/* ==========================================================================
+   A publication's own page (src/app/publications/[slug]/page.tsx)
+     1. Hero: breadcrumb, tags, title, chips, download / read actions
+     2. Body: cover (real image or the type drawing) and summary
+   Research-area colour: --tone, from --domain-* (src/styles/base/foundation.css)
+   ========================================================================== */
+
+.pub-detail.tone-economic { --tone: var(--domain-economic); }
+.pub-detail.tone-social { --tone: var(--domain-social); }
+.pub-detail.tone-environmental { --tone: var(--domain-environmental); }
+.pub-detail.tone-none { --tone: var(--aprf-green-ink); }
+
+/* While the record loads: the height of a hero, so the page does not jump */
+.pub-detail-loading {
+  min-height: 60vh;
+  background: var(--aprf-deep);
+}
+
+/* 1. Hero */
+.pub-detail-hero {
+  position: relative;
+  padding: clamp(72px, 9vw, 110px) 0 clamp(40px, 5vw, 64px);
+  background:
+    radial-gradient(circle at 88% 10%, rgba(57, 201, 121, 0.16) 0 22%, transparent 23%),
+    var(--aprf-deep);
+  color: #ffffff;
+}
+
+.pub-detail-head { max-width: 900px; }
+
+.pub-detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.pub-detail-tags span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  color: var(--aprf-mint-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pub-detail-head h1 {
+  margin: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.pub-detail-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 15px;
+}
+
+.pub-detail-chips li { display: inline-flex; align-items: center; gap: 7px; }
+.pub-detail-chips svg { color: var(--aprf-mint); flex: none; }
+
+.pub-detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.pub-detail-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--aprf-green-ink);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.pub-detail-action small { font-weight: 500; opacity: 0.85; }
+
+.pub-detail-action:hover { background: var(--aprf-green); transform: translateY(-1px); }
+
+.pub-detail-action.is-secondary {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.pub-detail-action.is-secondary:hover { background: rgba(255, 255, 255, 0.08); }
+
+.pub-detail-action:focus-visible,
+.pub-detail-back:focus-visible {
+  outline: 3px solid var(--aprf-mint);
+  outline-offset: 3px;
+}
+
+/* 2. Body */
+.pub-detail-body {
+  display: grid;
+  grid-template-columns: minmax(200px, 320px) 1fr;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  padding: clamp(40px, 6vw, 72px) 0 clamp(56px, 8vw, 96px);
+}
+
+.pub-detail-cover {
+  --fam-ink: var(--tone);
+  --fam-soft: color-mix(in srgb, var(--tone) 16%, #ffffff);
+  --fam-mid: color-mix(in srgb, var(--tone) 35%, #ffffff);
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tone) 18%, #ffffff);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--tone) 6%, #ffffff);
+}
+
+.pub-detail-cover.has-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 14px;
+}
+
+.pub-detail-cover-art { height: 46%; }
+
+.pub-detail-text h2 {
+  margin: 0 0 12px;
+  color: var(--aprf-dark);
+  font-size: 22px;
+}
+
+.pub-detail-text p {
+  margin: 0 0 14px;
+  color: var(--aprf-dark);
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 68ch;
+  white-space: pre-line;
+}
+
+.pub-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  color: var(--aprf-green-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pub-detail-back:hover { text-decoration: underline; }
+
+@media (max-width: 760px) {
+  .pub-detail-body { grid-template-columns: 1fr; }
+  .pub-detail-cover { max-width: 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-detail-action { transition: none; }
+  .pub-detail-action:hover { transform: none; }
+}

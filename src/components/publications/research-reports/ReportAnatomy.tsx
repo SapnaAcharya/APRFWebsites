@@ -47,31 +47,14 @@ function MiniArt({ id }: { id: PartId }) {
   );
 }
 
-const parts: { id: PartId; side: "left" | "right"; title: string; description: string }[] = [
-  {
-    id: "depth",
-    side: "left",
-    title: "In-Depth Research",
-    description:
-      "Comprehensive examination of relevant questions and challenges across different areas of policy and development.",
-  },
-  {
-    id: "analysis",
-    side: "right",
-    title: "Analysis and Evidence",
-    description:
-      "Organized research findings, analysis, and supporting evidence to help readers understand complex issues.",
-  },
-  {
-    id: "resource",
-    side: "left",
-    title: "Knowledge Resources",
-    description:
-      "Structured research documents that make information and perspectives accessible to institutions, researchers, and interested readers.",
-  },
+/* Layout of each part; titles and descriptions come from the page wording */
+const layout: { id: PartId; side: "left" | "right" }[] = [
+  { id: "depth", side: "left" },
+  { id: "analysis", side: "right" },
+  { id: "resource", side: "left" },
 ];
 
-export default function ReportAnatomy() {
+export default function ReportAnatomy({ parts }: { parts: { title: string; description: string }[] }) {
   const reduce = useReducedMotion();
   const rise = (i: number) =>
     reduce
@@ -116,7 +99,9 @@ export default function ReportAnatomy() {
         </motion.div>
       </div>
 
-      {parts.map(({ id, side, title, description }, i) => (
+      {layout.map(({ id, side }, i) => {
+        const { title, description } = parts[i] ?? { title: "", description: "" };
+        return (
         <motion.div
           key={id}
           className={`ra-callout is-${side} ra-c-${id}`}
@@ -131,7 +116,8 @@ export default function ReportAnatomy() {
             <p>{description}</p>
           </div>
         </motion.div>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -1,24 +1,20 @@
 /**
- * APRF publication records — the single source for every publication page.
+ * APRF publications: shared types, labels and helpers.
  *
- * Only add a publication here once APRF has supplied or approved it.
- * Do not add placeholder, sample or guessed records. If a detail is not
- * known (date, author, cover, summary...), leave that field out: the pages
- * show only the fields that are present.
+ * The records themselves are added in the admin (Admin › Publications) and
+ * stored in the database (Publication model in prisma/schema.prisma). The
+ * pages read the published ones through src/lib/db/publications.ts, and
+ * client components get them from PublicationsProvider
+ * (src/components/publications/PublicationsContext.tsx).
  *
- * Files:
- *   - PDFs:          public/files/publications/<category>/<file>.pdf
- *                    → link: "/files/publications/<category>/<file>.pdf"
- *   - Cover images:  public/images/publication/<category>/<file>.jpg
- *                    → cover: "/images/publication/<category>/<file>.jpg"
- *   - External links (journal sites, DOIs) can be used as `link` directly.
+ * Only publish a record once APRF has supplied or approved it. If a detail is
+ * not known (date, author, cover, summary...), leave that field empty: the
+ * pages show only the fields that are present.
  *
  * A category page shows its "Coming Soon" state until it has at least one
- * record here. Search and filters appear only when there are records to
+ * published record. Search and filters appear only when there are records to
  * search or filter.
  */
-
-import { samplePublications } from "./samplePublications";
 
 export type PublicationCategory =
   | "policy-briefs"
@@ -35,9 +31,51 @@ export type PublicationCategory =
 
 export type PublicationDomain = "Economic" | "Social" | "Environmental";
 
+/** Every category, in the order the admin lists them. */
+export const PUBLICATION_CATEGORIES: PublicationCategory[] = [
+  "research-articles",
+  "research-journals",
+  "research-reports",
+  "review-papers",
+  "policy-briefs",
+  "policy-recommendations",
+  "opinions-and-views",
+  "perspective-papers",
+  "aprf-bulletin",
+  "study-reports",
+  "blogs",
+];
+
+export const PUBLICATION_DOMAINS: PublicationDomain[] = ["Economic", "Social", "Environmental"];
+
+export function isPublicationCategory(value: unknown): value is PublicationCategory {
+  return typeof value === "string" && (PUBLICATION_CATEGORIES as string[]).includes(value);
+}
+
+export function isPublicationDomain(value: unknown): value is PublicationDomain {
+  return typeof value === "string" && (PUBLICATION_DOMAINS as string[]).includes(value);
+}
+
+/** The page that lists each category. */
+export const categoryPaths: Record<PublicationCategory, string> = {
+  "research-articles": "/publications/research-articles",
+  "research-journals": "/publications/research-journals",
+  "research-reports": "/publications/research-reports",
+  "review-papers": "/publications/review-papers",
+  "policy-briefs": "/publications/policy-briefs",
+  "policy-recommendations": "/publications/policy-recommendations",
+  "opinions-and-views": "/publications/opinions-and-views",
+  "perspective-papers": "/publications/perspectives",
+  "aprf-bulletin": "/publications/aprf-bulletin",
+  "study-reports": "/publications/study-reports-and-blogs",
+  blogs: "/publications/study-reports-and-blogs",
+};
+
 export interface Publication {
   /** Unique, stable id, e.g. "policy-brief-2027-01". */
   id: string;
+  /** The publication's own page, e.g. "/publications/<slug>". Not set on samples. */
+  href?: string;
   /** Exact title as published by APRF. */
   title: string;
   category: PublicationCategory;
@@ -47,6 +85,8 @@ export interface Publication {
   date?: string;
   /** Author names exactly as credited. */
   authors?: string[];
+  /** Key points of the item, one per entry (APRF Bulletin highlights). */
+  highlights?: string[];
   /** APRF research domain the publication belongs to. */
   domain?: PublicationDomain;
   /** Specific topic, e.g. "Climate Action" (use official area titles). */
@@ -63,8 +103,6 @@ export interface Publication {
   sample?: boolean;
 }
 
-export const publications: Publication[] = [];
-
 /**
  * Sample records (samplePublications.ts) are added only when
  * NEXT_PUBLIC_SAMPLE_PUBLICATIONS=1 is set, e.g. in .env.local for a local
@@ -72,10 +110,6 @@ export const publications: Publication[] = [];
  */
 export const SHOW_SAMPLE_PUBLICATIONS =
   process.env.NEXT_PUBLIC_SAMPLE_PUBLICATIONS === "1";
-
-const allPublications: Publication[] = SHOW_SAMPLE_PUBLICATIONS
-  ? [...publications, ...samplePublications]
-  : publications;
 
 export const categoryLabels: Record<PublicationCategory, string> = {
   "policy-briefs": "Policy Brief",
@@ -91,15 +125,18 @@ export const categoryLabels: Record<PublicationCategory, string> = {
   blogs: "Blog",
 };
 
-/** Records in the given categories, newest first (undated last). */
-export function getPublications(
+/** The records in the given categories (keeps their order). */
+export function filterPublications(
+  records: Publication[],
   categories: PublicationCategory | PublicationCategory[],
 ): Publication[] {
   const wanted = Array.isArray(categories) ? categories : [categories];
+  return records.filter((item) => wanted.includes(item.category));
+}
 
-  return allPublications
-    .filter((item) => wanted.includes(item.category))
-    .sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
+/** Newest first; undated records last. */
+export function sortPublications(records: Publication[]): Publication[] {
+  return [...records].sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""));
 }
 
 /** Formats "2027-03-15" → "15 March 2027", "2027-03" → "March 2027". */

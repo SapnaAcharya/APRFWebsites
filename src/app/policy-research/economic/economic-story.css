@@ -30,19 +30,19 @@
 }
 .economic-hero-photo img {
   object-fit: cover;
-  object-position: 60% 28%;
+  object-position: var(--hero-pos, 60% 28%);
 }
 .economic-hero-photo::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(11, 41, 30, 0.92) 0%, rgba(11, 41, 30, 0.78) 34%, rgba(11, 41, 30, 0.3) 62%, rgba(11, 41, 30, 0.08) 100%),
-    linear-gradient(0deg, rgba(11, 41, 30, 0.45) 0%, transparent 35%);
+    linear-gradient(90deg, rgb(11 41 30 / calc(0.92 * var(--hero-wash, 1))) 0%, rgb(11 41 30 / calc(0.78 * var(--hero-wash, 1))) 34%, rgb(11 41 30 / calc(0.3 * var(--hero-wash, 1))) 62%, rgb(11 41 30 / calc(0.08 * var(--hero-wash, 1))) 100%),
+    linear-gradient(0deg, rgb(11 41 30 / calc(0.45 * var(--hero-wash, 1))) 0%, transparent 35%);
 }
 @media (max-width: 760px) {
   .economic-hero-photo::after {
-    background: linear-gradient(180deg, rgba(11, 41, 30, 0.7) 0%, rgba(11, 41, 30, 0.86) 100%);
+    background: linear-gradient(180deg, rgb(11 41 30 / calc(0.7 * var(--hero-wash, 1))) 0%, rgb(11 41 30 / calc(0.86 * var(--hero-wash, 1))) 100%);
   }
 }
 .economic-hero.is-compact .economic-hero-container {
@@ -148,7 +148,8 @@
   text-align: center;
 }
 .pv-nodes {
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+  /* --pv-count: number of items shown (set only when an item is hidden in the admin) */
+  display: grid; grid-template-columns: repeat(var(--pv-count, 4), minmax(0, 1fr)); gap: 18px;
   margin: 0; padding: 0; list-style: none;
 }
 .pv-nodes li {
@@ -202,7 +203,7 @@
   box-shadow: 0 0 0 10px var(--aprf-light), 0 18px 40px -20px rgba(11, 41, 30, 0.7);
 }
 .pv-center small {
-  color: #8bd9a9; font-family: "DM Sans", sans-serif; font-size: 10.5px; font-weight: 700;
+  color: #8bd9a9; font-family: "DM Sans", sans-serif; font-size: 11px; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
 }
 .pv-forces { margin: 0; padding: 0; list-style: none; }
@@ -215,6 +216,12 @@
 }
 .pv-force-label {
   padding: 3px 8px; border-radius: 8px; background: #ffffff;
+}
+/* A node's description (admin, optional): kept for screen readers and as a
+   tooltip on the ring, so the ring layout never changes; shown on phones */
+.pv-force-desc {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
 }
 .pv-force-icon {
   display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%;
@@ -253,6 +260,10 @@
     padding: 14px 10px; border-radius: 14px; background: var(--aprf-light);
   }
   .pv-forces .pv-force-label { background: transparent; padding: 0; }
+  .pv-forces .pv-force-desc {
+    position: static; width: auto; height: auto; overflow: visible; clip: auto; clip-path: none; white-space: normal;
+    color: var(--aprf-muted, #5b6b63); font-size: 12.5px; font-weight: 400; line-height: 1.45;
+  }
   .pv-forces::before {
     content: "↑ each contributes to the centre"; grid-column: 1 / -1; order: -1;
     color: var(--aprf-green-ink, #0b7a3e); font-size: 12px; font-weight: 700; text-align: center;
@@ -306,6 +317,13 @@
   box-shadow: 0 12px 26px -18px rgba(17, 155, 80, 0.6);
 }
 .pv-nodes li { gap: 14px; }
+/* A picture chosen in the admin instead of the drawing: same tile size, corners and shadow */
+.pv-illus-image { aspect-ratio: 160 / 110; object-fit: cover; background: #edf5ef; }
+/* Optional line under an item title (admin) */
+.pv-node-desc {
+  display: block; max-width: 30ch; margin-top: -6px;
+  color: var(--aprf-muted, #5b6b63); font-size: 14px; font-weight: 400; line-height: 1.5;
+}
 
 /* Pinned hub while the Bigger Picture text scrolls past (desktop, tall enough) */
 @media (min-width: 1001px) and (min-height: 700px) {
@@ -399,7 +417,8 @@
    screens, a pinned vertical tracker beside them on wide screens. */
 .ef-rail { position: relative; margin: 0 0 40px; }
 .ef-rail ol {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px;
+  /* --cols: number of areas (set by the rail), at most 5 per row */
+  display: grid; grid-template-columns: repeat(var(--cols, 5), minmax(0, 1fr)); gap: 10px;
   margin: 0; padding: 0; list-style: none;
 }
 .ef-rail a {
@@ -787,7 +806,13 @@
    with its expected contribution as a chip on the line. ResearchJourney.tsx */
 .economic-approach.section { padding-top: clamp(24px, 3vw, 40px); padding-bottom: clamp(36px, 4vw, 56px); }
 .economic-approach .economic-approach-heading { margin-bottom: 44px; }
-.rj { position: relative; max-width: 1100px; margin: 0 auto; }
+.rj { --journey-accent: var(--aprf-green); position: relative; max-width: 1100px; margin: 0 auto; overflow-x: clip; }
+.rj[data-journey-palette="green"] { --journey-accent: #16814a; }
+.rj[data-journey-palette="blue"] { --journey-accent: #28658a; }
+.rj[data-journey-palette="gold"] { --journey-accent: #a47722; }
+.rj[data-journey-palette="domain"] { --journey-accent: var(--aprf-green); }
+.rj .rj-fill, .rj .rj-dot { background-color: var(--journey-accent); }
+.rj[data-journey-motion="still"] *, .rj[data-journey-motion="still"] *::before, .rj[data-journey-motion="still"] *::after { animation: none !important; }
 .rj-line {
   position: absolute; left: calc(50% - 1.5px); top: 24px; bottom: 24px; width: 3px;
   border-radius: 3px; background: #dbe9e0;
@@ -869,7 +894,7 @@
 }
 .rj-handoff small {
   display: block; color: var(--aprf-green-ink, #0b7a3e);
-  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
 }
 
 /* Reveal (only once the script runs: .is-anim) */

@@ -8,8 +8,11 @@ import {
   ArrowUpRight,
   FolderKanban,
 } from "lucide-react";
+import { renderAccent } from "@/lib/content/accent";
+import type { ProjectsLandingText } from "@/content/pages/projects";
 
-export default function ProjectsHero() {
+/* Wording: Admin → Page wording → Projects (src/content/pages/projects.ts). */
+export default function ProjectsHero({ text }: { text: ProjectsLandingText["hero"] }) {
   const scrollToProjects = () => {
     document.getElementById("project-categories")?.scrollIntoView({
       behavior: "smooth",
@@ -36,19 +39,12 @@ export default function ProjectsHero() {
 
           <div className="projects-hero-label">
             <span />
-            RESEARCH. COLLABORATION. DEVELOPMENT.
+            {text.label}
           </div>
 
-          <h1>
-            Turning Research
-            <span> Into Real-World Impact.</span>
-          </h1>
+          <h1>{renderAccent(text.heading, (s, k) => <span key={k}>{s}</span>)}</h1>
 
-          <p>
-            Explore the projects and initiatives of Apex Policy Research
-            Foundation, bringing research, policy perspectives and
-            development priorities into focus.
-          </p>
+          <p>{text.description}</p>
 
           <div className="projects-hero-actions">
             <button
@@ -56,7 +52,7 @@ export default function ProjectsHero() {
               onClick={scrollToProjects}
               className="projects-hero-primary"
             >
-              Explore Our Projects
+              {text.primaryAction}
               <ArrowDown size={18} />
             </button>
 
@@ -64,7 +60,7 @@ export default function ProjectsHero() {
               href="/contact"
               className="projects-hero-secondary"
             >
-              Connect With APRF
+              {text.secondaryAction}
               <ArrowUpRight size={18} />
             </Link>
           </div>
@@ -77,7 +73,7 @@ export default function ProjectsHero() {
           transition={{ delay: 0.7, duration: 0.8 }}
         >
           <FolderKanban size={19} />
-          <span>PROJECTS & INITIATIVES</span>
+          <span>{text.caption}</span>
         </motion.div>
 
         <button
@@ -86,7 +82,7 @@ export default function ProjectsHero() {
           onClick={scrollToProjects}
           aria-label="Scroll to project categories"
         >
-          <span>DISCOVER OUR WORK</span>
+          <span>{text.scrollLabel}</span>
           <ArrowDown size={17} />
         </button>
       </div>

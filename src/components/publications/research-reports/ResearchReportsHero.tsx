@@ -1,5 +1,6 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
@@ -9,12 +10,14 @@ import {
 } from "lucide-react";
 import PublicationsBreadcrumb from "@/components/publications/PublicationsBreadcrumb";
 import HeroPhoto from "@/components/publications/graphics/HeroPhoto";
+import { withSpan } from "@/lib/content/accent";
+import type { PublicationHeroText } from "@/content/pages/publications";
 
-export default function ResearchReportsHero() {
+export default function ResearchReportsHero({ text }: { text: PublicationHeroText }) {
   return (
     <section className="research-reports-hero">
-      <PublicationsBreadcrumb current="Research Reports" />
-      <HeroPhoto name="research" />
+      <PublicationsBreadcrumb current={text.breadcrumb} />
+      <HeroPhoto name="research-reports" fallback="research" />
 
       <div className="research-reports-hero-overlay" />
 
@@ -27,26 +30,19 @@ export default function ResearchReportsHero() {
         >
           <span className="research-reports-eyebrow">
             <FileText size={16} />
-            APRF RESEARCH & KNOWLEDGE
+            {text.label}
           </span>
 
-          <h1>
-            Research Reports.
-            <span> Evidence for Better Understanding.</span>
-          </h1>
+          <h1>{withSpan(text.heading)}</h1>
 
-          <p>
-            Explore comprehensive research documents, analytical
-            perspectives, and knowledge resources addressing important
-            policy and development issues.
-          </p>
+          <p>{text.description}</p>
 
           <div className="research-reports-hero-actions">
             <a
               href="#research-report-library"
               className="primary-button"
             >
-              Explore Reports
+{text.primaryAction}
               <ArrowDown size={17} />
             </a>
 
@@ -54,7 +50,7 @@ export default function ResearchReportsHero() {
               href="/contact"
               className="research-reports-secondary-link"
             >
-              Contact APRF
+{text.secondaryAction}
               <ArrowUpRight size={17} />
             </Link>
           </div>
@@ -66,17 +62,19 @@ export default function ResearchReportsHero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
         >
-          <span>RESEARCH</span>
-          <div />
-          <span>DOCUMENTATION</span>
-          <div />
-          <span>INSIGHTS</span>
+          {(text.side ?? []).map((word, i) => (
+            <Fragment key={i}>
+              {i > 0 && <div />}
+              <span>{word}</span>
+            </Fragment>
+          ))}
         </motion.div>
       </div>
 
       <div className="research-reports-hero-bottom">
-        <span>APEX POLICY RESEARCH FOUNDATION</span>
-        <span>RESEARCH · EVIDENCE · KNOWLEDGE</span>
+        {text.bottom.map((line, i) => (
+          <span key={i}>{line}</span>
+        ))}
       </div>
     </section>
   );

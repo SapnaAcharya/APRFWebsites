@@ -10,68 +10,29 @@ import {
   Globe2,
   ArrowUpRight,
   CheckCircle2,
+  type LucideIcon,
 } from "lucide-react";
+import type { AboutValue } from "@/lib/content/about";
+import { renderAccent } from "@/lib/content/accent";
+import { textGetter, type ContentMap } from "@/lib/content/text";
+import type { AboutText } from "@/content/pages/about";
 
-export const values = [
-  {
-    id: "integrity",
-    number: "01",
-    title: "Integrity",
-    subtitle: "Trust and Transparency",
-    description:
-      "We champion institutional trust through transparent methodologies, verified sources, and completely independent analysis.",
-    commitments: [
-      "Transparent research processes",
-      "Evidence-based recommendations",
-      "Independent and unbiased analysis",
-    ],
-    Icon: ShieldCheck,
-    color: "blue",
-  },
-  {
-    id: "excellence",
-    number: "02",
-    title: "Excellence",
-    subtitle: "High-quality research and analysis",
-    description:
-      "We persistently pursue the highest quality in our research, analysis, and outputs, setting a benchmark for policy transformation and institutional impact.",
-    Icon: Award,
-    color: "purple",
-  },
-  {
-    id: "collaboration",
-    number: "03",
-    title: "Collaboration",
-    subtitle: "Working together for greater impact",
-    description:
-      "We believe the best policies are co-created, actively uniting diverse experts, policymakers, and communities to build shared solutions.",
-    Icon: Handshake,
-    color: "rose",
-  },
-  {
-    id: "non-partisanship",
-    number: "04",
-    title: "Non-Partisanship",
-    subtitle: "Evidence over politics",
-    description:
-      "We maintain absolute independence. Our work relies entirely on rigorous evidence and objective analysis to deliver trusted insights.",
-    Icon: Scale,
-    color: "teal",
-  },
-  {
-    id: "global-perspective",
-    number: "05",
-    title: "Global Perspective",
-    subtitle: "Local solutions, global insights",
-    description:
-      "We ground our research deeply in Nepal's unique realities while drawing on international benchmarks to adapt the world's best policy practices.",
-    Icon: Globe2,
-    color: "green",
-  },
-];
+/* Value text comes from the database (InstitutionalValue table) and is
+   passed in by the page. Each value's key picks its icon here. */
+const VALUE_ICONS: Record<string, LucideIcon> = {
+  integrity: ShieldCheck,
+  excellence: Award,
+  collaboration: Handshake,
+  "non-partisanship": Scale,
+  "global-perspective": Globe2,
+};
 
-export default function InstitutionalValues() {
-  const [activeValue, setActiveValue] = useState("integrity");
+export default function InstitutionalValues({ items, text, labels }: { items: AboutValue[]; text: ContentMap; labels: AboutText["valuesPage"] }) {
+  const t = textGetter(text);
+  const values = items.map((v) => ({ ...v, Icon: VALUE_ICONS[v.id] ?? ShieldCheck }));
+  const [activeValue, setActiveValue] = useState(values[0]?.id ?? "");
+
+  if (values.length === 0) return null;
 
   const selectedValue =
     values.find((value) => value.id === activeValue) || values[0];
@@ -88,16 +49,13 @@ export default function InstitutionalValues() {
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6 }}
         >
-          <span className="section-label">Our Institutional Values</span>
+          <span className="section-label">{t("about.valuesPage.label")}</span>
 
           <h2 className="section-heading">
-            The principles that <span>guide us</span>
+            {renderAccent(t("about.valuesPage.heading"), (s, k) => <span key={k}>{s}</span>)}
           </h2>
 
-          <p className="section-description">
-            Five core values shape our institutional identity, guide our work,
-            and strengthen our commitment to meaningful impact.
-          </p>
+          <p className="section-description">{t("about.valuesPage.introduction")}</p>
         </motion.div>
 
         <div className="values-layout">
@@ -115,7 +73,7 @@ export default function InstitutionalValues() {
 
             <div className="values-center">
               <div className="values-center-mark">APRF</div>
-              <span>Research · Policy · Impact</span>
+              <span>{labels.tagline}</span>
             </div>
 
             {values.map((value, index) => {
@@ -158,11 +116,11 @@ export default function InstitutionalValues() {
                     <SelectedIcon size={31} strokeWidth={1.7} />
                   </div>
                   <span className="values-detail-number">
-                    VALUE {selectedValue.number}
+                    {labels.numberLabel} {selectedValue.number}
                   </span>
                 </div>
 
-                <span className="values-detail-eyebrow">Our Value</span>
+                <span className="values-detail-eyebrow">{t("about.valuesPage.detailLabel")}</span>
                 <h3>{selectedValue.title}</h3>
                 <h4>{selectedValue.subtitle}</h4>
 
@@ -172,7 +130,7 @@ export default function InstitutionalValues() {
 
                 {selectedValue.commitments && (
                   <div className="values-commitments">
-                    <h5>Our Commitments</h5>
+                    <h5>{labels.commitments}</h5>
 
                     {selectedValue.commitments.map((commitment) => (
                       <div className="values-commitment" key={commitment}>
@@ -184,7 +142,7 @@ export default function InstitutionalValues() {
                 )}
 
                 <div className="values-detail-footer">
-                  <span>Explore our five institutional values</span>
+                  <span>{t("about.valuesPage.hint")}</span>
                   <ArrowUpRight size={19} />
                 </div>
               </motion.article>
@@ -192,7 +150,7 @@ export default function InstitutionalValues() {
 
             <div className="values-selection-hint">
               <span className="values-hint-dot" />
-              Select any value to explore its guiding principle
+              {labels.hint}
             </div>
           </div>
         </div>
@@ -204,11 +162,8 @@ export default function InstitutionalValues() {
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <span>Five values. One shared commitment.</span>
-          <p>
-            Guiding our research with responsibility, independence, and a
-            commitment to lasting impact.
-          </p>
+          <span>{t("about.valuesPage.closingTitle")}</span>
+          <p>{t("about.valuesPage.closing")}</p>
         </motion.div>
       </div>
     </section>

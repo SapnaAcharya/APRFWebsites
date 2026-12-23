@@ -9,83 +9,56 @@ import { type ComponentType } from "react";
 import { DURATION, EASE } from "@/components/motion/tokens";
 import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "./domainIcons";
 import DomainConverge from "./DomainConverge";
+import type { HomeText } from "@/content/pages/home";
+import type { HomeResearchVisualSettings } from "@/lib/content/home-research-visuals";
 
 /** Colour coding: economic = navy, social = crimson, environmental = green. */
 export type DomainTone = "economic" | "social" | "environmental";
 
-interface ResearchDomain {
-  number: string;
-  tone: DomainTone;
+export interface ResearchDomainCardData {
+  slug: string;
   title: string;
-  shortTitle: string;
   description: string;
   topics: string[];
   image: string;
+  imageAlt?: string;
+}
+
+interface ResearchDomainCard extends ResearchDomainCardData {
+  number: string;
+  shortTitle: string;
+  tone: DomainTone;
   href: string;
   Icon: ComponentType<{ size?: number; strokeWidth?: number }>;
 }
 
-const researchDomains: ResearchDomain[] = [
-  {
-    number: "01",
-    tone: "economic",
-    title: "Economic Policy Research",
-    shortTitle: "Economic Policy",
-    description:
-      "Exploring economic challenges, opportunities, and policy choices that influence Nepal's development.",
-    topics: [
-      "Fiscal & Monetary Policy",
-      "Industrial, Investment & Trade Policy",
-      "Labor, Employment & Migration Policy",
-      "Digital Economy & Innovation Policy",
-      "Fiscal Federalism",
-    ],
-    image: "/images/research/economic-policy.webp",
-    href: "/policy-research/economic",
-    Icon: EconomicIcon,
-  },
-  {
-    number: "02",
-    tone: "social",
-    title: "Social Policy Research",
-    shortTitle: "Social Policy",
-    description:
-      "Examining social challenges and policy priorities that contribute to inclusive and equitable development.",
-    topics: [
-      "Education Policy",
-      "Healthcare Policy",
-      "Water and Sanitation Policy",
-    ],
-    image: "/images/research/social-policy.webp",
-    href: "/policy-research/social",
-    Icon: SocialIcon,
-  },
-  {
-    number: "03",
-    tone: "environmental",
-    title: "Environmental Policy Research",
-    shortTitle: "Environmental Policy",
-    description:
-      "Exploring environmental challenges and sustainable approaches for Nepal's long-term development.",
-    topics: [
-      "Climate Action",
-      "Green Economy",
-      "Pollution Control and Waste Management",
-    ],
-    image: "/images/research/environmental-policy.webp",
-    href: "/policy-research/environmental",
-    Icon: EnvironmentalIcon,
-  },
-];
+const DOMAIN_PRESENTATION: Record<string, Omit<ResearchDomainCard, keyof ResearchDomainCardData | "number" | "shortTitle" | "image" | "imageAlt">> = {
+  economic: { tone: "economic", href: "/policy-research/economic", Icon: EconomicIcon },
+  social: { tone: "social", href: "/policy-research/social", Icon: SocialIcon },
+  environmental: { tone: "environmental", href: "/policy-research/environmental", Icon: EnvironmentalIcon },
+};
+
+function prepareCards(domains: ResearchDomainCardData[]): ResearchDomainCard[] {
+  return domains.map((domain, index) => {
+    const presentation = DOMAIN_PRESENTATION[domain.slug] ?? DOMAIN_PRESENTATION.economic;
+    return {
+      ...domain,
+      number: String(index + 1).padStart(2, "0"),
+      shortTitle: domain.title.replace(/\s+Research$/i, ""),
+      ...presentation,
+    };
+  });
+}
 
 /**
  * The three research domains as white cards (photo on top), in the same
  * light layout as the rest of the site.
  *
- * Edit text and photos in the researchDomains array above.
+ * Card copy and topics are supplied by the database; the domain's visual
+ * treatment (colour, icon and destination) remains in this component.
  * Styles: .dc-* in src/app/home.css.
  */
-function DomainCards({ domains }: { domains: ResearchDomain[] }) {
+function DomainCards({ domains, linkText, cardMotion, showIcons }: { domains: ResearchDomainCard[]; linkText: string; cardMotion: HomeResearchVisualSettings["cardMotion"]; showIcons: boolean }) {
   const reduce = useReducedMotion();
 
   return (
@@ -96,15 +69,15 @@ function DomainCards({ domains }: { domains: ResearchDomain[] }) {
           <motion.li
             key={d.number}
             className={`dc-card tone-${d.tone}`}
-            initial={reduce ? false : { opacity: 0, y: 40 }}
+            initial={reduce || cardMotion === "still" ? false : cardMotion === "rise" ? { opacity: 0, y: 40 } : { opacity: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: i * 0.12, ease: EASE }}
+            transition={{ duration: cardMotion === "still" ? 0 : 0.7, delay: reduce || cardMotion === "still" ? 0 : i * 0.12, ease: EASE }}
           >
             <div className="dc-photo">
               <Image
                 src={d.image}
-                alt=""
+                alt={d.imageAlt ?? ""}
                 fill
                 sizes="(max-width: 900px) 100vw, 400px"
               />
@@ -113,23 +86,23 @@ function DomainCards({ domains }: { domains: ResearchDomain[] }) {
 
             <div className="dc-body">
               <div className="dc-head">
-                <span className="dc-icon">
-                  <Icon size={24} strokeWidth={3.6} />
-                </span>
+                {showIcons && <span className="dc-icon"><Icon size={24} strokeWidth={3.6} /></span>}
                 <span className="dc-category">{d.shortTitle}</span>
               </div>
 
               <h3>{d.title}</h3>
               <p>{d.description}</p>
 
-              <ul className="dc-topics" aria-label={`${d.shortTitle} areas`}>
-                {d.topics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
+              {d.topics.length > 0 && (
+                <ul className="dc-topics" aria-label={`${d.shortTitle} areas`}>
+                  {d.topics.map((topic) => (
+                    <li key={topic}>{topic}</li>
+                  ))}
+                </ul>
+              )}
 
               <Link href={d.href} className="dc-link">
-                Explore Research <ArrowUpRight size={17} />
+                {linkText} <ArrowUpRight size={17} />
               </Link>
             </div>
           </motion.li>
@@ -139,8 +112,25 @@ function DomainCards({ domains }: { domains: ResearchDomain[] }) {
   );
 }
 
-export default function ResearchDomains() {
+export default function ResearchDomains({
+  label,
+  heading,
+  introduction,
+  domains,
+  text,
+  visuals,
+}: {
+  label: string;
+  heading: string;
+  introduction: string;
+  domains: ResearchDomainCardData[];
+  text: HomeText["research"];
+  visuals: HomeResearchVisualSettings;
+}) {
   const reduceIntro = useReducedMotion();
+  const bySlug = new Map(domains.map((domain) => [domain.slug, domain]));
+  const orderedDomains = visuals.order.map((slug) => bySlug.get(slug)).filter((domain): domain is ResearchDomainCardData => !!domain);
+  const cards = prepareCards([...orderedDomains, ...domains.filter((domain) => !visuals.order.includes(domain.slug as (typeof visuals.order)[number]))]);
 
   return (
     <section className="research-domains" id="research-domains">
@@ -156,7 +146,7 @@ export default function ResearchDomains() {
             viewport={{ once: true }}
             transition={{ duration: DURATION.base, ease: EASE }}
           >
-            OUR RESEARCH DOMAINS
+            {label}
           </motion.span>
 
           <div className="research-domains-heading-content">
@@ -165,22 +155,22 @@ export default function ResearchDomains() {
               <TextReveal
                 as="h2"
                 className="section-heading"
-                text="Three Areas. *One Shared Purpose.*"
+                text={heading}
               />
               <TextReveal
                 variant="fade"
                 delay={0.4}
-                text="Explore the interconnected research domains through which APRF examines policy challenges, generates insights, and contributes to development discussions."
+                text={introduction}
               />
             </div>
 
             {/* The headline as a picture: three domains flowing into one purpose */}
-            <DomainConverge />
+            {visuals.diagramVisible && <DomainConverge text={text} domains={orderedDomains} settings={visuals} />}
           </div>
         </div>
 
         {/* The three domains as cards (see DomainCards above) */}
-        <DomainCards domains={researchDomains} />
+        <DomainCards domains={cards} linkText={text.cardLink} cardMotion={visuals.cardMotion} showIcons={visuals.showCardIcons} />
 
         {/* Closing Statement */}
         <motion.div
@@ -191,10 +181,7 @@ export default function ResearchDomains() {
           transition={{ duration: DURATION.base, ease: EASE }}
         >
           <span className="research-domains-footer-line" />
-          <p>
-            Connecting research, policy, and development
-            perspectives for a sustainable future.
-          </p>
+          <p>{text.closing}</p>
         </motion.div>
 
       </div>

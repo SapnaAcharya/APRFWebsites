@@ -1,8 +1,11 @@
 import CollectionHeader from "@/components/publications/graphics/CollectionHeader";
 import CollectionPlaceholder from "@/components/publications/graphics/CollectionPlaceholder";
+import type { PageImage } from "@/components/publications/graphics/PageImage";
 import PublicationListing from "@/components/publications/PublicationListing";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
-export default function ResearchArticleLibrary() {
+export default function ResearchArticleLibrary({ text, image = null }: { text: PublicationsText["researchArticles"]["library"]; image?: PageImage | null }) {
   return (
     <section
       className="research-article-library section"
@@ -10,35 +13,33 @@ export default function ResearchArticleLibrary() {
     >
       <div className="container">
         <CollectionHeader
-          label="RESEARCH COLLECTION"
-          heading={
-            <>
-              Discover Research <span className="green-text">Articles</span>
-            </>
-          }
-          description="A dedicated space for research articles, analytical discussions, and scholarly contributions."
+          label={text.label}
+          heading={withGreen(text.heading)}
+          description={text.description}
           categories="research-articles"
           art="articles"
+          image={image}
           tabs={false}
         />
 
         <PublicationListing
           categories="research-articles"
-          searchLabel="Search research articles"
+          searchLabel={text.searchLabel}
           simple
         >
           <CollectionPlaceholder
             shape="article"
-            label="ARTICLE ARCHIVE"
-            title="Research Articles Coming Soon"
-            text="Research articles will be featured here as verified publications become available. Visit this collection again to explore future research and analytical contributions."
-            contactLabel="Contact APRF"
+            label={text.emptyLabel}
+            title={text.emptyTitle}
+            text={text.emptyText}
+            contactLabel={text.contactAction}
           />
         </PublicationListing>
 
         <div className="research-article-library-footer">
-          <span>APRF PUBLICATIONS</span>
-          <span>Research Articles</span>
+          {text.footer.map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
         </div>
       </div>
     </section>

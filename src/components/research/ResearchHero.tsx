@@ -62,7 +62,7 @@ export default function ResearchHero() {
         >
           <div className="research-hero-image-wrapper">
             <Image
-              src="/images/research/research-hero.jpg"
+              src="/images/hero/hero.webp"
               alt="Nepal landscape representing research and development"
               className="research-hero-image"
               width={1200}

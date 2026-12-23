@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { environmentalAreaAnchor, environmentalAreas } from "./environmentalAreas";
+import { areaIcon, type PolicyArea } from "../areaRegistry";
 
 /*
- * Navigation for the three environmental research areas
+ * Navigation for the environmental research areas
  * (EnvironmentalPolicyAreas). Same behaviour as the Social page's
  * SocialAreaRail, kept separate so the pages can change independently:
  * - Wide screens: a vertical rail pinned beside the areas; the area being
@@ -17,7 +17,9 @@ import { environmentalAreaAnchor, environmentalAreas } from "./environmentalArea
  * (.is-anim on the section).
  * Styles: .ex-rail* and the reveal rules in environmental-story.css.
  */
-export default function EnvironmentalAreaRail() {
+type RailArea = Pick<PolicyArea, "anchor" | "number" | "title" | "icon">;
+
+export default function EnvironmentalAreaRail({ areas }: { areas: RailArea[] }) {
   const navRef = useRef<HTMLElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(-1);
@@ -82,13 +84,13 @@ export default function EnvironmentalAreaRail() {
       <span className="ex-rail-track" aria-hidden="true">
         <span ref={fillRef} className="ex-rail-fill" />
       </span>
-      <ol>
-        {environmentalAreas.map((a, i) => {
-          const Icon = a.icon;
+      <ol style={{ "--cols": Math.min(areas.length, 4) } as React.CSSProperties}>
+        {areas.map((a, i) => {
+          const Icon = areaIcon(a.icon);
           const state = i === active ? "is-active" : i < active ? "is-done" : undefined;
           return (
-            <li key={a.id} className={state}>
-              <a href={`#${environmentalAreaAnchor(a.id)}`} aria-current={i === active ? "true" : undefined}>
+            <li key={a.anchor} className={state}>
+              <a href={`#${a.anchor}`} aria-current={i === active ? "true" : undefined}>
                 <span className="ex-rail-dot" aria-hidden="true">
                   <Icon size={18} strokeWidth={1.8} />
                 </span>

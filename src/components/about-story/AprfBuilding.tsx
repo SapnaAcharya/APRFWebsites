@@ -1,3 +1,6 @@
+import { aboutText } from "@/content/pages/about";
+import { renderAccent } from "@/lib/content/accent";
+
 /*
  * "APRF at a glance" for the About banner: the organisation drawn as one
  * isometric building, read from the ground up:
@@ -74,10 +77,13 @@ export default function AprfBuilding({
   shown,
   focus = -1,
   caption = true,
+  captionText = aboutText.hero.buildingCaption,
 }: {
   shown?: number;
   focus?: number;
   caption?: boolean;
+  /** the caption sentence; *starred* words are bold */
+  captionText?: string;
 } = {}) {
   const story = shown !== undefined;
   // levels not built yet are hidden from keyboard and screen readers
@@ -165,7 +171,7 @@ export default function AprfBuilding({
       </svg>
       {caption && (
       <figcaption id="fs-caption" className="fs-caption">
-        Built on <b>core pillars</b>, guided by <b>our values</b>, delivering <b>key objectives</b>, on the road to our <b>vision</b>.
+        {renderAccent(captionText, (s, k) => <b key={k}>{s}</b>)}
       </figcaption>
       )}
     </figure>

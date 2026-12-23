@@ -1,0 +1,7 @@
+export const RESEARCH_VISUAL_SETTINGS_KEY = "research.visual-settings";
+export const RESEARCH_DOMAINS = ["economic", "social", "environmental"] as const;
+export type ResearchDomainId = (typeof RESEARCH_DOMAINS)[number];
+export type ResearchJourneyVisual = { motion: "scroll" | "still"; palette: "domain" | "green" | "blue" | "gold"; showLine: boolean; showScenes: boolean; order: number[]; hidden: number[]; images: Record<string, { mediaId: number | null; image: string | null }> };
+export type ResearchVisualSettings = { configured: boolean; hub: { motion: "reveal" | "flow" | "still"; palette: "domain" | "green" | "blue" | "gold"; showRoot: boolean; showConnection: boolean; visibleDomains: ResearchDomainId[]; images: Record<ResearchDomainId, { mediaId: number | null; image: string | null }> }; journeys: Record<ResearchDomainId, ResearchJourneyVisual> };
+const journey = (): ResearchJourneyVisual => ({ motion: "scroll", palette: "domain", showLine: true, showScenes: true, order: [0, 1, 2, 3, 4], hidden: [], images: {} });
+export const DEFAULT_RESEARCH_VISUAL_SETTINGS: ResearchVisualSettings = { configured: false, hub: { motion: "flow", palette: "domain", showRoot: true, showConnection: true, visibleDomains: [...RESEARCH_DOMAINS], images: { economic: { mediaId: null, image: null }, social: { mediaId: null, image: null }, environmental: { mediaId: null, image: null } } }, journeys: { economic: journey(), social: journey(), environmental: journey() } };

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, BookOpen, Building2, Handshake, MessagesSquare, Users } from "lucide-react";
+import Image from "next/image";
 
 /*
  * Drawings for the Contact page:
@@ -120,10 +121,12 @@ export function ContactPath({
   items,
   linkText,
   href,
+  illustration,
 }: {
   items: [ContactItem, ContactItem, ContactItem];
   linkText: string;
   href: string;
+  illustration?: string;
 }) {
   const rise = useRise();
   const reduce = useReducedMotion();
@@ -150,8 +153,7 @@ export function ContactPath({
         })}
       </div>
 
-      <PathArt variant="wide" still={!!reduce} />
-      <PathArt variant="narrow" still={!!reduce} />
+      {illustration ? <Image className="cpath-uploaded-art" src={illustration} alt="" width={1200} height={360} /> : <><PathArt variant="wide" still={!!reduce} /><PathArt variant="narrow" still={!!reduce} /></>}
 
       <div className="cpath-cta">
         <Link href={href} className="cpath-button">

@@ -11,31 +11,20 @@ import {
   MoveRight,
 } from "lucide-react";
 
-const projectThemes = [
-  {
-    icon: BookOpen,
-    number: "01",
-    title: "Research & Evidence",
-    description:
-      "Connect research and evidence with relevant development questions and policy priorities.",
-  },
-  {
-    icon: Handshake,
-    number: "02",
-    title: "Collaboration",
-    description:
-      "Recognize the importance of engagement among institutions, experts and communities.",
-  },
-  {
-    icon: Lightbulb,
-    number: "03",
-    title: "Practical Perspectives",
-    description:
-      "Explore ideas and perspectives that can inform policy discussions and development initiatives.",
-  },
-];
+import { renderAccent } from "@/lib/content/accent";
+import type { ProjectsLandingText } from "@/content/pages/projects";
 
-export default function ProjectsIntroduction() {
+/* Wording: Admin → Page wording → Projects (src/content/pages/projects.ts).
+   One icon per theme, in order. */
+const THEME_ICONS = [BookOpen, Handshake, Lightbulb];
+
+export default function ProjectsIntroduction({ text }: { text: ProjectsLandingText["intro"] }) {
+  const projectThemes = text.themes.map((theme, i) => ({
+    ...theme,
+    icon: THEME_ICONS[i % THEME_ICONS.length],
+    number: String(i + 1).padStart(2, "0"),
+  }));
+
   return (
     <section className="projects-intro">
       <div className="container">
@@ -47,33 +36,19 @@ export default function ProjectsIntroduction() {
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.7 }}
           >
-            <span className="section-label">
-              ABOUT OUR PROJECTS
-            </span>
+            <span className="section-label">{text.label}</span>
 
-            <h2>
-              Connecting Research
-              <span> With Development Priorities.</span>
-            </h2>
+            <h2>{renderAccent(text.heading, (s, k) => <span key={k}>{s}</span>)}</h2>
 
-            <p className="projects-intro-lead">
-              Research becomes more meaningful when it contributes to
-              understanding real-world challenges and informing
-              development priorities.
-            </p>
+            <p className="projects-intro-lead">{text.lead}</p>
 
-            <p className="projects-intro-description">
-              The Projects section presents APRF&apos;s ongoing and completed
-              initiatives. It provides a space to explore project
-              objectives, areas of focus, activities and documented
-              outcomes as verified project information becomes available.
-            </p>
+            <p className="projects-intro-description">{text.description}</p>
 
             <Link
               href="/projects/ongoing"
               className="projects-intro-link"
             >
-              Explore Project Initiatives
+              {text.link}
               <ArrowUpRight size={18} />
             </Link>
           </motion.div>
@@ -89,17 +64,14 @@ export default function ProjectsIntroduction() {
               <div className="projects-intro-image-overlay" />
 
               <div className="projects-intro-image-caption">
-                <span>RESEARCH & DEVELOPMENT</span>
-                <h3>Ideas. Engagement. Progress.</h3>
+                <span>{text.imageLabel}</span>
+                <h3>{text.imageCaption}</h3>
               </div>
             </div>
 
             <div className="projects-intro-side-note">
               <span className="projects-intro-side-number">APRF</span>
-              <p>
-                Exploring initiatives through research,
-                collaboration and informed perspectives.
-              </p>
+              <p>{text.sideNote}</p>
               <MoveRight size={22} />
             </div>
           </motion.div>

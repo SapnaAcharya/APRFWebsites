@@ -17,7 +17,7 @@
   inset: 0;
   z-index: -2;
   background:
-    url("/images/hero/about/intro.jpg")
+    var(--about-banner, url("/images/hero/about/intro.opt.webp"))
     center / cover;
   opacity: 0.10;
 }
@@ -126,7 +126,7 @@
 
 .pillars-center > span {
   margin-top: 3px;
-  font-size: 7px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -240,14 +240,14 @@
 .pillar-orbit small {
   margin-top: 5px;
   color: var(--aprf-muted);
-  font-size: 10px;
+  font-size: 11px;
   line-height: 1.5;
 }
 
 .pillar-orbit-number {
   margin-top: 9px;
   color: #8c9a92;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1px;
 }
@@ -447,7 +447,7 @@
 
 .pillar-detail-label {
   color: var(--aprf-green);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 1.5px;
 }

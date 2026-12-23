@@ -2,27 +2,18 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { DURATION, EASE, STAGGER } from "@/components/motion/tokens";
+import { renderAccent } from "@/lib/content/accent";
+import type { HomeText } from "@/content/pages/home";
+import type { HomeAboutGlanceSettings } from "@/lib/content/home-about-glance";
 
 /*
- * The official "About APRF" text, kept word for word. It is shown in full
- * under "Read the full statement"; the graphic above it is built from its
- * own phrases.
+ * The official "About APRF" text comes from the database (SiteContent key
+ * "home.about.body") and is shown in full under "Read the full statement".
+ * The graphic's words: Admin → Homepage → About APRF (defaults in src/content/pages/home.ts).
  */
-const ABOUT_TEXT = [
-  "The Apex Policy Research Foundation (APRF) is an independent, research-driven think tank committed to resolving the most pressing economic, social, and environmental challenges facing the world. By bridging the critical gap between rigorous empirical analysis and real-world application, we empower decision-makers, community leaders, and institutions in Nepal and beyond with the evidence-based research and actionable insights to shape innovative policies.",
-  "Our work is driven by a core commitment to evidence, innovation, and sustainability. APRF adopts an interdisciplinary approach that combines applied research, high-level expert consulting, and collaborative policy dialogues to formulate impactful policies.",
-];
-
-const CHALLENGES = [
-  { label: "Economic", tone: "economic" },
-  { label: "Social", tone: "social" },
-  { label: "Environmental", tone: "environmental" },
-] as const;
-
-const EMPOWERS = ["Decision-makers", "Community leaders", "Institutions"];
+const TONES = ["economic", "social", "environmental"] as const;
 
 /* ---- Flow geometry (viewBox 0 0 560 300) ---- */
-const ROWS = [60, 150, 240]; // y of the three nodes on each side
 const LEFT_X = 118;
 const RIGHT_X = 408;
 const HUB = { x: 263, y: 150, r: 46 };
@@ -59,73 +50,79 @@ function PersonIcon({ x, y }: { x: number; y: number }) {
  * analysis into application, and out to the people who act on it.
  * Coloured dots keep flowing along the streams once drawn.
  */
-function Flow({ reduce }: { reduce: boolean }) {
+function Flow({ reduce, text, settings }: { reduce: boolean; text: HomeText["about"]; settings: HomeAboutGlanceSettings }) {
+  const challenges = settings.configured ? settings.challenges : text.challenges;
+  const empowers = settings.configured ? settings.empowers : text.empower;
+  const row = (index: number, count: number) => count === 1 ? HUB.y : 56 + index * (188 / (count - 1));
+  const still = reduce || settings.motion === "still";
   return (
     <svg
       className="af-svg"
       viewBox="0 0 560 300"
       role="img"
-      aria-label="Economic, social and environmental challenges flow into APRF, which turns rigorous analysis into real-world application for decision-makers, community leaders and institutions in Nepal and beyond."
+      aria-label={`${text.diagramDescription} Challenges: ${challenges.join(", ")}. Empowering: ${empowers.join(", ")}.`}
     >
       {/* Column headings */}
-      <text x={LEFT_X} y="16" textAnchor="end" className="af-head">CHALLENGES</text>
-      <text x={RIGHT_X} y="16" className="af-head">WE EMPOWER</text>
+      <text x={LEFT_X} y="16" textAnchor="end" className="af-head">{text.challengesHeading}</text>
+      <text x={RIGHT_X} y="16" className="af-head">{text.empowerHeading}</text>
 
       {/* Streams in, coloured by domain */}
-      {CHALLENGES.map((c, i) => (
-        <g key={c.label} className={`tone-${c.tone}`}>
-          <motion.path d={inPath(ROWS[i])} className="af-stream" variants={draw(T.in + i * STAGGER)} />
-          {!reduce && (
+      {settings.showConnections && challenges.map((label, i) => (
+        <g key={`${label}-${i}`} className={`tone-${TONES[i % TONES.length]}`}>
+          <motion.path d={inPath(row(i, challenges.length))} className="af-stream" variants={draw(T.in + i * STAGGER)} />
+          {!still && settings.motion === "flow" && (
             <circle r="4" className="af-dot">
-              <animateMotion dur="2.6s" begin={`${2.4 + i * 0.5}s`} repeatCount="indefinite" path={inPath(ROWS[i])} />
+              <animateMotion dur="2.6s" begin={`${2.4 + i * 0.5}s`} repeatCount="indefinite" path={inPath(row(i, challenges.length))} />
             </circle>
           )}
         </g>
       ))}
 
       {/* Streams out to the people who act */}
-      {ROWS.map((y, i) => (
+      {settings.showConnections && empowers.map((_, i) => {
+        const y = row(i, empowers.length);
+        return (
         <g key={y}>
           <motion.path d={outPath(y)} className="af-stream is-out" variants={draw(T.out + i * STAGGER)} />
-          {!reduce && (
+          {!still && settings.motion === "flow" && (
             <circle r="4" className="af-dot is-out">
               <animateMotion dur="2.6s" begin={`${3.2 + i * 0.5}s`} repeatCount="indefinite" path={outPath(y)} />
             </circle>
           )}
         </g>
-      ))}
+      ); })}
 
       {/* Challenges (left) */}
-      {CHALLENGES.map((c, i) => (
-        <motion.g key={c.label} className={`tone-${c.tone}`} variants={fade(T.left + i * STAGGER)}>
-          <circle cx={LEFT_X} cy={ROWS[i]} r="12" className="af-node" />
-          <text x={LEFT_X - 22} y={ROWS[i] + 5} textAnchor="end" className="af-label">
-            {c.label}
+      {challenges.map((label, i) => (
+        <motion.g key={`${label}-${i}`} className={`tone-${TONES[i % TONES.length]}`} variants={fade(T.left + i * STAGGER)}>
+          <circle cx={LEFT_X} cy={row(i, challenges.length)} r="12" className="af-node" />
+          <text x={LEFT_X - 22} y={row(i, challenges.length) + 5} textAnchor="end" className="af-label">
+            {label}
           </text>
         </motion.g>
       ))}
 
       {/* APRF hub */}
-      <motion.g variants={fade(T.hub)}>
+      {settings.showHub && <motion.g variants={fade(T.hub)}>
         <circle cx={HUB.x} cy={HUB.y} r={HUB.r + 12} className="af-hub-halo" />
         <circle cx={HUB.x} cy={HUB.y} r={HUB.r} className="af-hub" />
-        <text x={HUB.x} y={HUB.y + 7} textAnchor="middle" className="af-hub-text">APRF</text>
+        <text x={HUB.x} y={HUB.y + 7} textAnchor="middle" className="af-hub-text">{text.hub}</text>
         <text x={HUB.x} y={HUB.y + HUB.r + 34} textAnchor="middle" className="af-hub-caption">
-          analysis → application
+          {text.hubCaption}
         </text>
-      </motion.g>
+      </motion.g>}
 
       {/* People (right) */}
-      {EMPOWERS.map((p, i) => (
-        <motion.g key={p} variants={fade(T.right + i * STAGGER)}>
-          <circle cx={RIGHT_X} cy={ROWS[i]} r="17" className="af-node is-out" />
-          <PersonIcon x={RIGHT_X} y={ROWS[i]} />
-          <text x={RIGHT_X + 26} y={ROWS[i] + 5} className="af-label">{p}</text>
+      {empowers.map((p, i) => (
+        <motion.g key={i} variants={fade(T.right + i * STAGGER)}>
+          <circle cx={RIGHT_X} cy={row(i, empowers.length)} r="17" className="af-node is-out" />
+          {settings.showPeopleIcons && <PersonIcon x={RIGHT_X} y={row(i, empowers.length)} />}
+          <text x={RIGHT_X + (settings.showPeopleIcons ? 26 : 0)} y={row(i, empowers.length) + 5} className="af-label">{p}</text>
         </motion.g>
       ))}
 
       <motion.text x={RIGHT_X} y="292" className="af-where" variants={fade(T.right + 0.4)}>
-        in Nepal and beyond
+        {text.where}
       </motion.text>
     </svg>
   );
@@ -135,62 +132,70 @@ function Flow({ reduce }: { reduce: boolean }) {
  * "About APRF" as one picture (wide column) or as simple stacked lists
  * (narrow column; switched by a CSS container query). Full text on demand.
  */
-export default function AboutGlance() {
+export default function AboutGlance({ paragraphs, text, settings }: { paragraphs: string[]; text: HomeText["about"]; settings: HomeAboutGlanceSettings }) {
   const reduce = !!useReducedMotion();
+  const challenges = settings.configured ? settings.challenges : text.challenges;
+  const empowers = settings.configured ? settings.empowers : text.empower;
+  const still = reduce || settings.motion === "still";
 
   return (
     <motion.div
       className="ag"
-      initial={reduce ? false : "hidden"}
-      whileInView="show"
+      data-ag-motion={settings.motion}
+      data-ag-palette={settings.palette}
+      id="about-glance"
+      initial={still ? false : "hidden"}
+      whileInView={still ? undefined : "show"}
       viewport={{ once: true, amount: 0.3 }}
     >
       <motion.p className="ag-lead" variants={fade(0)}>
-        An <strong>independent, research-driven think tank</strong>.
+        {renderAccent(text.lead, (s, k) => <strong key={k}>{s}</strong>)}
       </motion.p>
 
       {/* Wide: one flow diagram */}
       <div className="af">
-        <Flow reduce={reduce} />
+        <Flow reduce={reduce} text={text} settings={settings} />
       </div>
 
-      {/* Narrow: the same three steps, stacked */}
+      {/* Narrow: the same editable lists, stacked */}
       <div className="ag-stack">
-        <span className="ag-fact-label">Challenges</span>
+        <span className="ag-fact-label">{text.challengesTitle}</span>
         <ul className="ag-chips">
-          {CHALLENGES.map((c) => (
-            <li key={c.label} className={`tone-${c.tone}`}>
+          {challenges.map((label, i) => (
+            <li key={`${label}-${i}`} className={`tone-${TONES[i % TONES.length]}`}>
               <i aria-hidden="true" />
-              {c.label}
+              {label}
             </li>
           ))}
         </ul>
-        <span className="ag-down" aria-hidden="true" />
-        <span className="ag-hub">
-          APRF <small>analysis → application</small>
-        </span>
-        <span className="ag-down" aria-hidden="true" />
-        <span className="ag-fact-label">We empower</span>
+        {settings.showConnections && <span className="ag-down" aria-hidden="true" />}
+        {settings.showHub && <span className="ag-hub">
+          {text.hub} <small>{text.hubCaption}</small>
+        </span>}
+        {settings.showConnections && <span className="ag-down" aria-hidden="true" />}
+        <span className="ag-fact-label">{text.empowerTitle}</span>
         <ul className="ag-people">
-          {EMPOWERS.map((p) => (
-            <li key={p}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
+          {empowers.map((p, i) => (
+            <li key={i}>
+              {settings.showPeopleIcons && <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="8" r="4" />
                 <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
-              </svg>
+              </svg>}
               {p}
             </li>
           ))}
         </ul>
-        <span className="ag-where">in Nepal and beyond</span>
+        <span className="ag-where">{text.where}</span>
       </div>
 
-      <motion.details className="ag-more" variants={fade(T.right + 0.6)}>
-        <summary>Read the full statement</summary>
-        {ABOUT_TEXT.map((t) => (
-          <p key={t.slice(0, 24)}>{t}</p>
-        ))}
-      </motion.details>
+      {paragraphs.length > 0 && (
+        <motion.details className="ag-more" variants={fade(T.right + 0.6)}>
+          <summary>{text.readMore}</summary>
+          {paragraphs.map((t, i) => (
+            <p key={i}>{t}</p>
+          ))}
+        </motion.details>
+      )}
     </motion.div>
   );
 }

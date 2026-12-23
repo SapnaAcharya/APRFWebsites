@@ -1,4 +1,4 @@
-
+import { Fragment } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -6,8 +6,24 @@ import {
   MapPin,
   Phone,
 } from "lucide-react";
+import { getSiteDetails } from "@/lib/db/queries";
+import { getMenus } from "@/lib/db/navigation";
+import { getPageText } from "@/lib/db/page-text";
+import { LAYOUT_TEXT_PREFIX, layoutText } from "@/content/pages/layout";
 
-export default function Footer() {
+/* Organisation wording and contact details come from Admin → Site details
+   (SiteContent "site.*"); the two link columns from Admin → Menus; the
+   column headings from Admin → Page wording → Header and footer. */
+export default async function Footer() {
+  const [site, menus, layout] = await Promise.all([
+    getSiteDetails(),
+    getMenus(),
+    getPageText(LAYOUT_TEXT_PREFIX, layoutText),
+  ]);
+  const text = layout.footer;
+  // "Evidence. Innovation. Sustainability." → Evidence • Innovation • Sustainability
+  const taglineWords = site.tagline.split(".").map((w) => w.trim()).filter(Boolean);
+
   return (
     <footer className="site-footer">
       <div className="container footer-main">
@@ -16,70 +32,68 @@ export default function Footer() {
             APRF
           </Link>
 
-          <h3>Apex Policy Research Foundation</h3>
+          <h3>{site.name}</h3>
 
           <p>
-            Evidence. Innovation. Sustainability.
+            {site.tagline}
           </p>
 
           <p className="footer-description">
-            Advancing research, informed policy and
-            sustainable development.
+            {site.description}
           </p>
         </div>
 
         <div className="footer-column">
-          <h4>Explore</h4>
-          <Link href="/">Home</Link>
-          <Link href="/about">About Us</Link>
-          <Link href="/policy-research">Policy Research</Link>
-          <Link href="/projects">Projects</Link>
+          <h4>{text.exploreHeading}</h4>
+          {menus.FOOTER_EXPLORE.map((link, i) => (
+            <Link key={i} href={link.href}>{link.label}</Link>
+          ))}
         </div>
 
         <div className="footer-column">
-          <h4>Resources</h4>
-          <Link href="/publications">Publications</Link>
-          <Link href="/events">Events</Link>
-          <Link href="/contact">Contact</Link>
+          <h4>{text.resourcesHeading}</h4>
+          {menus.FOOTER_RESOURCES.map((link, i) => (
+            <Link key={i} href={link.href}>{link.label}</Link>
+          ))}
         </div>
 
         <div className="footer-column footer-contact">
-          <h4>Contact Information</h4>
+          <h4>{text.contactHeading}</h4>
 
           <p>
             <MapPin size={16} />
-            Shantinagar, Kathmandu, Nepal
+            {site.address}
           </p>
 
           <p>
             <Phone size={16} />
-            +977 – 1 – 4516444
+            {site.phone}
           </p>
 
           <p>
             <Mail size={16} />
-            info@aprfnepal.org
+            {site.email}
           </p>
 
           <Link
-            href="https://www.aprfnepal.org"
+            href={site.websiteHref}
             target="_blank"
           >
-            www.aprfnepal.org <ArrowUpRight size={14} />
+            {site.website} <ArrowUpRight size={14} />
           </Link>
         </div>
       </div>
 
       <div className="container footer-bottom">
-        <p>
-          {/* © {new Date().getFullYear()} Apex Policy Research
-          Foundation. All rights reserved. */}
-          © 2026 Apex Policy Research
-Foundation. All rights reserved.
-        </p>
+        <p>{site.copyright}</p>
 
         <span>
-          Evidence <i /> Innovation <i /> Sustainability
+          {taglineWords.map((word, i) => (
+            <Fragment key={i}>
+              {i > 0 && <> <i /> </>}
+              {word}
+            </Fragment>
+          ))}
         </span>
       </div>
     </footer>

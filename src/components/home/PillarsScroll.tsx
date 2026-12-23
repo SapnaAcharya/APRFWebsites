@@ -11,27 +11,12 @@ import {
 } from "framer-motion";
 import TextReveal from "@/components/motion/TextReveal";
 
-/* Edit pillar text here. Each pillar is one part of the tree. */
-const pillars = [
-  {
-    title: "Evidence",
-    part: "The roots",
-    description:
-      "Conducting rigorous, applied research to inform public policy and drive actionable solutions.",
-  },
-  {
-    title: "Innovation",
-    part: "Trunk & branches",
-    description:
-      "Cultivating forward-thinking approaches to solve traditional and emerging policy bottlenecks.",
-  },
-  {
-    title: "Sustainability",
-    part: "The canopy",
-    description:
-      "Advancing long-term impact by prioritizing policies that balance economic growth with environmental resilience and social well-being.",
-  },
-];
+/*
+ * Pillar text comes from the database (CorePillar table, shared with the
+ * About page). The tree drawing has three parts, matched to the first three
+ * pillars in order: roots, trunk and branches, canopy.
+ */
+export type HomePillar = { title: string; part: string; description: string };
 
 /* ---- Tree geometry (viewBox 0 0 450 370, ground at y=250) ---- */
 
@@ -147,23 +132,29 @@ function Grow({
 }
 
 function Tree({
+  pillars,
   progress,
   active,
   full,
 }: {
+  pillars: HomePillar[];
   progress: MotionValue<number>;
   active: number;
   full: boolean;
 }) {
   const partClass = (i: number) =>
     `pt-part${full || i === active ? " is-active" : ""}`;
+  const description = pillars
+    .slice(0, 3)
+    .map((p) => (p.part ? `${p.title}: ${p.part.toLowerCase()}` : p.title))
+    .join("; ");
 
   return (
     <svg
       className="pt-tree"
       viewBox="0 0 450 370"
       role="img"
-      aria-label="A tree: Evidence is the roots, Innovation the trunk and branches, Sustainability the canopy."
+      aria-label={`A tree. ${description}.`}
     >
       <defs>
         {/* Soft soil that fades out at the edges (no hard box) */}
@@ -244,7 +235,7 @@ function Tree({
       </g>
 
       {/* Labels naming each part */}
-      {LABELS.map(([y, i]) => (
+      {LABELS.filter(([, i]) => pillars[i]).map(([y, i]) => (
         <g
           key={i}
           className={`pt-label${i <= active ? " is-shown" : ""}${
@@ -263,7 +254,18 @@ function Tree({
 }
 
 /** "What guides our work?" as a tree that grows with scroll. */
-export default function PillarsScroll() {
+export default function PillarsScroll({
+  label,
+  heading,
+  pillars,
+  backgroundImage,
+}: {
+  label: string;
+  heading: string;
+  pillars: HomePillar[];
+  /** Photo behind the tree (Admin → Homepage → Our foundation). */
+  backgroundImage?: string;
+}) {
   const ref = useRef<HTMLElement>(null);
   const [active, setActive] = useState(0);
   const { scrollYProgress } = useScroll({
@@ -272,7 +274,7 @@ export default function PillarsScroll() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (v) => {
-    setActive(Math.min(pillars.length - 1, Math.floor(v * pillars.length)));
+    setActive(Math.max(0, Math.min(pillars.length - 1, Math.floor(v * pillars.length))));
   });
 
   // On small screens / reduced motion the section stacks (see home.css):
@@ -288,16 +290,21 @@ export default function PillarsScroll() {
   }, []);
   const full = stacked || !!reduce;
 
+  if (pillars.length === 0) return null;
+
   return (
-    <section className="ps-section" ref={ref}>
-      <div className="ps-sticky">
+    <section className="ps-section" id="foundation" ref={ref}>
+      <div
+        className="ps-sticky"
+        style={backgroundImage ? ({ "--ps-bg": `url(${JSON.stringify(backgroundImage)})` } as React.CSSProperties) : undefined}
+      >
         {/* Centred section heading (same pattern on every section) */}
         <header className="container home-head ps-head">
-          <span className="section-label">OUR FOUNDATION</span>
+          <span className="section-label">{label}</span>
           <TextReveal
             as="h2"
             className="section-heading"
-            text="What guides *our work?*"
+            text={heading}
           />
         </header>
 
@@ -324,7 +331,7 @@ export default function PillarsScroll() {
           </div>
 
           <div className="ps-stage pt-stage">
-            <Tree progress={scrollYProgress} active={active} full={full} />
+            <Tree pillars={pillars} progress={scrollYProgress} active={active} full={full} />
 
             <div className="pt-panels">
               {pillars.map((p, i) => (
@@ -335,7 +342,7 @@ export default function PillarsScroll() {
                   }`}
                 >
                   <span className="pt-part-name">
-                    0{i + 1} · {p.part}
+                    0{i + 1}{p.part ? ` · ${p.part}` : ""}
                   </span>
                   <h3>{p.title}</h3>
                   <p>{p.description}</p>

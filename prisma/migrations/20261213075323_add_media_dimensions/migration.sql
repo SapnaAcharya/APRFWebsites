@@ -1,0 +1,3 @@
+-- AlterTable
+ALTER TABLE "Media" ADD COLUMN "height" INTEGER;
+ALTER TABLE "Media" ADD COLUMN "width" INTEGER;

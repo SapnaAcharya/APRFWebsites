@@ -1,102 +1,90 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import Image from "next/image";
 import { DURATION, EASE, STAGGER } from "@/components/motion/tokens";
-import { EconomicIcon, SocialIcon, EnvironmentalIcon } from "./domainIcons";
+import type { HomeText } from "@/content/pages/home";
+import type { HomeResearchVisualSettings } from "@/lib/content/home-research-visuals";
+import type { ResearchDomainCardData } from "./ResearchDomains";
+import { EconomicIcon, EnvironmentalIcon, SocialIcon } from "./domainIcons";
 
-/*
- * "Three Areas. One Shared Purpose." drawn as a picture: the three domain
- * icons (in their domain colours) with lines that flow into one shared hub.
- * Sits beside the Research Domains heading. Styles: .rc-* in src/app/home.css.
- */
+const DOMAIN_INDEX = { economic: 0, social: 1, environmental: 2 } as const;
+const ICONS = { economic: EconomicIcon, social: SocialIcon, environmental: EnvironmentalIcon } as const;
+const PATHS = ["M0 30 C 60 30 60 90 120 90", "M0 90 H120", "M0 150 C 60 150 60 90 120 90"];
 
-const NODES = [
-  { tone: "economic", name: "Economic", Icon: EconomicIcon },
-  { tone: "social", name: "Social", Icon: SocialIcon },
-  { tone: "environmental", name: "Environmental", Icon: EnvironmentalIcon },
-] as const;
-
-// Lines run from each node (y = 30, 90, 150) to the hub (y = 90) in a 120 x 180 box.
-const PATHS = [
-  "M0 30 C 60 30 60 90 120 90",
-  "M0 90 H120",
-  "M0 150 C 60 150 60 90 120 90",
-];
-
-export default function DomainConverge() {
-  const reduce = useReducedMotion();
-  const show = (i: number) => ({
-    initial: reduce ? false : { opacity: 0, x: -16 },
+export default function DomainConverge({ text, domains, settings }: {
+  text: HomeText["research"];
+  domains: ResearchDomainCardData[];
+  settings: HomeResearchVisualSettings;
+}) {
+  const reduce = !!useReducedMotion();
+  const still = reduce || settings.diagramMotion === "still";
+  const show = (index: number) => ({
+    initial: still ? false : settings.diagramMotion === "draw" ? { opacity: 0, x: -16 } : { opacity: 0 },
     whileInView: { opacity: 1, x: 0 },
     viewport: { once: true, amount: 0.6 },
-    transition: { duration: DURATION.base, ease: EASE, delay: i * STAGGER },
+    transition: { duration: settings.diagramMotion === "still" ? 0 : DURATION.base, ease: EASE, delay: still ? 0 : index * STAGGER },
   });
+  const description = `${text.diagramDescription}. ${domains.map((domain) => domain.title).join(", then ")}.`;
+  const layoutClass = [!settings.showConnectors && "rc-no-lines", !settings.showHub && "rc-no-hub"].filter(Boolean).join(" ");
 
   return (
-    <div
-      className="rc"
-      role="img"
-      aria-label="Economic, social and environmental policy research, joined by one shared purpose: a sustainable future for Nepal"
-    >
+    <div className={`rc ${layoutClass}`} id="domain-converge" role="img" aria-label={description} data-rc-palette={settings.diagramPalette} data-rc-motion={settings.diagramMotion}>
       <ul className="rc-nodes" aria-hidden="true">
-        {NODES.map(({ tone, name, Icon }, i) => (
-          <motion.li key={tone} className={`rc-node tone-${tone}`} {...show(i)}>
-            <span className="rc-icon">
-              <Icon size={22} strokeWidth={4} />
-            </span>
-            {name}
-          </motion.li>
-        ))}
+        {domains.map((domain, index) => {
+          if (!(domain.slug in ICONS)) return null;
+          const slug = domain.slug as keyof typeof ICONS;
+          const Icon = ICONS[slug];
+          const name = text.domains[DOMAIN_INDEX[slug]] ?? domain.title;
+          const artwork = settings.artwork[slug]?.image;
+          return (
+            <motion.li key={slug} className={`rc-node tone-${slug}`} {...show(index)}>
+              <span className="rc-icon">
+                {artwork ? <Image src={artwork} alt="" width={34} height={34} sizes="34px" /> : <Icon size={22} strokeWidth={4} />}
+              </span>
+              {name}
+            </motion.li>
+          );
+        })}
       </ul>
 
-      <svg className="rc-lines" viewBox="0 0 120 180" width="120" height="180" preserveAspectRatio="none" aria-hidden="true">
-        {PATHS.map((d, i) => (
-          <g key={d} className={`tone-${NODES[i].tone}`}>
-            <motion.path
-              id={`rc-path-${i}`}
-              d={d}
-              className="rc-line"
-              initial={reduce ? false : { pathLength: 0 }}
-              whileInView={{ pathLength: 1 }}
-              viewport={{ once: true, amount: 0.6 }}
-              transition={{ duration: DURATION.draw, ease: EASE, delay: 0.3 + i * STAGGER }}
-            />
-            {!reduce && (
-              // Hidden (opacity 0) until its first run, so it never sits at 0,0
-              <circle r="3.5" className="rc-pulse" opacity="0">
-                <animateMotion dur="3s" begin={`${2 + i * 0.5}s`} repeatCount="indefinite">
-                  <mpath href={`#rc-path-${i}`} />
-                </animateMotion>
-                <animate
-                  attributeName="opacity"
-                  values="0;1;1;0"
-                  keyTimes="0;0.1;0.85;1"
-                  dur="3s"
-                  begin={`${2 + i * 0.5}s`}
-                  repeatCount="indefinite"
-                />
-              </circle>
-            )}
-          </g>
-        ))}
-      </svg>
+      {settings.showConnectors && <svg className="rc-lines" viewBox="0 0 120 180" width="120" height="180" preserveAspectRatio="none" aria-hidden="true">
+        {domains.map((domain, index) => {
+          if (!(domain.slug in ICONS)) return null;
+          const slug = domain.slug as keyof typeof ICONS;
+          const path = PATHS[index];
+          if (!path) return null;
+          return (
+            <g key={slug} className={`tone-${slug}`}>
+              <motion.path
+                id={`rc-path-${slug}`}
+                d={path}
+                className="rc-line"
+                initial={still ? false : settings.diagramMotion === "draw" ? { pathLength: 0 } : { opacity: 0 }}
+                whileInView={settings.diagramMotion === "draw" ? { pathLength: 1 } : { opacity: 1 }}
+                viewport={{ once: true, amount: 0.6 }}
+                transition={{ duration: settings.diagramMotion === "still" ? 0 : settings.diagramMotion === "draw" ? DURATION.draw : DURATION.base, ease: EASE, delay: still ? 0 : 0.3 + index * STAGGER }}
+              />
+              {settings.showParticles && !still && <circle r="3.5" className="rc-pulse" opacity="0">
+                <animateMotion dur="3s" begin={`${2 + index * 0.5}s`} repeatCount="indefinite"><mpath href={`#rc-path-${slug}`} /></animateMotion>
+                <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1;0.85;1" dur="3s" begin={`${2 + index * 0.5}s`} repeatCount="indefinite" />
+              </circle>}
+            </g>
+          );
+        })}
+      </svg>}
 
-      <motion.div
+      {settings.showHub && <motion.div
         className="rc-hub"
         aria-hidden="true"
-        initial={reduce ? false : { opacity: 0, scale: 0.8 }}
+        initial={still ? false : settings.diagramMotion === "draw" ? { opacity: 0, scale: 0.8 } : { opacity: 0 }}
         whileInView={{ opacity: 1, scale: 1 }}
         viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: DURATION.base, ease: EASE, delay: 1.1 }}
+        transition={{ duration: settings.diagramMotion === "still" ? 0 : DURATION.base, ease: EASE, delay: still ? 0 : 1.1 }}
       >
-        <span className="rc-hub-ring">
-          <b>1</b>
-        </span>
-        <span className="rc-hub-text">
-          Shared purpose
-          <small>A sustainable future for Nepal</small>
-        </span>
-      </motion.div>
+        <span className="rc-hub-ring"><b>1</b></span>
+        <span className="rc-hub-text">{text.sharedPurpose}<small>{text.sharedGoal}</small></span>
+      </motion.div>}
     </div>
   );
 }

@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { economicAreas } from "./economicAreas";
+import { areaIcon, type PolicyArea } from "../areaRegistry";
 
 /*
- * Navigation for the five focus areas (EconomicFocusAreas).
+ * Navigation for the focus areas (EconomicFocusAreas).
  * - Wide screens: a vertical rail pinned beside the areas. The area being
  *   read is highlighted and a progress line fills as the visitor scrolls.
  * - Narrower screens: a plain grid of links above the areas.
@@ -16,7 +16,9 @@ import { economicAreas } from "./economicAreas";
  * (.is-anim on the section).
  * Styles: .ef-rail* and the reveal rules in economic-story.css.
  */
-export default function FocusAreaRail() {
+type RailArea = Pick<PolicyArea, "anchor" | "number" | "title" | "icon">;
+
+export default function FocusAreaRail({ areas }: { areas: RailArea[] }) {
   const navRef = useRef<HTMLElement>(null);
   const fillRef = useRef<HTMLSpanElement>(null);
   const [active, setActive] = useState(-1);
@@ -81,13 +83,13 @@ export default function FocusAreaRail() {
       <span className="ef-rail-track" aria-hidden="true">
         <span ref={fillRef} className="ef-rail-fill" />
       </span>
-      <ol>
-        {economicAreas.map((a, i) => {
-          const Icon = a.icon;
+      <ol style={{ "--cols": Math.min(areas.length, 5) } as React.CSSProperties}>
+        {areas.map((a, i) => {
+          const Icon = areaIcon(a.icon);
           const state = i === active ? "is-active" : i < active ? "is-done" : undefined;
           return (
-            <li key={a.number} className={state}>
-              <a href={`#economic-area-${a.number}`} aria-current={i === active ? "true" : undefined}>
+            <li key={a.anchor} className={state}>
+              <a href={`#${a.anchor}`} aria-current={i === active ? "true" : undefined}>
                 <span className="ef-rail-dot" aria-hidden="true">
                   <Icon size={18} strokeWidth={1.8} />
                 </span>

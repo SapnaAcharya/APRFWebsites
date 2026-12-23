@@ -102,7 +102,7 @@
   .hf-icon svg { width: 30px; height: 30px; }
   .hf-link { top: 26px; left: calc(50% + 32px); width: calc(100% - 64px); }
   .hf-stage strong { font-size: 16px; }
-  .hf-stage span { font-size: 10.5px; }
+  .hf-stage span { font-size: 11px; }
 }
 
 /* Larger "From evidence to impact" box on desktop: bigger icons, titles

@@ -108,12 +108,4 @@
   .hw-icon, .hw-a-bar, .hw-a-dot, .hw-a-bubble, .hw-a-tick { animation: none; }
 }
 
-/* Desktop climb: each equation on one row so both statements fit the screen */
-.vm-statement { padding-block: 12px; }
-.vm-statement .vm-equation { flex-wrap: nowrap; gap: 6px; margin: 6px 0 8px; }
-.vm-statement .vm-term { width: 78px; font-size: 11px; }
-.vm-statement .vm-icon.is-small { width: 36px; height: 36px; }
-.vm-statement .vm-op { margin-top: -24px; font-size: 18px; }
-.vm-more .text-link { display: inline-flex; margin-bottom: 4px; }
-
 .ag-stack .ag-chips { display: flex; flex-wrap: wrap; }

@@ -105,3 +105,22 @@
   background: #4fc77f;
   margin: 0 7px 2px;
 }
+
+/* Readable small text and comfortable tap targets (phones and tablets) */
+.footer-description,
+.footer-brand > p,
+.footer-contact p {
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .footer-column > a,
+  .footer-contact > a {
+    min-height: 40px;
+    padding-block: 8px;
+  }
+
+  .footer-column {
+    gap: 4px;
+  }
+}

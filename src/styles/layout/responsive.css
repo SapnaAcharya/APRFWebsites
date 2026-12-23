@@ -41,7 +41,7 @@
 
   .hero-bottom {
     margin-top: 65px;
-    font-size: 8px;
+    font-size: 11px;
     gap: 15px;
   }
 
@@ -145,11 +145,11 @@
   }
 
   .brand-details strong {
-    font-size: 10px;
+    font-size: 11px;
   }
 
   .brand-details small {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .hero-content h1 {

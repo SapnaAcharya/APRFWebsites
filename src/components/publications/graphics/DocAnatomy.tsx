@@ -53,8 +53,11 @@ export type DocIconName = keyof typeof icons;
 export interface DocPart {
   title: string;
   description: string;
-  icon: DocIconName;
+  /** a key of `icons` above; an unknown name shows a book */
+  icon: DocIconName | (string & {});
 }
+
+const iconFor = (name: string) => icons[name as DocIconName] ?? BookOpen;
 
 const accents = ["a", "b", "c"] as const;
 const sides = ["left", "right", "left"] as const;
@@ -63,7 +66,7 @@ export default function DocAnatomy({
   parts,
   cover = "paper",
 }: {
-  parts: [DocPart, DocPart, DocPart];
+  parts: DocPart[];
   cover?: "paper" | "bulletin";
 }) {
   const reduce = useReducedMotion();
@@ -99,7 +102,7 @@ export default function DocAnatomy({
         )}
 
         {parts.map(({ icon }, i) => {
-          const Icon = icons[icon];
+          const Icon = iconFor(icon);
           return (
           <motion.div key={i} className={`ra-pg rj-perspective ra-c-${accents[i]}`} {...rise(i)}>
             {i === 0 && <i className="ra-pg-title" />}
@@ -111,10 +114,10 @@ export default function DocAnatomy({
       </div>
 
       {parts.map(({ title, description, icon }, i) => {
-        const Icon = icons[icon];
+        const Icon = iconFor(icon);
         return (
         <motion.div
-          key={title}
+          key={i}
           className={`ra-callout is-${sides[i]} ra-c-${accents[i]}`}
           style={{ gridRow: i + 1 }}
           {...rise(i)}

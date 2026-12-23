@@ -91,7 +91,6 @@
 
 /* ---------- Vision & Mission (VisionMission.tsx) ---------- */
 .home-page .vm-section {
-  background: #fff;
   border-top: 1px solid var(--aprf-border);
 }
 
@@ -138,23 +137,9 @@
 .home-page .cp-hub-halo { fill: rgba(11, 122, 62, .1); }
 .home-page .cp-you { fill: var(--aprf-green-ink); }
 .home-page .cp-you-text { fill: #fff; }
-.home-page .cp-chip { fill: #fff; stroke: var(--aprf-green-ink); }
-.home-page .cp-chip-icon { color: var(--aprf-green-ink); }
 .home-page .cp-hub { fill: var(--aprf-green-ink); stroke: var(--aprf-green-ink); }
 .home-page .cp-out { fill: var(--aprf-green-ink); stroke: var(--aprf-green-ink); }
 .home-page .cp-out-tick { stroke: #fff; }
 .home-page .cp-out-text { fill: #0b291e; }
 .home-page .cp-panel p { color: #4b5a52; }
 
-/* Vision & Mission mountain: a light mountain instead of a dark green block */
-.home-page .vm-ridge { fill: #eef4f0; }
-.home-page .vm-peak { stroke: rgba(11, 122, 62, .22); stroke-width: 1.2; }
-.home-page .vm-snow { fill: #fff; stroke: rgba(11, 122, 62, .18); }
-.home-page .vm-trail-ghost { stroke: rgba(11, 122, 62, .3); }
-.home-page .vm-trail { stroke: var(--aprf-green-ink); filter: none; }
-.home-page .vm-node { fill: #fff; stroke: rgba(11, 122, 62, .45); }
-.home-page .vm-node-icon { color: rgba(11, 122, 62, .6); }
-.home-page .vm-milestone.is-on .vm-node { fill: var(--aprf-green-ink); stroke: var(--aprf-green-ink); }
-.home-page .vm-milestone.is-on .vm-node-icon { color: #fff; }
-.home-page .vm-node-label { fill: #0b291e; stroke: #fff; }
-.home-page .vm-flag-pole { stroke: #0b291e; }

@@ -10,6 +10,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useScrollStep } from "@/components/publications/graphics/useScrollStep";
+import { withGreen } from "@/lib/content/accent";
+import type { PublicationsText } from "@/content/pages/publications";
 
 /*
  * "From evidence to action" as a staircase: each stage is one step up, and
@@ -18,91 +20,41 @@ import { useScrollStep } from "@/components/publications/graphics/useScrollStep"
  * Styles: .rf-* in src/styles/pages/publications/graphics.css.
  */
 
-const frameworkSteps = [
-  {
-    number: "01",
-    title: "Policy Challenge",
-    short: "Identify the issue",
-    description:
-      "Begin by defining a policy challenge, understanding who it affects, and examining the wider context in which it occurs.",
-    question: "What is the problem, and why does it matter?",
-    icon: AlertCircle,
-  },
-  {
-    number: "02",
-    title: "Research Evidence",
-    short: "Understand the evidence",
-    description:
-      "Explore relevant research, available data, existing studies, and contextual information that can help explain the challenge.",
-    question: "What does the available evidence tell us?",
-    icon: BookOpen,
-  },
-  {
-    number: "03",
-    title: "Policy Analysis",
-    short: "Examine possible responses",
-    description:
-      "Consider the underlying causes, potential policy options, relevant stakeholders, and practical constraints.",
-    question: "What options could address the challenge?",
-    icon: Search,
-  },
-  {
-    number: "04",
-    title: "Recommendations",
-    short: "Identify possible actions",
-    description:
-      "Translate research insights and policy analysis into clear, relevant, and evidence-informed policy options.",
-    question: "What actions could decision-makers consider?",
-    icon: Lightbulb,
-  },
-  {
-    number: "05",
-    title: "Implementation Considerations",
-    short: "Consider the way forward",
-    description:
-      "Consider institutional responsibilities, resources, coordination, and other factors that may influence implementation.",
-    question: "What would be needed to put an option into practice?",
-    icon: ClipboardCheck,
-  },
-];
+/* One icon per step, in order (wording: text.steps) */
+const STEP_ICONS = [AlertCircle, BookOpen, Search, Lightbulb, ClipboardCheck];
 
-export default function RecommendationFramework() {
+export default function RecommendationFramework({ text }: { text: PublicationsText["policyRecommendations"]["framework"] }) {
   const ref = useRef<HTMLOListElement>(null);
-  const { step } = useScrollStep(ref, frameworkSteps.length);
+  const { step } = useScrollStep(ref, text.steps.length);
 
   return (
     <section className="section policy-rec-framework">
       <div className="container">
         <div className="policy-rec-framework-heading">
-          <span className="section-label">FROM EVIDENCE TO ACTION</span>
+          <span className="section-label">{text.label}</span>
 
-          <h2 className="section-heading">
-            How Policy Ideas Become{" "}
-            <span className="green-text">Actionable Insights</span>
-          </h2>
+          <h2 className="section-heading">{withGreen(text.heading)}</h2>
 
-          <p className="section-description">
-            Explore an illustrative journey showing how research
-            and policy analysis can inform practical policy options.
-          </p>
+          <p className="section-description">{text.description}</p>
         </div>
 
         <ol className="rf-stairs fam-policy" ref={ref}>
-          {frameworkSteps.map((item, index) => {
-            const Icon = item.icon;
+          {text.steps.map((item, index) => {
+            const Icon = STEP_ICONS[index % STEP_ICONS.length];
+            const number = String(index + 1).padStart(2, "0");
             const state =
               index < step ? " is-reached" : index === step ? " is-current" : "";
 
             return (
               <li
-                key={item.number}
+                key={index}
                 className={`rf-step${state}`}
                 style={{ "--i": index } as React.CSSProperties}
               >
                 <div className="rf-text">
                   <div className="rf-badge">
                     <span className="rf-icon"><Icon size={20} /></span>
-                    <span className="rf-num">{item.number}</span>
+                    <span className="rf-num">{number}</span>
                   </div>
                   <h3>{item.title}</h3>
                   <p className="rf-short">{item.short}</p>
@@ -117,12 +69,7 @@ export default function RecommendationFramework() {
 
         <div className="policy-rec-framework-note">
           <CheckCircle2 size={18} />
-          <p>
-            This is an illustrative policy-development framework
-            intended to explain the relationship between research,
-            analysis, and policy action. It is not a statement of
-            APRF&apos;s formally approved methodology.
-          </p>
+          <p>{text.note}</p>
         </div>
       </div>
     </section>

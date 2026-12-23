@@ -3,26 +3,25 @@ import ReviewPapersIntroduction from "@/components/publications/review-papers/Re
 import DomainStrip from "@/components/publications/graphics/DomainStrip";
 import ReviewPaperProcess from "@/components/publications/review-papers/ReviewPaperProcess";
 import ReviewPaperLibrary from "@/components/publications/review-papers/ReviewPaperLibrary";
+import { withGreen } from "@/lib/content/accent";
+import { getPageText } from "@/lib/db/page-text";
+import { PUBLICATIONS_TEXT_PREFIX, publicationsText } from "@/content/pages/publications";
+import { pageMetadata } from "@/lib/db/seo";
+import PublicationPageSections from "@/components/publications/PublicationPageSections";
 
-export const metadata = {
-  title: "Review Papers | APRF",
-  description:
-    "Explore research reviews and knowledge synthesis across economic, social, and environmental policy domains.",
-};
+export function generateMetadata() {
+  return pageMetadata("/publications/review-papers");
+}
 
-export default function ReviewPapersPage() {
+export default async function ReviewPapersPage() {
+  const text = await getPageText(`${PUBLICATIONS_TEXT_PREFIX}.reviewPapers`, publicationsText.reviewPapers);
+
   return (
-    <>
-      <ReviewPapersHero />
-      <ReviewPapersIntroduction />
-      <DomainStrip
-        label="AREAS OF INTEREST"
-        heading="Reviewing Knowledge Across Policy Domains."
-        description="Review papers can help connect existing knowledge across economic, social, and environmental policy issues."
+    <PublicationPageSections page="review-papers" sections={{ hero: <ReviewPapersHero text={text.hero} />, intro: <ReviewPapersIntroduction text={text.intro} />, domains: <DomainStrip
+        label={text.domains.label}
+        heading={withGreen(text.domains.heading)}
+        description={text.domains.description}
         categories="review-papers"
-      />
-      <ReviewPaperProcess />
-      <ReviewPaperLibrary />
-    </>
+      />, process: <ReviewPaperProcess text={text.process} />, library: <ReviewPaperLibrary text={text.library} /> }} />
   );
 }

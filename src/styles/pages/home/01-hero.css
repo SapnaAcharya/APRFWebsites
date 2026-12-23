@@ -75,7 +75,7 @@
 }
 .hl-text small {
   color: #71d49b;
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -244,6 +244,15 @@
 
 .tilt-scene .about-visual > img {
   box-shadow: 0 30px 60px rgba(8, 32, 23, 0.28);
+}
+
+/* The About image is chosen in the admin and may be a wide illustration. A fixed-height
+   box with object-fit: cover cut its sides off, so the box follows the image's own shape. */
+.home-page .about-visual { height: auto; }
+.home-page .about-visual > img { height: auto; object-fit: contain; }
+@media (max-width: 900px) {
+  /* on small screens the caption would hide most of the picture, so it sits below it */
+  .home-page .about-visual .about-image-caption { position: relative; min-width: 0; padding: 20px 22px; }
 }
 
 .tilt-scene .about-image-caption {
