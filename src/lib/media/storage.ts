@@ -139,8 +139,11 @@ export async function processImage(bytes: Buffer): Promise<ProcessedImage> {
 }
 
 /** Use Blob when a store is connected; otherwise the local uploads folder. */
-const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
-const blobPath = (fileName: string) => `media/${fileName}`;
+// const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+// const blobPath = (fileName: string) => `media/${fileName}`;
+/** Use Blob when the read-write token is configured; otherwise use local storage. */
+const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const blobPath = (fileName: string) => `uploads/uploads/${fileName}`;
 
 /** Saves a processed image (or a checked PDF) under a new random name and returns that name. */
 export async function writeMediaFile(data: Buffer, extension: "webp" | "pdf" | "svg" = "webp"): Promise<string> {
