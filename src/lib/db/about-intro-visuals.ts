@@ -31,7 +31,7 @@ export async function getAboutIntroVisuals(): Promise<AboutIntroVisualSettings> 
     motion: ["draw", "flow", "still"].includes(String(data.motion)) ? data.motion as AboutIntroVisualSettings["motion"] : DEFAULT_ABOUT_INTRO_VISUALS.motion,
     palette: ["domain", "green", "blue", "gold"].includes(String(data.palette)) ? data.palette as AboutIntroVisualSettings["palette"] : DEFAULT_ABOUT_INTRO_VISUALS.palette,
     showBridge: typeof data.showBridge === "boolean" ? data.showBridge : true,
-    showNepalMap: typeof data.showNepalMap === "boolean" ? data.showNepalMap : true,
+    showNepalMap: typeof data.showNepalMap === "boolean" ? data.showNepalMap : DEFAULT_ABOUT_INTRO_VISUALS.showNepalMap,
     mapCaption: clean(data.mapCaption, DEFAULT_ABOUT_INTRO_VISUALS.mapCaption, 140),
   };
 }

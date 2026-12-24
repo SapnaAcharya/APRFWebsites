@@ -8,7 +8,7 @@ export type AboutIntroVisualSettings = {
   showBridge: boolean; showNepalMap: boolean; mapCaption: string;
 };
 export const DEFAULT_ABOUT_INTRO_VISUALS: AboutIntroVisualSettings = {
-  configured: false, motion: "draw", palette: "domain", showBridge: true, showNepalMap: true, mapCaption: "Rooted in Nepal, working beyond",
+  configured: false, motion: "draw", palette: "domain", showBridge: true, showNepalMap: false, mapCaption: "Rooted in Nepal, working beyond",
   zones: [
     { id: "drives", label: "What drives us", items: [
       { text: "Evidence", icon: "evidence", mediaId: null, image: null },
