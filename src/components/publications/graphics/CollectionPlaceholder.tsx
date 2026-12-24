@@ -21,6 +21,7 @@ export default function CollectionPlaceholder({
   text,
   contactLabel = "Get in Touch",
   link = true,
+  contactHref = "/contact",
   children,
 }: {
   shape: CoverShape;
@@ -30,6 +31,8 @@ export default function CollectionPlaceholder({
   contactLabel?: string;
   /** show the contact link (default true) */
   link?: boolean;
+  /** where the contact link goes (default /contact) */
+  contactHref?: string;
   /** extra content under the text (e.g. a short list of what the page will hold) */
   children?: ReactNode;
 }) {
@@ -51,7 +54,7 @@ export default function CollectionPlaceholder({
       {children}
 
       {link && (
-        <Link href="/contact" className="colph-link">
+        <Link href={contactHref} className="colph-link">
           {contactLabel}
           <ArrowRight size={17} />
         </Link>

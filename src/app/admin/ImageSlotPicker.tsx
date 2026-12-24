@@ -5,6 +5,7 @@ import type { MediaItem } from "@/lib/admin/media";
 import { prisma } from "@/app/lib/prisma";
 import { IMAGE_ANIMATIONS, IMAGE_SLOTS, animationContentKey, animationsFor, defaultAnimation, type ImageSlotId } from "@/lib/media/slots";
 import SaveForm from "./SaveForm";
+import SlotUpload from "./SlotUpload";
 import { saveImageSlot } from "./media-actions";
 
 /**
@@ -91,7 +92,7 @@ export default async function ImageSlotPicker({
 
             {images.length === 0 && (
               <p className="admin-help">
-                No uploaded images yet. <Link href="/admin/media">Upload images in Media</Link> to choose one here.
+                No uploaded images yet. Use “Upload a new image” below, or <Link href="/admin/media">open Media</Link>.
               </p>
             )}
           </fieldset>
@@ -114,6 +115,8 @@ export default async function ImageSlotPicker({
             </div>
           )}
         </SaveForm>
+
+        <SlotUpload slot={slot} />
       </div>
     </details>
   );

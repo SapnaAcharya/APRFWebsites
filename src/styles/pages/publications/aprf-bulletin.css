@@ -661,3 +661,6 @@
 }
 
 .abh-card b:last-child { width: 60%; }
+
+/* Newest edition inside the collection (shown while the separate Latest section is hidden) */
+.latest-bulletin-embedded { margin-bottom: 40px; }

@@ -3,6 +3,7 @@ import type { MediaItem } from "@/lib/admin/media";
 import type { HomeText } from "@/content/pages/home";
 import { HOME_COLLABORATION_ICONS, type HomeCollaborationSettings } from "@/lib/content/home-collaboration";
 import SaveForm from "../SaveForm";
+import ImagePicker from "../ImagePicker";
 import { resetHomeCollaborationSettings, saveHomeCollaborationSettings } from "../home-collaboration-actions";
 const ICON_LABELS = { research: "Research", consulting: "Consulting", dialogue: "Dialogue", policy: "Policy", partner: "Partner" } as const;
 export default function CollaborationEditor({ settings, library, legacy }: { settings: HomeCollaborationSettings; library: MediaItem[]; legacy: HomeText["collaborate"] }) {
@@ -18,12 +19,12 @@ export default function CollaborationEditor({ settings, library, legacy }: { set
           <div className="admin-field"><label htmlFor={`collab-key-${i}`}>Stable key</label><input id={`collab-key-${i}`} name={`key_${i}`} defaultValue={way?.key ?? `option-${i + 1}`} required={!!way} maxLength={32} /></div>
           <div className="admin-field"><label htmlFor={`collab-pos-${i}`}>Display position</label><select id={`collab-pos-${i}`} name={`position_${i}`} defaultValue={i}>{slots.map((_, pos) => <option key={pos} value={pos}>{pos + 1}</option>)}</select></div>
           <div className="admin-field"><label htmlFor={`collab-icon-${i}`}>Icon fallback</label><select id={`collab-icon-${i}`} name={`icon_${i}`} defaultValue={way?.icon ?? HOME_COLLABORATION_ICONS[i % HOME_COLLABORATION_ICONS.length]}>{HOME_COLLABORATION_ICONS.map((icon) => <option key={icon} value={icon}>{ICON_LABELS[icon]}</option>)}</select></div>
-          <div className="admin-field"><label htmlFor={`collab-img-${i}`}>Artwork image (optional)</label><select id={`collab-img-${i}`} name={`image_${i}`} defaultValue={way?.mediaId ?? "icon"}><option value="icon">Use icon fallback</option>{images.map((img) => <option key={img.id} value={img.id}>{img.altText || img.originalName}</option>)}</select></div>
           <div className="admin-field"><label htmlFor={`collab-label-${i}`}>Option label</label><input id={`collab-label-${i}`} name={`label_${i}`} defaultValue={way?.label ?? ""} maxLength={100} required={!!way} /></div>
           <div className="admin-field"><label htmlFor={`collab-outcome-${i}`}>Diagram outcome</label><input id={`collab-outcome-${i}`} name={`outcome_${i}`} defaultValue={way?.outcome ?? ""} maxLength={100} required={!!way} /></div>
           <div className="admin-field"><label htmlFor={`collab-cta-${i}`}>Button text</label><input id={`collab-cta-${i}`} name={`cta_${i}`} defaultValue={way?.cta ?? ""} maxLength={100} required={!!way} /></div>
           <div className="admin-field"><label htmlFor={`collab-link-${i}`}>Button destination</label><input id={`collab-link-${i}`} name={`goesTo_${i}`} defaultValue={way?.goesTo ?? "/contact"} required={!!way} /></div>
         </div>
+        <ImagePicker id={`collab-art-${i}`} name={`image_${i}`} legend="Artwork image (optional)" help="Choose an image from the gallery or upload a new one. Without one the option shows its icon. Save the collaboration settings to keep your choice." noneTile="Icon" noneLabel="Use the icon" images={images} chosen={way?.mediaId ?? null} />
         <div className="admin-field"><label htmlFor={`collab-text-${i}`}>Description</label><textarea id={`collab-text-${i}`} name={`text_${i}`} defaultValue={way?.text ?? ""} rows={3} maxLength={1000} required={!!way} /></div>
         {way?.image && <Image className="admin-research-art-preview" src={way.image} alt="" width={48} height={48} />}
       </fieldset>)}

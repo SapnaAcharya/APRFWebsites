@@ -5,28 +5,13 @@ import PublicationListing from "@/components/publications/PublicationListing";
 import { withGreen } from "@/lib/content/accent";
 import type { PublicationsText } from "@/content/pages/publications";
 
-export default function LatestBulletin({ text }: { text: PublicationsText["aprfBulletin"]["latest"] }) {
-  return (
-    <section
-      className="section latest-bulletin-section"
-      id="latest-bulletin"
-    >
-      <div className="container">
-        <div className="aprf-bulletin-section-heading">
-          <div>
-            <span className="section-label">{text.label}</span>
-
-            <h2 className="section-heading">{withGreen(text.heading)}</h2>
-
-            <p className="section-description">{text.description}</p>
-          </div>
-
-          <span className="aprf-bulletin-edition-label">
-            <BookOpen size={15} />
-            {text.editionLabel}
-          </span>
-        </div>
-
+/**
+ * The newest edition. As its own section it has a heading; with `embedded`
+ * (inside the bulletin collection) only the featured edition is drawn, so the
+ * collection reads: header, newest edition, earlier editions, footer.
+ */
+export default function LatestBulletin({ text, embedded = false }: { text: PublicationsText["aprfBulletin"]["latest"]; embedded?: boolean }) {
+  const featured = (
         <PublicationListing
           categories="aprf-bulletin"
           limit={1}
@@ -71,6 +56,32 @@ export default function LatestBulletin({ text }: { text: PublicationsText["aprfB
           </div>
         </div>
         </PublicationListing>
+  );
+
+  if (embedded) return <div className="latest-bulletin-embedded" id="latest-bulletin">{featured}</div>;
+
+  return (
+    <section
+      className="section latest-bulletin-section"
+      id="latest-bulletin"
+    >
+      <div className="container">
+        <div className="aprf-bulletin-section-heading">
+          <div>
+            <span className="section-label">{text.label}</span>
+
+            <h2 className="section-heading">{withGreen(text.heading)}</h2>
+
+            <p className="section-description">{text.description}</p>
+          </div>
+
+          <span className="aprf-bulletin-edition-label">
+            <BookOpen size={15} />
+            {text.editionLabel}
+          </span>
+        </div>
+
+        {featured}
       </div>
     </section>
   );

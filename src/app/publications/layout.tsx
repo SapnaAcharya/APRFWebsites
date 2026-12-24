@@ -9,7 +9,7 @@ import { getHomeResearchDomains, getImageSlots } from "@/lib/db/queries";
 import { RECORDS_TEXT_PREFIX, recordsText } from "@/content/pages/records";
 import "./publications.css";
 
-const PUBLICATION_HERO_PHOTOS = ["library", "research", "policy", "policy-briefs", "research-articles", "research-journals", "research-reports", "review-papers", "policy-recommendations", "opinions-and-views", "perspective-papers", "aprf-bulletin", "study-reports", "perspectives", "updates"] as const;
+const PUBLICATION_HERO_PHOTOS = ["library", "research", "policy", "policy-briefs", "research-articles", "research-journals", "research-reports", "review-papers", "policy-recommendations", "opinions-and-views", "perspective-papers", "aprf-bulletin", "study-reports", "blogs", "perspectives", "updates"] as const;
 
 export default async function PublicationsLayout({
   children,

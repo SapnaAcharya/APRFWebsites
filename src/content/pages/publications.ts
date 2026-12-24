@@ -327,6 +327,7 @@ export const publicationsText = {
       emptyTitle: "Review Papers Coming Soon",
       emptyText:
         "Review papers will be featured here as publication materials become available. Please check back for future updates.",
+      footer: ["APRF PUBLICATIONS", "Review Papers"],
     },
   },
 
@@ -386,8 +387,8 @@ export const publicationsText = {
       heading: "From Research to *Recommendations.*\nFrom Ideas to Action.",
       description:
         "Exploring evidence-based policy perspectives and practical recommendations for addressing economic, social, and environmental development challenges.",
-      primaryAction: "Explore Policy Domains",
-      secondaryAction: "View Policy Domains",
+      primaryAction: "Explore Recommendations",
+      secondaryAction: "Contact APRF",
       bottom: ["RESEARCH EVIDENCE", "POLICY PERSPECTIVES", "INFORMED ACTION"],
     },
     intro: {
@@ -712,6 +713,7 @@ export const publicationsText = {
       features: ["Year-wise organization", "Digital editions"],
       noEarlierTitle: "No Earlier Editions Yet",
       noEarlierText: "Earlier bulletin editions will be listed here as new editions are published.",
+      footer: ["APRF PUBLICATIONS", "APRF Bulletin"],
     },
     highlights: {
       label: "FROM THE FOUNDATION",
@@ -811,14 +813,55 @@ export const publicationsText = {
       emptyLabel: "APRF PUBLICATIONS",
       emptyTitle: "Publications Coming Soon",
       emptyText: "Study reports and blog articles will be featured here as verified publication materials become available.",
+      footer: ["APRF PUBLICATIONS", "Study Reports and Blogs"],
     },
   },
 
   blogs: {
-    title: "Blogs",
-    description: "Read updates and commentary on policy research and development.",
-    // {category} is this page's title, in lower case
-    note: "Verified {category} and related resources will be published here as they become available. Please check back for updates.",
+    hero: {
+      breadcrumb: "Blogs",
+      label: "APRF PUBLICATIONS",
+      heading: "Ideas in Plain Language.\n*Policy Made Clear.*",
+      description:
+        "Read accessible explanations, research-related insights, and commentary on the policy and development issues APRF works on.",
+      primaryAction: "Explore Blogs",
+      secondaryAction: "Contact APRF",
+      side: ["IDEAS", "INSIGHT", "DISCUSSION"],
+      bottom: ["APEX POLICY RESEARCH FOUNDATION", "ACCESSIBLE · INFORMED · OPEN"],
+    },
+    intro: {
+      label: "ABOUT BLOGS",
+      heading: "Making Complex Topics *Easier to Understand*",
+      description:
+        "Blogs provide a more accessible space for explaining policy issues, sharing ideas, and encouraging discussion. They complement APRF's research publications by presenting knowledge in a clear, readable form.",
+      parts: [
+        {
+          title: "Ideas and Discussion",
+          description: "Share ideas and commentary that encourage informed discussion on policy and development questions.",
+        },
+        {
+          title: "Accessible Explanations",
+          description: "Make complex policy topics easier to understand through clear, readable explanations.",
+        },
+        {
+          title: "Research-Related Insights",
+          description: "Connect research and evidence to the wider conversations that matter to readers.",
+        },
+      ],
+      note: "This section describes the general purpose of blogs. Individual posts will be presented with their verified authorship and publication details.",
+    },
+    library: {
+      label: "BLOG COLLECTION",
+      heading: "Explore Our *Blogs*",
+      description: "Browse this collection for blog posts, commentary, and accessible discussions from APRF.",
+      searchLabel: "Search blogs",
+      emptyLabel: "BLOG ARCHIVE",
+      emptyTitle: "Blogs Coming Soon",
+      emptyText:
+        "APRF blog posts will be featured here as verified publications become available. Please check back for future insights and discussions.",
+      contactAction: "Contact APRF",
+      footer: ["APRF PUBLICATIONS", "Blogs"],
+    },
   },
 };
 

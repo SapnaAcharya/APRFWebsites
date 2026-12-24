@@ -36,6 +36,7 @@ export type HeroPhotoName =
   | "perspective-papers"
   | "aprf-bulletin"
   | "study-reports"
+  | "blogs"
   | "perspectives"
   | "updates";
 

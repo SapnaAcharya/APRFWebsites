@@ -1,9 +1,9 @@
 
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
-  ArrowDown,
   ArrowUpRight,
   Lightbulb,
 } from "lucide-react";
@@ -38,20 +38,20 @@ export default function PolicyRecommendationsHero({ text }: { text: PublicationH
 
           <div className="policy-rec-hero-actions">
             <a
-              href="#recommendation-domains"
+              href="#policy-recommendation-library"
               className="primary-button"
             >
 {text.primaryAction}
               <ArrowUpRight size={17} />
             </a>
 
-            <a
-              href="#recommendation-domains"
+            <Link
+              href="/contact"
               className="policy-rec-secondary-link"
             >
 {text.secondaryAction}
-              <ArrowDown size={16} />
-            </a>
+              <ArrowUpRight size={16} />
+            </Link>
           </div>
         </motion.div>
       </div>

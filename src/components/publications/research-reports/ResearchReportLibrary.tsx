@@ -1,72 +1,44 @@
-import Link from "next/link";
-import {
-  ArrowRight,
-  FileSearch,
-  FileText,
-  Library,
-} from "lucide-react";
+import CollectionHeader from "@/components/publications/graphics/CollectionHeader";
+import CollectionPlaceholder from "@/components/publications/graphics/CollectionPlaceholder";
+import type { PageImage } from "@/components/publications/graphics/PageImage";
 import PublicationListing from "@/components/publications/PublicationListing";
 import { withGreen } from "@/lib/content/accent";
 import type { PublicationsText } from "@/content/pages/publications";
 
-export default function ResearchReportLibrary({ text }: { text: PublicationsText["researchReports"]["library"] }) {
+/*
+ * Same layout as the Policy Briefs and Research Articles libraries: a centred
+ * collection header with a drawing, the searchable list, a drawn "coming
+ * soon" state while there are no records, and a closing line. Search and
+ * filters stay on, so nothing that worked before is lost.
+ */
+export default function ResearchReportLibrary({ text, image = null }: { text: PublicationsText["researchReports"]["library"]; image?: PageImage | null }) {
   return (
     <section
       className="research-report-library section"
       id="research-report-library"
     >
       <div className="container">
-        <div className="research-report-library-heading">
-          <div>
-            <span className="section-label">{text.label}</span>
-
-            <h2 className="section-heading">{withGreen(text.heading)}</h2>
-
-            <p className="section-description">{text.description}</p>
-          </div>
-
-          <div className="research-report-library-label">
-            <Library size={19} />
-            <span>{text.collectionLabel}</span>
-          </div>
-        </div>
+        <CollectionHeader
+          label={text.label}
+          heading={withGreen(text.heading)}
+          description={text.description}
+          categories={"research-reports"}
+          art="articles"
+          image={image}
+          tabs={false}
+        />
 
         <PublicationListing
-          categories="research-reports"
+          categories={"research-reports"}
           searchLabel={text.searchLabel}
         >
-        <div className="research-report-empty">
-          <div className="research-report-empty-visual">
-            <div className="research-report-document">
-              <div className="research-report-document-icon">
-                <FileText size={30} />
-              </div>
-
-              <span />
-              <span />
-              <span />
-              <span className="research-report-document-short" />
-            </div>
-
-            <div className="research-report-search-icon">
-              <FileSearch size={25} />
-            </div>
-          </div>
-
-          <span className="research-report-empty-label">{text.emptyLabel}</span>
-
-          <h3>{text.emptyTitle}</h3>
-
-          <p>{text.emptyText}</p>
-
-          <Link
-            href="/contact"
-            className="research-report-contact-link"
-          >
-            {text.contactAction}
-            <ArrowRight size={17} />
-          </Link>
-        </div>
+          <CollectionPlaceholder
+            shape="report"
+            label={text.emptyLabel}
+            title={text.emptyTitle}
+            text={text.emptyText}
+            contactLabel={text.contactAction}
+          />
         </PublicationListing>
 
         <div className="research-report-library-footer">

@@ -1,29 +1,8 @@
-
-import DocAnatomy from "@/components/publications/graphics/DocAnatomy";
-import { withGreen } from "@/lib/content/accent";
+import AboutCards from "@/components/publications/graphics/AboutCards";
+import type { PageImage } from "@/components/publications/graphics/PageImage";
 import type { PublicationsText } from "@/content/pages/publications";
 
-export default function OpinionsViewsIntroduction({ text }: { text: PublicationsText["opinionsAndViews"]["intro"] }) {
-  return (
-    <section
-      className="section opinions-intro"
-      id="opinions-introduction"
-    >
-      <div className="container">
-        <div className="opinions-intro-heading">
-          <span className="section-label">{text.label}</span>
-
-          <h2 className="section-heading">{withGreen(text.heading)}</h2>
-
-          <p className="section-description">{text.description}</p>
-        </div>
-
-        <div className="ra-panel fam-perspectives">
-          <DocAnatomy parts={text.parts} />
-        </div>
-
-        <p className="opinions-editorial-note">{text.note}</p>
-      </div>
-    </section>
-  );
+/* Same "About" layout as Policy Briefs (see graphics/AboutCards.tsx). */
+export default function OpinionsViewsIntroduction({ text, images = [] }: { text: PublicationsText["opinionsAndViews"]["intro"]; images?: (PageImage | null)[] }) {
+  return <AboutCards id="opinions-introduction" label={text.label} heading={text.heading} description={text.description} cards={text.parts} note={text.note} family="fam-perspectives" images={images} />;
 }

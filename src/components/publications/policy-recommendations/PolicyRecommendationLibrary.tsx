@@ -1,45 +1,44 @@
-import Link from "next/link";
-import { ArrowRight, FileSearch, Library } from "lucide-react";
+import CollectionHeader from "@/components/publications/graphics/CollectionHeader";
+import CollectionPlaceholder from "@/components/publications/graphics/CollectionPlaceholder";
+import type { PageImage } from "@/components/publications/graphics/PageImage";
 import PublicationListing from "@/components/publications/PublicationListing";
 import { withGreen } from "@/lib/content/accent";
 import type { PublicationsText } from "@/content/pages/publications";
 
-export default function RecommendationLibrary({ text }: { text: PublicationsText["policyRecommendations"]["library"] }) {
+/*
+ * Same layout as the Policy Briefs and Research Articles libraries: a centred
+ * collection header with a drawing, the searchable list, a drawn "coming
+ * soon" state while there are no records, and a closing line. Search and
+ * filters stay on, so nothing that worked before is lost.
+ */
+export default function PolicyRecommendationLibrary({ text, image = null }: { text: PublicationsText["policyRecommendations"]["library"]; image?: PageImage | null }) {
   return (
     <section
       className="policy-rec-library section"
       id="policy-recommendation-library"
     >
       <div className="container">
-        <div className="policy-rec-library-heading">
-          <div>
-            <span className="section-label">{text.label}</span>
-            <h2 className="section-heading">{withGreen(text.heading)}</h2>
-            <p className="section-description">{text.description}</p>
-          </div>
-
-          <div className="policy-rec-library-label">
-            <Library size={19} />
-            <span>{text.collectionLabel}</span>
-          </div>
-        </div>
+        <CollectionHeader
+          label={text.label}
+          heading={withGreen(text.heading)}
+          description={text.description}
+          categories={"policy-recommendations"}
+          art="briefs"
+          image={image}
+          tabs={false}
+        />
 
         <PublicationListing
-          categories="policy-recommendations"
+          categories={"policy-recommendations"}
           searchLabel={text.searchLabel}
         >
-        <div className="policy-rec-library-empty">
-          <div className="policy-rec-library-empty-icon">
-            <FileSearch size={35} strokeWidth={1.4} />
-          </div>
-          <span className="policy-rec-library-empty-label">{text.emptyLabel}</span>
-          <h3>{text.emptyTitle}</h3>
-          <p>{text.emptyText}</p>
-          <Link href="/contact" className="policy-rec-library-contact-link">
-            {text.contactAction}
-            <ArrowRight size={17} />
-          </Link>
-        </div>
+          <CollectionPlaceholder
+            shape="recommendation"
+            label={text.emptyLabel}
+            title={text.emptyTitle}
+            text={text.emptyText}
+            contactLabel={text.contactAction}
+          />
         </PublicationListing>
 
         <div className="policy-rec-library-footer">

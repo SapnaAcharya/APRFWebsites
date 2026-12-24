@@ -1,46 +1,76 @@
-import { Building2, GraduationCap, Users } from "lucide-react";
-import DomainTiles from "@/components/publications/graphics/DomainTiles";
-import ReachRow from "@/components/publications/graphics/ReachRow";
-import JournalAnatomy from "./JournalAnatomy";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { InsightsScene, PerspectivesScene, DecisionsScene } from "@/components/publications/policy-briefs/PolicyBriefScenes";
+import PagePhoto, { type PageImage } from "@/components/publications/graphics/PageImage";
 import { withGreen } from "@/lib/content/accent";
 import type { PublicationsText } from "@/content/pages/publications";
 
-
 /*
- * About Research Journals, as one illustrated panel: the three research
- * domains as tiles, a drawn journal with a callout for each existing part,
- * and who journals reach. Heading, paragraph and the three parts are the
- * site's existing wording. The drawing carries no volume, issue, year or
- * peer-review claim.
- * Styles: .ra-* / .rj-* in src/styles/pages/publications/research-articles.css.
+ * About Research Journals, laid out like About Policy Briefs: a heading beside
+ * its description, then three cards, each a drawn scene (or a photo chosen in
+ * Admin → Publications → Images inside the pages) above its title and text.
+ * The three cards are the existing "parts" wording; the domain links sit under
+ * the middle card. Everything is visible at once, with no numbering or steps,
+ * so it does not suggest a fixed journal format.
+ * Styles: the .policy-briefs-intro and .pb-* rules in
+ * src/styles/pages/publications/policy-briefs.css.
  */
 
-/* One icon per reader group, in order (wording: text.readers) */
-const READER_ICONS = [GraduationCap, Building2, Users];
+/* One drawing per card, in order */
+const SCENES = [InsightsScene, PerspectivesScene, DecisionsScene];
 
-export default function ResearchJournalsIntroduction({ text }: { text: PublicationsText["researchJournals"]["intro"] }) {
+const domains = [
+  { name: "Economic", href: "/policy-research/economic", tone: "economic" },
+  { name: "Social", href: "/policy-research/social", tone: "social" },
+  { name: "Environmental", href: "/policy-research/environmental", tone: "environmental" },
+];
+
+export default function ResearchJournalsIntroduction({
+  text,
+  images = [],
+}: {
+  text: PublicationsText["researchJournals"]["intro"];
+  /** photos chosen in the admin, one per card in order; null keeps the drawing */
+  images?: (PageImage | null)[];
+}) {
   return (
-    <section className="research-journals-intro section">
+    <section className="policy-briefs-intro section">
       <div className="container">
-        <div className="research-journals-intro-heading">
+        <div className="policy-briefs-intro-heading">
           <div>
             <span className="section-label">{text.label}</span>
-
             <h2 className="section-heading">{withGreen(text.heading)}</h2>
           </div>
 
           <p className="section-description">{text.description}</p>
         </div>
 
-        <div className="ra-panel fam-research">
-          <DomainTiles lead={text.domainsLead} />
-
-          <p className="ra-anno-caption">{text.partsCaption}</p>
-          <JournalAnatomy parts={text.parts} />
-
-          <ReachRow readers={text.readers.map((name, i) => ({ name, Icon: READER_ICONS[i % READER_ICONS.length] }))}>
-            {text.reach}
-          </ReachRow>
+        <div className="pb-scenes fam-research">
+          {text.parts.map((card, i) => {
+            const Scene = SCENES[i % SCENES.length];
+            return (
+              <article className="pb-scene-card" key={i}>
+                <div className={`pb-scene-art${images[i] ? " has-photo" : ""}`}>
+                  {images[i] ? <PagePhoto image={images[i]} className="pb-scene-photo" sizes="(max-width: 900px) 100vw, 360px" /> : <Scene />}
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+                {/* the domain links sit under the middle card */}
+                {i === 1 && (
+                  <ul className="pb-scene-links">
+                    {domains.map(({ name, href, tone }) => (
+                      <li key={name}>
+                        <Link href={href} className={`tone-${tone}`}>
+                          {name}
+                          <ArrowUpRight size={13} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
