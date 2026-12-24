@@ -55,3 +55,8 @@ next-env.d.ts
 
 # local database backups (never commit)
 /database-backup/
+
+# editor leftovers
+*.swp
+*.swo
+*.save
