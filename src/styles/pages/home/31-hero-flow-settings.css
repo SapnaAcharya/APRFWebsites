@@ -131,3 +131,29 @@
 .ag[data-ag-palette="green"] .af-head, .ag[data-ag-palette="blue"] .af-head, .ag[data-ag-palette="gold"] .af-head { fill: var(--ag-accent); }
 .ag[data-ag-palette="green"] .ag-fact-label, .ag[data-ag-palette="blue"] .ag-fact-label, .ag[data-ag-palette="gold"] .ag-fact-label { color: var(--ag-accent); }
 .ag[data-ag-palette="green"] .ag-people svg, .ag[data-ag-palette="blue"] .ag-people svg, .ag[data-ag-palette="gold"] .ag-people svg { background: var(--ag-wash); }
+
+/* ---------- Collaborate: use the available width ----------
+   Layout only (no colours or content). Wider card on large screens; the
+   diagram and the description sit side by side so the card stays short.
+   Below 760px everything stacks as before. */
+.home-page .cn-visual { width: min(100%, 1040px); }
+
+@media (min-width: 760px) {
+  .home-page .cp {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: center;
+  }
+  .home-page .cp > .cp-ask,
+  .home-page .cp > .cp-tabs { grid-column: 1 / -1; }
+  .home-page .cp > .cp-tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .home-page .cp > .cp-flow { grid-column: 1; margin: 22px 0 0; }
+  .home-page .cp > .cp-panel { grid-column: 2; min-height: 0; margin-top: 22px; }
+  .home-page .cp .cp-panel p { max-width: none; }
+}
+
+/* Four tabs in one row only when the card is wide enough for the labels */
+@media (min-width: 760px) and (max-width: 1023px) {
+  .home-page .cp > .cp-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
