@@ -8,6 +8,7 @@ import {
   type HomeResearchVisualSettings,
 } from "@/lib/content/home-research-visuals";
 import SaveForm from "../SaveForm";
+import ImagePicker from "../ImagePicker";
 import { resetHomeResearchVisuals, saveHomeResearchVisuals } from "../home-research-visual-actions";
 
 const DOMAIN_NAMES = { economic: "Economic", social: "Social", environmental: "Environmental" } as const;
@@ -53,14 +54,7 @@ export default function ResearchDomainVisualsEditor({ settings, library }: { set
           <label className="admin-check"><input type="checkbox" name="diagramVisible" defaultChecked={settings.diagramVisible} /> Show the diagram beside the research heading</label>
           {HOME_RESEARCH_DOMAIN_SLUGS.map((slug) => (
             <div className="admin-field-grid admin-research-diagram-art" key={slug}>
-              <div className="admin-field">
-                <label htmlFor={`home-research-art-${slug}`}>{DOMAIN_NAMES[slug]} diagram artwork</label>
-                <select id={`home-research-art-${slug}`} name={`image_${slug}`} defaultValue={settings.artwork[slug].mediaId ?? "icon"}>
-                  <option value="icon">Use the built-in domain icon</option>
-                  {images.map((image) => <option key={image.id} value={image.id}>{image.altText || image.originalName}</option>)}
-                </select>
-                <small className="admin-help">Choose an image from Media or keep the built-in icon.</small>
-              </div>
+              <ImagePicker id={`home-research-art-${slug}`} name={`image_${slug}`} legend={`${DOMAIN_NAMES[slug]} diagram artwork`} help="Choose an image from the gallery or upload a new one, or keep the built-in icon. Save to keep your choice." noneTile="Icon" noneLabel="Use the built-in icon" images={images} chosen={settings.artwork[slug].mediaId ?? null} />
               {settings.artwork[slug].image && <Image className="admin-research-art-preview" src={settings.artwork[slug].image!} alt="" width={48} height={48} />}
             </div>
           ))}

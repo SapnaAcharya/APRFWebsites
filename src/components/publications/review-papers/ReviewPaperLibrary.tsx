@@ -1,35 +1,51 @@
-import { BookOpen } from "lucide-react";
+import CollectionHeader from "@/components/publications/graphics/CollectionHeader";
+import CollectionPlaceholder from "@/components/publications/graphics/CollectionPlaceholder";
+import type { PageImage } from "@/components/publications/graphics/PageImage";
 import PublicationListing from "@/components/publications/PublicationListing";
+import { withGreen } from "@/lib/content/accent";
 import type { PublicationsText } from "@/content/pages/publications";
 
-export default function ReviewPaperLibrary({ text }: { text: PublicationsText["reviewPapers"]["library"] }) {
+/*
+ * Same layout as the Policy Briefs and Research Articles libraries: a centred
+ * collection header with a drawing, the searchable list, a drawn "coming
+ * soon" state while there are no records, and a closing line. Search and
+ * filters stay on, so nothing that worked before is lost.
+ */
+export default function ReviewPaperLibrary({ text, image = null }: { text: PublicationsText["reviewPapers"]["library"]; image?: PageImage | null }) {
   return (
-    <section id="review-library" className="review-library section">
+    <section
+      id="review-library"
+      className="review-library section"
+    >
       <div className="container">
-        <div className="review-library-heading">
-          <span className="section-label">{text.label}</span>
-
-          <h2 className="section-heading">{text.heading}</h2>
-
-          <p className="section-description">{text.description}</p>
-        </div>
+        <CollectionHeader
+          label={text.label}
+          heading={withGreen(text.heading)}
+          description={text.description}
+          categories={"review-papers"}
+          art="articles"
+          image={image}
+          tabs={false}
+        />
 
         <PublicationListing
-          categories="review-papers"
+          categories={"review-papers"}
           searchLabel={text.searchLabel}
         >
-          <div className="review-library-empty">
-            <div className="review-empty-icon">
-              <BookOpen size={34} />
-            </div>
-
-            <span className="review-empty-label">{text.emptyLabel}</span>
-
-            <h3>{text.emptyTitle}</h3>
-
-            <p>{text.emptyText}</p>
-          </div>
+          <CollectionPlaceholder
+            shape="review"
+            label={text.emptyLabel}
+            title={text.emptyTitle}
+            text={text.emptyText}
+            link={false}
+          />
         </PublicationListing>
+
+        <div className="research-article-library-footer">
+          {(text.footer ?? []).map((line, i) => (
+            <span key={i}>{line}</span>
+          ))}
+        </div>
       </div>
     </section>
   );

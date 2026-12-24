@@ -1,4 +1,3 @@
-import Image from "next/image";
 import type { MediaItem } from "@/lib/admin/media";
 import {
   HOME_HERO_FLOW_MOTION_LABELS,
@@ -7,6 +6,7 @@ import {
   type HomeHeroFlowSettings,
 } from "@/lib/content/home-hero-flow";
 import SaveForm from "../SaveForm";
+import ImagePicker from "../ImagePicker";
 import Field from "../Field";
 import { resetHomeHeroFlow, saveHomeHeroFlow } from "../home-hero-flow-actions";
 
@@ -37,15 +37,7 @@ export default function HeroFlowEditor({ settings, library }: { settings: HomeHe
                   <Field id={`hero-flow-${id}-caption`} name={`caption_${id}`} label="Caption" kind="text" value={stage.caption} help="Up to 90 characters." />
                 </div>
                 <div className="admin-field-grid">
-                  <div className="admin-field">
-                    <label htmlFor={`hero-flow-${id}-image`}>Stage artwork</label>
-                    <select id={`hero-flow-${id}-image`} name={`image_${id}`} defaultValue={stage.mediaId ?? "icon"}>
-                      <option value="icon">Use the built-in illustrated icon</option>
-                      {images.map((image) => <option key={image.id} value={image.id}>{image.altText || image.originalName}</option>)}
-                    </select>
-                    <small className="admin-help">Choose an uploaded image from the Media library, or keep the built-in icon.</small>
-                    {stage.image && <Image className="admin-hero-flow-image-preview" src={stage.image} alt="" width={64} height={64} />}
-                  </div>
+                  <ImagePicker id={`hero-flow-${id}-image`} name={`image_${id}`} legend="Stage artwork" help="Choose an image from the gallery or upload a new one, or keep the built-in icon. Save the hero settings to keep your choice." noneTile="Icon" noneLabel="Use the built-in icon" images={images} chosen={stage.mediaId ?? null} />
                   <div className="admin-field">
                     <label htmlFor={`hero-flow-${id}-order`}>Stage position</label>
                     <select id={`hero-flow-${id}-order`} name={`order_${id}`} defaultValue={stage.order}>

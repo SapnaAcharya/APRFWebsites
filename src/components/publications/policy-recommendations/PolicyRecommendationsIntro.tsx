@@ -1,78 +1,80 @@
-
-import {
-  Search,
-  BarChart3,
-  Compass,
-  ArrowUpRight,
-} from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { InsightsScene, PerspectivesScene, DecisionsScene } from "@/components/publications/policy-briefs/PolicyBriefScenes";
+import PagePhoto, { type PageImage } from "@/components/publications/graphics/PageImage";
 import { withGreen } from "@/lib/content/accent";
 import type { PublicationsText } from "@/content/pages/publications";
 
-/* One icon per step, in order */
-const STEP_ICONS = [Search, BarChart3, Compass];
+/*
+ * Research into action, laid out like About Policy Briefs: a heading beside
+ * its text, then three cards, each a drawn scene (or a photo chosen in
+ * Admin → Publications → Images inside the pages) above its title and text.
+ * The cards are the existing three "connection" steps; the domain links sit
+ * under the middle card. Everything is visible at once, with no numbering.
+ * Styles: the .policy-briefs-intro and .pb-* rules in
+ * src/styles/pages/publications/policy-briefs.css.
+ */
 
-export default function PolicyRecommendationsIntro({ text }: { text: PublicationsText["policyRecommendations"]["intro"] }) {
+/* One drawing per card, in order */
+const SCENES = [InsightsScene, PerspectivesScene, DecisionsScene];
+
+const domains = [
+  { name: "Economic", href: "/policy-research/economic", tone: "economic" },
+  { name: "Social", href: "/policy-research/social", tone: "social" },
+  { name: "Environmental", href: "/policy-research/environmental", tone: "environmental" },
+];
+
+export default function PolicyRecommendationsIntro({
+  text,
+  images = [],
+}: {
+  text: PublicationsText["policyRecommendations"]["intro"];
+  /** photos chosen in the admin, one per card in order; null keeps the drawing */
+  images?: (PageImage | null)[];
+}) {
   return (
-    <section className="section policy-rec-intro">
+    <section className="policy-briefs-intro section">
       <div className="container">
-        <div className="policy-rec-intro-grid">
-          <div className="policy-rec-intro-heading">
+        <div className="policy-briefs-intro-heading">
+          <div>
             <span className="section-label">{text.label}</span>
-
             <h2 className="section-heading">{withGreen(text.heading)}</h2>
-
-            <p className="policy-rec-intro-lead">{text.lead}</p>
           </div>
 
-          <div className="policy-rec-intro-content">
+          <div>
+            <p className="section-description">{text.lead}</p>
             {text.paragraphs.map((paragraph, i) => (
-              <p key={i}>{paragraph}</p>
+              <p className="section-description" key={i}>{paragraph}</p>
             ))}
-
-            <a
-              href="#recommendation-domains"
-              className="policy-rec-intro-link"
-            >
-              {text.linkText}
-              <ArrowUpRight size={17} />
-            </a>
           </div>
         </div>
 
-        <div className="policy-rec-process">
-          <div className="policy-rec-process-heading">
-            <span className="section-label">{text.processLabel}</span>
-
-            <h3>{text.processHeading}</h3>
-          </div>
-
-          <div className="policy-rec-process-grid">
-            {text.steps.map((step, index) => {
-              const Icon = STEP_ICONS[index % STEP_ICONS.length];
-              const number = String(index + 1).padStart(2, "0");
-
-              return (
-                <article
-                  className="policy-rec-process-card"
-                  key={index}
-                >
-                  <div className="policy-rec-process-top">
-                    <span>{number}</span>
-
-                    <div className="policy-rec-process-icon">
-                      <Icon size={23} />
-                    </div>
-                  </div>
-
-                  <h4>{step.title}</h4>
-
-                  <p>{step.description}</p>
-                </article>
-              );
-            })}
-          </div>
-
-          <p className="policy-rec-process-note">{text.processNote}</p>
+        <div className="pb-scenes fam-policy">
+          {text.steps.map((card, i) => {
+            const Scene = SCENES[i % SCENES.length];
+            return (
+              <article className="pb-scene-card" key={i}>
+                <div className={`pb-scene-art${images[i] ? " has-photo" : ""}`}>
+                  {images[i] ? <PagePhoto image={images[i]} className="pb-scene-photo" sizes="(max-width: 900px) 100vw, 360px" /> : <Scene />}
+                </div>
+                <h3>{card.title}</h3>
+                <p>{card.description}</p>
+                {/* the domain links sit under the middle card */}
+                {i === 1 && (
+                  <ul className="pb-scene-links">
+                    {domains.map(({ name, href, tone }) => (
+                      <li key={name}>
+                        <Link href={href} className={`tone-${tone}`}>
+                          {name}
+                          <ArrowUpRight size={13} aria-hidden="true" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

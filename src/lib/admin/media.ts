@@ -5,6 +5,7 @@ import { IMAGE_SLOTS, IMAGE_SLOT_PREFIX, slotContentKey, type ImageSlotId } from
 import { HOME_HERO_FLOW_KEY, HOME_HERO_FLOW_STAGES, type HomeHeroFlowStageId } from "@/lib/content/home-hero-flow";
 import { HOME_RESEARCH_DOMAIN_SLUGS, HOME_RESEARCH_VISUALS_KEY } from "@/lib/content/home-research-visuals";
 import { HOME_COLLABORATION_VISUALS_KEY } from "@/lib/content/home-collaboration";
+import { PUBLICATION_PAGE_SETTINGS_PREFIX } from "@/lib/content/publication-page-settings";
 import { ABOUT_INTRO_VISUALS_KEY } from "@/lib/content/about-intro-visuals";
 import { ABOUT_OBJECTIVES_VISUALS_KEY } from "@/lib/content/about-objectives-visuals";
 import { ABOUT_VALUES_VISUALS_KEY } from "@/lib/content/about-values-visuals";
@@ -145,6 +146,19 @@ export async function getMediaUsage(): Promise<Map<number, string[]>> {
           if (typeof way !== "object" || way === null || !("mediaId" in way)) return;
           const id = Number(way.mediaId);
           if (Number.isInteger(id) && id > 0) add(id, `Homepage collaboration option ${index + 1}`);
+        });
+      }
+    } catch { /* Ignore invalid saved settings. */ }
+  }
+  const pageSettingsRows = await prisma.siteContent.findMany({ where: { key: { startsWith: PUBLICATION_PAGE_SETTINGS_PREFIX } }, select: { key: true, content: true } });
+  for (const row of pageSettingsRows) {
+    try {
+      const settings: unknown = JSON.parse(row.content);
+      if (typeof settings === "object" && settings !== null && "cards" in settings && Array.isArray(settings.cards)) {
+        settings.cards.forEach((card, index) => {
+          if (typeof card !== "object" || card === null || !("mediaId" in card)) return;
+          const id = Number(card.mediaId);
+          if (Number.isInteger(id) && id > 0) add(id, `${row.key.slice(PUBLICATION_PAGE_SETTINGS_PREFIX.length)} page About card ${index + 1}`);
         });
       }
     } catch { /* Ignore invalid saved settings. */ }

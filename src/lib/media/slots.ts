@@ -217,9 +217,179 @@ export const IMAGE_SLOTS = {
     help: "Shown behind the heading at the top of the Study Reports and Blogs page. Leave on the default to use the shared updates banner above. Choose a wide landscape photo.",
     defaultSrc: "/images/publication/hero/updates.opt.webp",
   },
+  "publications.hero.blogs": {
+    label: "Blogs page banner",
+    help: "Shown behind the heading at the top of the Blogs page. Leave on the default to use the shared updates banner above. Choose a wide landscape photo.",
+    defaultSrc: "/images/publication/hero/updates.opt.webp",
+  },
+  "publications.blogs.collection": {
+    label: "Blogs: collection header image",
+    help: "Shown under “Explore Our Blogs”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.blogs.card1": {
+    label: "Blogs: “About” card 1 image",
+    help: "Shown on card 1 under “About Blogs”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.blogs.card2": {
+    label: "Blogs: “About” card 2 image",
+    help: "Shown on card 2 under “About Blogs”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.blogs.card3": {
+    label: "Blogs: “About” card 3 image",
+    help: "Shown on card 3 under “About Blogs”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
   "publications.researchArticles.collection": {
     label: "Research Articles: collection header image",
     help: "Shown under “Explore Our Research Articles”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.policyRecommendations.collection": {
+    label: "Policy Recommendations: collection header image",
+    help: "Shown under “Explore Policy Recommendations”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.policyRecommendations.card1": {
+    label: "Policy Recommendations: “About” card 1 image",
+    help: "Shown on card 1 under “Research into action”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.policyRecommendations.card2": {
+    label: "Policy Recommendations: “About” card 2 image",
+    help: "Shown on card 2 under “Research into action”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.policyRecommendations.card3": {
+    label: "Policy Recommendations: “About” card 3 image",
+    help: "Shown on card 3 under “Research into action”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.opinionsAndViews.collection": {
+    label: "Opinions and Views: collection header image",
+    help: "Shown under “Opinion Library”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.opinionsAndViews.card1": {
+    label: "Opinions and Views: “About” card 1 image",
+    help: "Shown on card 1 under “The Power of Perspectives”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.opinionsAndViews.card2": {
+    label: "Opinions and Views: “About” card 2 image",
+    help: "Shown on card 2 under “The Power of Perspectives”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.opinionsAndViews.card3": {
+    label: "Opinions and Views: “About” card 3 image",
+    help: "Shown on card 3 under “The Power of Perspectives”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.perspectivePapers.collection": {
+    label: "Perspective Papers: collection header image",
+    help: "Shown under “Paper Library”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.perspectivePapers.card1": {
+    label: "Perspective Papers: “About” card 1 image",
+    help: "Shown on card 1 under “About Perspective Papers”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.perspectivePapers.card2": {
+    label: "Perspective Papers: “About” card 2 image",
+    help: "Shown on card 2 under “About Perspective Papers”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.perspectivePapers.card3": {
+    label: "Perspective Papers: “About” card 3 image",
+    help: "Shown on card 3 under “About Perspective Papers”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.reviewPapers.collection": {
+    label: "Review Papers: collection header image",
+    help: "Shown under “Review Paper Library”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.reviewPapers.card1": {
+    label: "Review Papers: “About” card 1 image",
+    help: "Shown on card 1 under “About Review Papers”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.reviewPapers.card2": {
+    label: "Review Papers: “About” card 2 image",
+    help: "Shown on card 2 under “About Review Papers”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.reviewPapers.card3": {
+    label: "Review Papers: “About” card 3 image",
+    help: "Shown on card 3 under “About Review Papers”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.studyReports.collection": {
+    label: "Study Reports and Blogs: collection header image",
+    help: "Shown under “Reports and Ideas”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.studyReports.card1": {
+    label: "Study Reports and Blogs: “About” card 1 image",
+    help: "Shown on card 1 under “About This Collection”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.studyReports.card2": {
+    label: "Study Reports and Blogs: “About” card 2 image",
+    help: "Shown on card 2 under “About This Collection”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.studyReports.card3": {
+    label: "Study Reports and Blogs: “About” card 3 image",
+    help: "Shown on card 3 under “About This Collection”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.aprfBulletin.collection": {
+    label: "APRF Bulletin: archive header image",
+    help: "Shown under “Bulletin Archive”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.aprfBulletin.card1": {
+    label: "APRF Bulletin: “About” card 1 image",
+    help: "Shown on card 1 under “About the Bulletin”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.aprfBulletin.card2": {
+    label: "APRF Bulletin: “About” card 2 image",
+    help: "Shown on card 2 under “About the Bulletin”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.aprfBulletin.card3": {
+    label: "APRF Bulletin: “About” card 3 image",
+    help: "Shown on card 3 under “About the Bulletin”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.researchReports.collection": {
+    label: "Research Reports: collection header image",
+    help: "Shown under “Explore Research Reports”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.researchJournals.collection": {
+    label: "Research Journals: collection header image",
+    help: "Shown under “Explore Research Journals”, above the list. Leave on “No photo” to keep the built-in drawing.",
+    defaultSrc: null as string | null,
+  },
+  "publications.researchJournals.card1": {
+    label: "Research Journals: “About” card 1 image",
+    help: "Shown on card 1 under “About Research Journals”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.researchJournals.card2": {
+    label: "Research Journals: “About” card 2 image",
+    help: "Shown on card 2 under “About Research Journals”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
+    defaultSrc: null as string | null,
+  },
+  "publications.researchJournals.card3": {
+    label: "Research Journals: “About” card 3 image",
+    help: "Shown on card 3 under “About Research Journals”. Leave on “No photo” to keep the built-in drawing. A landscape photo works best.",
     defaultSrc: null as string | null,
   },
   "publications.policyBriefs.collection": {
@@ -325,6 +495,7 @@ export const SLOT_ANIMATIONS: Partial<Record<ImageSlotId, readonly ImageAnimatio
   "publications.hero.perspective-papers": BANNER_ANIMATIONS,
   "publications.hero.aprf-bulletin": BANNER_ANIMATIONS,
   "publications.hero.study-reports": BANNER_ANIMATIONS,
+  "publications.hero.blogs": BANNER_ANIMATIONS,
   "publications.hero.perspectives": BANNER_ANIMATIONS,
   "publications.hero.updates": BANNER_ANIMATIONS,
   "research.economic.hero": BANNER_ANIMATIONS,

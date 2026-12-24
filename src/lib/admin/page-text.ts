@@ -143,7 +143,7 @@ export const PAGE_TEXT_GROUPS = {
       perspectivePapers: "Perspective Papers",
       aprfBulletin: "APRF Bulletin",
       studyReports: "Study Reports and Blogs",
-      blogs: "Blogs (coming-soon page)",
+      blogs: "Blogs",
     },
   },
   research: {

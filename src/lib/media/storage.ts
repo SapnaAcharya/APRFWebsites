@@ -139,16 +139,16 @@ export async function processImage(bytes: Buffer): Promise<ProcessedImage> {
 }
 
 /** Use Blob when a store is connected; otherwise the local uploads folder. */
-// const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
+// const blobEnabled = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID);
 // const blobPath = (fileName: string) => `media/${fileName}`;
 /** Use Blob when the read-write token is configured; otherwise use local storage. */
-const useBlob = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+const blobEnabled = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 const blobPath = (fileName: string) => `uploads/uploads/${fileName}`;
 
 /** Saves a processed image (or a checked PDF) under a new random name and returns that name. */
 export async function writeMediaFile(data: Buffer, extension: "webp" | "pdf" | "svg" = "webp"): Promise<string> {
   const fileName = `${randomBytes(16).toString("hex")}.${extension}`;
-  if (useBlob()) {
+  if (blobEnabled()) {
     await put(blobPath(fileName), data, { access: "public", addRandomSuffix: false });
   } else {
     await mkdir(uploadDir(), { recursive: true });
@@ -161,7 +161,7 @@ export async function writeMediaFile(data: Buffer, extension: "webp" | "pdf" | "
 export async function readMediaFile(fileName: string): Promise<Buffer | null> {
   if (!MEDIA_FILE_PATTERN.test(fileName)) return null;
   try {
-    if (!useBlob()) return await readFile(filePath(fileName));
+    if (!blobEnabled()) return await readFile(filePath(fileName));
     const result = await get(blobPath(fileName), { access: "public" });
     if (!result || result.statusCode !== 200) return null;
     return Buffer.from(await new Response(result.stream).arrayBuffer());
@@ -172,7 +172,7 @@ export async function readMediaFile(fileName: string): Promise<Buffer | null> {
 
 /** Removes a stored file. A file that is already gone is not an error. */
 export async function deleteMediaFile(fileName: string): Promise<void> {
-  if (useBlob()) {
+  if (blobEnabled()) {
     if (!MEDIA_FILE_PATTERN.test(fileName)) throw new Error("Invalid media file name.");
     await del(blobPath(fileName));
     return;

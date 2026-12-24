@@ -1,24 +1,8 @@
-import DocAnatomy from "@/components/publications/graphics/DocAnatomy";
+import AboutCards from "@/components/publications/graphics/AboutCards";
+import type { PageImage } from "@/components/publications/graphics/PageImage";
 import type { PublicationsText } from "@/content/pages/publications";
 
-export default function ReviewPapersIntroduction({ text }: { text: PublicationsText["reviewPapers"]["intro"] }) {
-  return (
-    <section id="review-introduction" className="review-intro section">
-      <div className="container">
-        <div className="review-intro-heading">
-          <span className="section-label">{text.label}</span>
-
-          <h2 className="section-heading">{text.heading}</h2>
-
-          <p className="section-description">{text.description}</p>
-        </div>
-
-        <div className="ra-panel fam-research">
-          <DocAnatomy parts={text.parts} />
-        </div>
-
-        <p className="review-editorial-note">{text.note}</p>
-      </div>
-    </section>
-  );
+/* Same "About" layout as Policy Briefs (see graphics/AboutCards.tsx). */
+export default function ReviewPapersIntroduction({ text, images = [] }: { text: PublicationsText["reviewPapers"]["intro"]; images?: (PageImage | null)[] }) {
+  return <AboutCards id="review-introduction" label={text.label} heading={text.heading} description={text.description} cards={text.parts} note={text.note} family="fam-research" images={images} />;
 }

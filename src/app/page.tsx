@@ -264,7 +264,10 @@ export default async function HomePage() {
               label={t("home.collaborate.label")}
               statements={contentList(content, "home.collaborate.statements")}
               introduction={t("home.collaborate.introduction")}
-              backgroundImage={images["home.collaborate"].src || undefined}
+              /* No background photo here: the saved "home.collaborate" image was a
+                 screenshot of this very section and showed up as ghost shapes
+                 behind the text. To bring a photo back, pass
+                 backgroundImage={images["home.collaborate"].src || undefined}. */
               text={more.collaborate}
               settings={collaborationSettings}
             />

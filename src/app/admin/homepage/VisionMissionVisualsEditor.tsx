@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { MediaItem } from "@/lib/admin/media";
 import { HOME_VM_ICONS, HOME_VM_MOTION_LABELS, HOME_VM_PALETTE_LABELS, type HomeVisionMissionVisuals } from "@/lib/content/home-vision-mission";
 import SaveForm from "../SaveForm";
+import ImagePicker from "../ImagePicker";
 import { resetHomeVisionMissionVisuals, saveHomeVisionMissionVisuals } from "../home-vision-mission-actions";
 
 const ICON_LABELS = { evidence: "Evidence", innovation: "Innovation", research: "Research", growth: "Growth", nepal: "Nepal", globe: "Globe", summit: "Summit" } as const;
@@ -19,13 +20,7 @@ export default function VisionMissionVisualsEditor({ settings, library }: { sett
               {HOME_VM_ICONS.map((icon) => <option key={icon} value={icon}>{ICON_LABELS[icon]}</option>)}
             </select>
           </div>
-          <div className="admin-field">
-            <label htmlFor={`vm-${kind}-image-${i}`}>Item artwork</label>
-            <select id={`vm-${kind}-image-${i}`} name={`${kind}Image${i}`} defaultValue={item.mediaId ?? "icon"}>
-              <option value="icon">Use icon fallback</option>
-              {images.map((media) => <option key={media.id} value={media.id}>{media.altText || media.originalName}</option>)}
-            </select>
-          </div>
+          <ImagePicker id={`vm-${kind}-image-${i}`} name={`${kind}Image${i}`} legend="Item artwork" help="Choose an image from the gallery or upload a new one, or use the icon. Save to keep your choice." noneTile="Icon" noneLabel="Use icon fallback" images={images} chosen={item.mediaId ?? null} />
           {item.image && <Image className="admin-research-art-preview" src={item.image} alt="" width={48} height={48} />}
         </div>
       ))}

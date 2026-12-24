@@ -19,6 +19,10 @@ import { RowActions, StatusPill, Thumb } from "../ListParts";
 import { deletePublication } from "../publication-actions";
 import PublicationLayoutEditor from "./PublicationLayoutEditor";
 import { getPublicationLayout } from "@/lib/db/publication-layout";
+import { getPublicationPageSettings } from "@/lib/db/publication-page-settings";
+import { getPageText } from "@/lib/db/page-text";
+import { PUBLICATIONS_TEXT_PREFIX, publicationsText } from "@/content/pages/publications";
+import PublicationPageSettingsEditor from "./PublicationPageSettingsEditor";
 
 export const metadata = { title: "Publications" };
 
@@ -69,11 +73,45 @@ const PAGE_BANNERS = [
   "publications.hero.perspective-papers",
   "publications.hero.aprf-bulletin",
   "publications.hero.study-reports",
+  "publications.hero.blogs",
 ] as const;
 
 /** Images inside the Policy Briefs page (Page banners card). Empty = the built-in drawing. */
 const POLICY_BRIEFS_IMAGES = [
   "publications.researchArticles.collection",
+  "publications.researchJournals.collection",
+  "publications.researchJournals.card1",
+  "publications.researchJournals.card2",
+  "publications.researchJournals.card3",
+  "publications.researchReports.collection",
+  "publications.aprfBulletin.collection",
+  "publications.blogs.collection",
+  "publications.blogs.card1",
+  "publications.blogs.card2",
+  "publications.blogs.card3",
+  "publications.opinionsAndViews.collection",
+  "publications.opinionsAndViews.card1",
+  "publications.opinionsAndViews.card2",
+  "publications.opinionsAndViews.card3",
+  "publications.perspectivePapers.collection",
+  "publications.perspectivePapers.card1",
+  "publications.perspectivePapers.card2",
+  "publications.perspectivePapers.card3",
+  "publications.reviewPapers.collection",
+  "publications.reviewPapers.card1",
+  "publications.reviewPapers.card2",
+  "publications.reviewPapers.card3",
+  "publications.studyReports.collection",
+  "publications.studyReports.card1",
+  "publications.studyReports.card2",
+  "publications.studyReports.card3",
+  "publications.policyRecommendations.collection",
+  "publications.policyRecommendations.card1",
+  "publications.policyRecommendations.card2",
+  "publications.policyRecommendations.card3",
+  "publications.aprfBulletin.card1",
+  "publications.aprfBulletin.card2",
+  "publications.aprfBulletin.card3",
   "publications.policyBriefs.collection",
   "publications.policyBriefs.card1",
   "publications.policyBriefs.card2",
@@ -92,13 +130,15 @@ async function PublicationList({ searchParams }: { searchParams: SearchParams })
   const admin = await requireAdmin();
   const params = await searchParams;
   const filter = parsePublicationFilter(params);
-  const [counts, typeCounts, rows, bannerLibrary, bannerChoices, layout] = await Promise.all([
+  const [counts, typeCounts, rows, bannerLibrary, bannerChoices, layout, blogsSettings, blogsText] = await Promise.all([
     getPublicationCounts(),
     getPublicationTypeCounts(),
     getAdminPublications(filter),
     getMediaLibrary(),
     getSlotChoices(),
     getPublicationLayout(),
+    getPublicationPageSettings("blogs"),
+    getPageText(`${PUBLICATIONS_TEXT_PREFIX}.blogs`, publicationsText.blogs),
   ]);
   const typeHref = (category: PublicationCategory | null) =>
     `/admin/publications?status=${filter.status.toLowerCase()}${category ? `&category=${category}` : ""}`;
@@ -262,7 +302,11 @@ async function PublicationList({ searchParams }: { searchParams: SearchParams })
             <h3>Images inside the pages</h3>
             <p className="admin-card-sub admin-collection-sub">
               Photos inside the <Link href="/publications/policy-briefs" className="admin-link">Policy Briefs</Link> and{" "}
-              <Link href="/publications/research-articles" className="admin-link">Research Articles</Link> pages. Without a photo, the
+              <Link href="/publications/research-articles" className="admin-link">Research Articles</Link> and{" "}
+              <Link href="/publications/research-journals" className="admin-link">Research Journals</Link> and{" "}
+              <Link href="/publications/research-reports" className="admin-link">Research Reports</Link> and{" "}
+              <Link href="/publications/aprf-bulletin" className="admin-link">APRF Bulletin</Link> and{" "}
+              <Link href="/publications/policy-recommendations" className="admin-link">Policy Recommendations</Link>, Opinions and Views, Perspective Papers, Review Papers, Study Reports and Blogs, and Blogs pages. Without a photo, the
               page keeps its built-in drawing. The other pages&apos; introductions are annotated diagrams, so they keep their drawings.
             </p>
           </div>
@@ -271,6 +315,10 @@ async function PublicationList({ searchParams }: { searchParams: SearchParams })
           <ImageSlotPicker key={slot} slot={slot} chosenId={bannerChoices[slot]} library={bannerLibrary} />
         ))}
       </section>
+
+      <div className="admin-panel-card">
+        <PublicationPageSettingsEditor page="blogs" title="Blogs" settings={blogsSettings} defaultCards={blogsText.intro.parts} library={bannerLibrary} />
+      </div>
 
       <PageTextCard group="publications" title="Publications page text" />
       <PublicationLayoutEditor initial={layout} />

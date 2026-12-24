@@ -1,29 +1,8 @@
-
-import DocAnatomy from "@/components/publications/graphics/DocAnatomy";
-import { withGreen } from "@/lib/content/accent";
+import AboutCards from "@/components/publications/graphics/AboutCards";
+import type { PageImage } from "@/components/publications/graphics/PageImage";
 import type { PublicationsText } from "@/content/pages/publications";
 
-export default function PerspectivePapersIntroduction({ text }: { text: PublicationsText["perspectivePapers"]["intro"] }) {
-  return (
-    <section
-      className="section perspective-intro"
-      id="perspective-introduction"
-    >
-      <div className="container">
-        <div className="perspective-intro-heading">
-          <span className="section-label">{text.label}</span>
-
-          <h2 className="section-heading">{withGreen(text.heading)}</h2>
-
-          <p className="section-description">{text.description}</p>
-        </div>
-
-        <div className="ra-panel fam-perspectives">
-          <DocAnatomy parts={text.parts} />
-        </div>
-
-        <p className="perspective-intro-note">{text.note}</p>
-      </div>
-    </section>
-  );
+/* Same "About" layout as Policy Briefs (see graphics/AboutCards.tsx). */
+export default function PerspectivePapersIntroduction({ text, images = [] }: { text: PublicationsText["perspectivePapers"]["intro"]; images?: (PageImage | null)[] }) {
+  return <AboutCards id="perspective-introduction" label={text.label} heading={text.heading} description={text.description} cards={text.parts} note={text.note} family="fam-perspectives" images={images} />;
 }
