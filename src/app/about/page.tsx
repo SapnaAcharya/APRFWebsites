@@ -1,5 +1,6 @@
 import AboutHeroStory from "@/components/about-story/AboutHeroStory";
 import AboutIntro from "@/components/about-story/AboutIntro";
+import AboutMessage from "@/components/about-story/AboutMessage";
 import MissionRoad from "@/components/about-story/MissionRoad";
 import PillarsTemple from "@/components/about-story/PillarsTemple";
 import ValuesCompass from "@/components/about-story/ValuesCompass";
@@ -22,6 +23,7 @@ import { getAboutPillarsVisuals } from "@/lib/db/about-pillars-visuals";
 import { getAboutObjectivesVisuals } from "@/lib/db/about-objectives-visuals";
 import { getAboutValuesVisuals } from "@/lib/db/about-values-visuals";
 import { getAboutStoryVisuals } from "@/lib/db/about-story-visuals";
+import { getAboutMessageSettings } from "@/lib/db/about-message-settings";
 
 export function generateMetadata() {
   return pageMetadata("/about");
@@ -43,7 +45,7 @@ export function generateMetadata() {
  * captions are page text "page.about.*" (Admin → Page wording → About).
  */
 export default async function AboutPage() {
-  const [pillars, values, objectives, text, labels, images, introVisuals, challengeVisuals, pillarsVisuals, objectivesVisuals, valuesVisuals, storyVisuals] = await Promise.all([
+  const [pillars, values, objectives, text, labels, images, introVisuals, challengeVisuals, pillarsVisuals, objectivesVisuals, valuesVisuals, storyVisuals, messageSettings] = await Promise.all([
     getAboutPillars(),
     getInstitutionalValues(),
     getObjectives(),
@@ -56,6 +58,7 @@ export default async function AboutPage() {
     getAboutObjectivesVisuals(),
     getAboutValuesVisuals(),
     getAboutStoryVisuals(),
+    getAboutMessageSettings(),
   ]);
   const t = textGetter(text);
   const photo = (slot: keyof typeof images) => images[slot].src || undefined;
@@ -68,6 +71,7 @@ export default async function AboutPage() {
       <SectionPhoto src={photo("about.intro")}>
         <AboutIntro text={text} labels={labels.intro} challengesImage={photo("about.challenges")} visuals={introVisuals} challengeVisuals={challengeVisuals} />
       </SectionPhoto>
+      <AboutMessage labels={labels.message} settings={messageSettings} />
       <StoryTextProvider text={labels.story}>
       <div className="about-story">
         <StoryProgress />

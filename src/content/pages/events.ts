@@ -11,7 +11,7 @@ export const eventsText = {
     label: "WHAT'S AHEAD",
     heading: "Be Part of the\n*Conversation Ahead.*",
     description:
-      "Discover upcoming events, opportunities for participation, and activities bringing people together around policy and development.",
+      "APRF convenes policymakers, scholars, industry leaders, civil society, and international organizations through interactive forums to bridge research and real-world policymaking. Together, we deliberate, exchange experiences, identify best practices, and shape actionable recommendations on the most pressing issues of the day. Follow our upcoming and past policy dialogues, seminars, workshops, conferences, and roundtables designed to spark informed debate and collaborative decision-making.",
     primaryAction: "View Upcoming Events",
     secondaryAction: "Learn More",
     breadcrumbHome: "Home",
@@ -45,7 +45,7 @@ export const eventsText = {
     label: "EVENT ARCHIVE",
     heading: "Looking Back.\n*Connecting Experiences.*",
     description:
-      "Explore the archive of completed events and revisit documented activities, discussions, and shared experiences.",
+      "APRF convenes policymakers, scholars, industry leaders, civil society, and international organizations through interactive forums to bridge research and real-world policymaking. Together, we deliberate, exchange experiences, identify best practices, and shape actionable recommendations on the most pressing issues of the day. Follow our upcoming and past policy dialogues, seminars, workshops, conferences, and roundtables designed to spark informed debate and collaborative decision-making.",
     primaryAction: "Explore Event Archive",
     secondaryAction: "Discover More",
     breadcrumbHome: "Home",

@@ -6,6 +6,7 @@ import { HOME_HERO_FLOW_KEY, HOME_HERO_FLOW_STAGES, type HomeHeroFlowStageId } f
 import { HOME_RESEARCH_DOMAIN_SLUGS, HOME_RESEARCH_VISUALS_KEY } from "@/lib/content/home-research-visuals";
 import { HOME_COLLABORATION_VISUALS_KEY } from "@/lib/content/home-collaboration";
 import { PUBLICATION_PAGE_SETTINGS_PREFIX } from "@/lib/content/publication-page-settings";
+import { ABOUT_MESSAGE_SETTINGS_KEY } from "@/lib/content/about-message-settings";
 import { ABOUT_INTRO_VISUALS_KEY } from "@/lib/content/about-intro-visuals";
 import { ABOUT_OBJECTIVES_VISUALS_KEY } from "@/lib/content/about-objectives-visuals";
 import { ABOUT_VALUES_VISUALS_KEY } from "@/lib/content/about-values-visuals";
@@ -160,6 +161,16 @@ export async function getMediaUsage(): Promise<Map<number, string[]>> {
           const id = Number(card.mediaId);
           if (Number.isInteger(id) && id > 0) add(id, `${row.key.slice(PUBLICATION_PAGE_SETTINGS_PREFIX.length)} page About card ${index + 1}`);
         });
+      }
+    } catch { /* Ignore invalid saved settings. */ }
+  }
+  const aboutMessageRow = await prisma.siteContent.findUnique({ where: { key: ABOUT_MESSAGE_SETTINGS_KEY }, select: { content: true } });
+  if (aboutMessageRow) {
+    try {
+      const settings: unknown = JSON.parse(aboutMessageRow.content);
+      if (typeof settings === "object" && settings !== null && "portraitMediaId" in settings) {
+        const id = Number(settings.portraitMediaId);
+        if (Number.isInteger(id) && id > 0) add(id, "About page: Executive Director's portrait");
       }
     } catch { /* Ignore invalid saved settings. */ }
   }

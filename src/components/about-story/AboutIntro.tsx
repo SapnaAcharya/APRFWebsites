@@ -66,6 +66,7 @@ export default function AboutIntro({
         <div className="ui-heading is-center">
           <span className="ui-label">{t("about.intro.label")}</span>
           <h2 id="ai-title">{withEm(t("about.intro.heading"))}</h2>
+          {labels.description.trim() && <p className="ai-description">{labels.description}</p>}
           <ul className="ai-badges" aria-label="What kind of organisation APRF is">
             {contentList(text, "about.intro.badges").map((b) => <li key={b}>{b}</li>)}
           </ul>

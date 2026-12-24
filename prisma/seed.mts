@@ -273,7 +273,8 @@ const homeContent: { key: string; title: string; content: string }[] = [
   {
     key: "home.collaborate.introduction",
     title: "Collaborate: introduction",
-    content: "Join the conversation and contribute to research and ideas shaping sustainable development.",
+    content:
+      "APRF welcomes collaborations with researchers, institutions, fellows, and interns who share our commitment to evidence-based policymaking. Pursue opportunities for research partnerships, visiting fellowships, internships, and careers contributing to sustainable development in Nepal and beyond.",
   },
 ];
 

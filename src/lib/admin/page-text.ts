@@ -51,6 +51,7 @@ export const PAGE_TEXT_GROUPS = {
     sections: {
       hero: "Top of the page: buttons, building sentence, scroll cues",
       intro: "Who we are: bridge picture and the three columns under it",
+      message: "Executive Director's message",
       mission: "Mission and vision road",
       values: "Values compass",
       objectives: "Objectives map",

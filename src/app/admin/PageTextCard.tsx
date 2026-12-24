@@ -11,14 +11,17 @@ export default async function PageTextCard({
   id = "page-text",
   title,
   lead,
+  only,
 }: {
   group: PageTextGroupId;
   id?: string;
   title?: string;
   lead?: React.ReactNode;
+  /** show only these sections (ids such as "about-message"); default: all */
+  only?: string[];
 }) {
   const def = PAGE_TEXT_GROUPS[group];
-  const sections = await getPageTextSections(group);
+  const sections = (await getPageTextSections(group)).filter((s) => !only || only.includes(s.id));
   return (
     <section className="admin-panel-card admin-page-text" id={id} aria-labelledby={`${id}-title`}>
       <div className="admin-card-head">

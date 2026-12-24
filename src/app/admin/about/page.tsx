@@ -25,6 +25,8 @@ import ValuesVisualsEditor from "./ValuesVisualsEditor";
 import { getAboutValuesVisuals } from "@/lib/db/about-values-visuals";
 import StoryVisualsEditor from "./StoryVisualsEditor";
 import { getAboutStoryVisuals } from "@/lib/db/about-story-visuals";
+import AboutMessageEditor from "./AboutMessageEditor";
+import { getAboutMessageSettings } from "@/lib/db/about-message-settings";
 
 export const metadata = { title: "About Us" };
 
@@ -39,7 +41,8 @@ type Part =
   | { id: string; group: "Lists" | "Page wording"; title: string; page: string; kind: "list"; collection: "pillars" | "values" | "objectives" }
   | { id: string; group: "Lists" | "Page wording"; title: string; page: string; kind: "text"; sections: string[]; lead: string }
   | { id: string; group: "Lists" | "Page wording"; title: string; page: string; kind: "labels" }
-  | { id: string; group: "Lists" | "Page wording"; title: string; page: string; kind: "images" };
+  | { id: string; group: "Lists" | "Page wording"; title: string; page: string; kind: "images" }
+  | { id: string; group: "Lists" | "Page wording"; title: string; page: string; kind: "message" };
 
 /** The About page's section photos, in page order (Admin picker per slot). */
 const ABOUT_PHOTO_SLOTS: ImageSlotId[] = [
@@ -74,6 +77,7 @@ const PARTS: Part[] = [
     lead: "The main About page, top to bottom: banner, who we are, mission and vision, pillars, values, objectives, people and closing.",
     sections: ["text-hero", "text-intro", "text-mission-road", "text-pillars", "text-values", "text-objectives", "text-people", "text-finale"],
   },
+  { id: "message", group: "Page wording", title: "Executive Director's message", page: "/about", kind: "message" },
   { id: "text-vision", group: "Page wording", title: "Vision page", page: "/about/vision", kind: "text", lead: "The wording of /about/vision.", sections: ["text-vision-page"] },
   { id: "text-mission", group: "Page wording", title: "Mission page", page: "/about/mission", kind: "text", lead: "The wording of /about/mission.", sections: ["text-mission-page"] },
   { id: "text-pillars-page", group: "Page wording", title: "Core pillars page", page: "/about/core-pillars", kind: "text", lead: "The wording of /about/core-pillars.", sections: ["text-pillars-page"] },
@@ -123,7 +127,7 @@ export default function AdminAboutPage({ searchParams }: { searchParams: SearchP
 async function AboutEditor({ searchParams }: { searchParams: SearchParams }) {
   const admin = await requireAdmin();
   const params = await searchParams;
-  const [library, choices, sections, pillars, values, objectives, storedIntroVisuals, aboutLabels, challengeVisuals, pillarsVisuals, objectivesVisuals, valuesVisuals, storyVisuals] = await Promise.all([
+  const [library, choices, sections, pillars, values, objectives, storedIntroVisuals, aboutLabels, challengeVisuals, pillarsVisuals, objectivesVisuals, valuesVisuals, storyVisuals, messageSettings] = await Promise.all([
     getMediaLibrary(),
     getSlotChoices(),
     getTextSections("about"),
@@ -137,6 +141,7 @@ async function AboutEditor({ searchParams }: { searchParams: SearchParams }) {
     getAboutObjectivesVisuals(),
     getAboutValuesVisuals(),
     getAboutStoryVisuals(),
+    getAboutMessageSettings(),
   ]);
   const introVisuals = storedIntroVisuals.configured ? storedIntroVisuals : {
     ...storedIntroVisuals,
@@ -255,6 +260,19 @@ async function AboutEditor({ searchParams }: { searchParams: SearchParams }) {
                 ))}
               </div>
             </section>
+          )}
+
+          {current.kind === "message" && (
+            <>
+              <AboutMessageEditor settings={messageSettings} library={library} />
+              <PageTextCard
+                group="about"
+                id="message-text"
+                title="Executive Director's message: wording"
+                lead="The heading, the large quote, the paragraphs and the signature."
+                only={["about-message"]}
+              />
+            </>
           )}
 
           {current.kind === "labels" && <PageTextCard group="about" id="graphic-text" title="Buttons, labels and captions" />}

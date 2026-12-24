@@ -13,7 +13,7 @@ export const contactText = {
     label: "CONNECT WITH APRF",
     heading: "Let’s Connect.\n*Let’s Create Impact.*",
     description:
-      "Whether you are interested in research collaboration, policy dialogue, institutional partnerships, or learning more about our work, we welcome the opportunity to connect.",
+      "Connect with the APRF team in Kathmandu for research inquiries, consulting partnerships, media requests, or event collaborations. Reach out to discuss how we can work together to turn empirical evidence into impactful public policy.",
     primaryAction: "Send an Inquiry",
     secondaryAction: "Explore Contact Details",
     keywords: ["Research", "Dialogue", "Collaboration"],

@@ -175,6 +175,8 @@
 .publications-intro {
   padding: 105px 0;
   background: #ffffff;
+  /* the section slides in from the side; keep that from widening the page on phones */
+  overflow-x: clip;
 }
 
 .publications-intro-grid {

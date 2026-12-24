@@ -48,9 +48,9 @@ export const DEFAULT_HOME_HERO_FLOW: HomeHeroFlowSettings = {
   showTravelingDot: true,
   location: { visible: true, showMap: true, showPin: true, motion: "pulse", palette: "green" },
   stages: [
-    { id: "evidence", title: "Research", caption: "Data & field evidence", mediaId: null, image: null, order: 0 },
-    { id: "policy", title: "Policy", caption: "Dialogue & recommendations", mediaId: null, image: null, order: 1 },
-    { id: "impact", title: "Impact", caption: "A sustainable Nepal", mediaId: null, image: null, order: 2 },
+    { id: "evidence", title: "Research", caption: "Uncovering Ground Realities", mediaId: null, image: null, order: 0 },
+    { id: "policy", title: "Policy", caption: "Shaping Actionable Solutions", mediaId: null, image: null, order: 1 },
+    { id: "impact", title: "Impact", caption: "Creating Measurable Change", mediaId: null, image: null, order: 2 },
   ],
 };
 
