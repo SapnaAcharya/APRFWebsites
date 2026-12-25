@@ -16,7 +16,7 @@ export const projectsLandingText = {
     label: "RESEARCH. COLLABORATION. DEVELOPMENT.",
     heading: "Turning Research *Into Real-World Impact.*",
     description:
-      "Explore the projects and initiatives of Apex Policy Research Foundation, bringing research, policy perspectives and development priorities into focus.",
+      "APRF collaborates with governments, development agencies, academic institutions, and the private sector to transform empirical research into measurable policy impact. Review our ongoing and completed projects, field and feasibility studies, policy evaluations, and capacity building addressing critical economic, social, and environmental challenges in Nepal and beyond.",
     primaryAction: "Explore Our Projects",
     secondaryAction: "Connect With APRF",
     caption: "PROJECTS & INITIATIVES",

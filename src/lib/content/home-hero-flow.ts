@@ -13,6 +13,7 @@ export type HomeHeroFlowStage = {
   id: HomeHeroFlowStageId;
   title: string;
   caption: string;
+  supportingText: string;
   mediaId: number | null;
   image: string | null;
   order: number;
@@ -40,7 +41,7 @@ export type HomeHeroLocationSettings = {
 
 export const DEFAULT_HOME_HERO_FLOW: HomeHeroFlowSettings = {
   title: "From evidence to impact",
-  description: "How APRF works: research informs policy, which leads to impact for a sustainable Nepal.",
+  description: "Research: Uncovering Ground Realities, Policy: Shaping Actionable Solutions and Impact: Creating Measurable Change.",
   motion: "draw",
   palette: "green",
   showIcons: true,
@@ -48,9 +49,9 @@ export const DEFAULT_HOME_HERO_FLOW: HomeHeroFlowSettings = {
   showTravelingDot: true,
   location: { visible: true, showMap: true, showPin: true, motion: "pulse", palette: "green" },
   stages: [
-    { id: "evidence", title: "Research", caption: "Data & field evidence", mediaId: null, image: null, order: 0 },
-    { id: "policy", title: "Policy", caption: "Dialogue & recommendations", mediaId: null, image: null, order: 1 },
-    { id: "impact", title: "Impact", caption: "A sustainable Nepal", mediaId: null, image: null, order: 2 },
+    { id: "evidence", title: "Research", caption: "Uncovering Ground Realities", supportingText: "", mediaId: null, image: null, order: 0 },
+    { id: "policy", title: "Policy", caption: "Shaping Actionable Solutions", supportingText: "", mediaId: null, image: null, order: 1 },
+    { id: "impact", title: "Impact", caption: "Creating Measurable Change", supportingText: "", mediaId: null, image: null, order: 2 },
   ],
 };
 

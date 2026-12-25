@@ -25,6 +25,7 @@ export const DEFAULT_MENUS: Record<MenuId, MenuLink[]> = {
       href: "/about",
       children: [
         { label: "Introduction", href: "/about#introduction" },
+        { label: "Executive Director's Message", href: "/about#message" },
         { label: "Vision", href: "/about#vision" },
         { label: "Mission", href: "/about#mission" },
         { label: "Core Pillars", href: "/about#core-pillars" },

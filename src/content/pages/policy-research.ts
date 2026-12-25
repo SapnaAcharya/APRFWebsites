@@ -23,7 +23,7 @@ export const policyResearchText = {
       label: "POLICY RESEARCH",
       heading: "Policy Research *Domains*",
       description:
-        "APRF's policy research is organised across three domains: Economic, Social and Environmental Policy Research. Each domain brings together focused research areas.",
+        "APRF transforms empirical analysis into real-world solutions for sustainable development. Working across the interconnected economic, social, and environmental dimensions, we equip policymakers and institutions in Nepal and globally with actionable evidence to design resilient, forward-looking public policies. Discover our core thematic areas where we generate data-driven insights to foster inclusive growth, social equity, and climate resilience in Nepal and beyond.",
     },
     glance: {
       label: "POLICY RESEARCH AT A GLANCE",

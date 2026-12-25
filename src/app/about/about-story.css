@@ -1791,3 +1791,78 @@ a.pg-node:hover .pg-cta svg { transform: translate(2px, -2px); }
   pointer-events: none;
 }
 .ab-photo:has(.is-dark)::after { mix-blend-mode: screen; opacity: .2; }
+
+
+/* Executive Director's message (AboutMessage.tsx): portrait card + letter */
+.am-grid { display: grid; gap: var(--ui-space-7); align-items: start; }
+.am-grid.is-left { grid-template-columns: minmax(240px, 320px) minmax(0, 1fr); }
+.am-grid.is-right { grid-template-columns: minmax(0, 1fr) minmax(240px, 320px); }
+.am-grid.is-right .am-card { order: 2; }
+.am-grid.is-solo { grid-template-columns: minmax(0, 760px); justify-content: center; }
+.am-card { position: sticky; top: 110px; display: grid; gap: var(--ui-space-4); }
+.am-portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 1px solid var(--ui-border);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--ui-mint) 22%, #fff), color-mix(in srgb, var(--ui-brand-ink) 14%, #fff));
+  box-shadow: 0 18px 40px rgba(11, 41, 30, .10);
+}
+.am-portrait img { object-fit: cover; }
+.am-silhouette { position: absolute; inset: 0; width: 100%; height: 100%; fill: color-mix(in srgb, var(--ui-brand-ink) 38%, #fff); }
+.am-letter { min-width: 0; max-width: 760px; }
+.am-letter .ui-heading { margin-bottom: var(--ui-space-5); }
+.am-quote {
+  margin: 0 0 var(--ui-space-6);
+  padding: 0 0 0 var(--ui-space-5);
+  border-left: 3px solid var(--ui-mint);
+}
+.am-quote p {
+  margin: 0;
+  font-family: var(--ui-font-serif);
+  font-size: clamp(20px, 2.4vw, 26px);
+  line-height: 1.4;
+  color: var(--ui-brand-ink);
+}
+.am-body p {
+  margin: 0 0 var(--ui-space-4);
+  color: var(--ui-text);
+  font-size: var(--ui-text-base);
+  line-height: 1.85;
+  overflow-wrap: break-word;
+}
+.am-body p:first-child { font-family: var(--ui-font-serif); font-size: var(--ui-text-lg); color: var(--ui-dark); }
+.am-sign { display: grid; gap: 2px; margin: 0; }
+.am-letter > .am-sign { margin-top: var(--ui-space-6); padding-top: var(--ui-space-4); border-top: 1px solid var(--ui-border); }
+.am-name { font-family: var(--ui-font-serif); font-size: var(--ui-text-lg); letter-spacing: .04em; color: var(--ui-dark); }
+.am-role { color: var(--ui-brand-ink); font-weight: 600; }
+.am-org { color: var(--ui-text-muted); }
+
+/* soft reveal (off for "still" and for reduced motion) */
+.am[data-am-motion="reveal"] .am-card,
+.am[data-am-motion="reveal"] .am-letter { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ui-ease), transform .7s var(--ui-ease); }
+.am[data-am-motion="reveal"] .am-letter { transition-delay: .12s; }
+.am[data-am-motion="reveal"] .is-playing .am-card,
+.am[data-am-motion="reveal"] .is-playing .am-letter { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .am[data-am-motion="reveal"] .am-card,
+  .am[data-am-motion="reveal"] .am-letter { opacity: 1; transform: none; transition: none; }
+}
+@media (scripting: none) {
+  .am[data-am-motion="reveal"] .am-card,
+  .am[data-am-motion="reveal"] .am-letter { opacity: 1; transform: none; }
+}
+
+@media (max-width: 900px) {
+  .am-grid.is-left, .am-grid.is-right { grid-template-columns: minmax(0, 1fr); }
+  .am-grid.is-right .am-card { order: 0; }
+  .am-card { position: static; max-width: 340px; }
+}
+@media (max-width: 640px) {
+  .am-card { max-width: 260px; }
+  .am-body p { line-height: 1.75; }
+}
+
+/* the official About Us description under the intro heading (AboutIntro.tsx) */
+.ai .ui-heading.is-center .ai-description { max-width: 760px; text-align: center; }

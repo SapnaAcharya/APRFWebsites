@@ -35,6 +35,7 @@ export default function HeroFlowEditor({ settings, library }: { settings: HomeHe
                 <div className="admin-field-grid">
                   <Field id={`hero-flow-${id}-title`} name={`title_${id}`} label="Stage label" kind="text" value={stage.title} required help="Up to 40 characters." />
                   <Field id={`hero-flow-${id}-caption`} name={`caption_${id}`} label="Caption" kind="text" value={stage.caption} help="Up to 90 characters." />
+                  <Field id={`hero-flow-${id}-supporting`} name={`supporting_${id}`} label="Supporting line" kind="text" value={stage.supportingText} help="Shown below the caption. Up to 90 characters." />
                 </div>
                 <div className="admin-field-grid">
                   <ImagePicker id={`hero-flow-${id}-image`} name={`image_${id}`} legend="Stage artwork" help="Choose an image from the gallery or upload a new one, or keep the built-in icon. Save the hero settings to keep your choice." noneTile="Icon" noneLabel="Use the built-in icon" images={images} chosen={stage.mediaId ?? null} />

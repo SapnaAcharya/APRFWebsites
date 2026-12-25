@@ -34,10 +34,14 @@ export async function saveHomeHeroFlow(_prev: SaveState, formData: FormData): Pr
     const fallback = DEFAULT_HOME_HERO_FLOW.stages.find((stage) => stage.id === id)!;
     const stageTitle = value(formData, `title_${id}`);
     const caption = value(formData, `caption_${id}`);
+    const supportingText = formData.has(`supporting_${id}`)
+      ? value(formData, `supporting_${id}`)
+      : fallback.supportingText;
     const order = Number(value(formData, `order_${id}`));
     const imageText = value(formData, `image_${id}`);
     if (!stageTitle || stageTitle.length > 40) return { error: `${fallback.title}: enter a title of 1 to 40 characters.` };
     if (caption.length > 90) return { error: `${stageTitle}: keep the caption to 90 characters or fewer.` };
+    if (supportingText.length > 90) return { error: `${stageTitle}: keep the supporting line to 90 characters or fewer.` };
     if (!Number.isInteger(order) || order < 0 || order >= HOME_HERO_FLOW_STAGES.length) return { error: "Give each stage a different position from 1 to 3." };
 
     let mediaId: number | null = null;
@@ -47,7 +51,7 @@ export async function saveHomeHeroFlow(_prev: SaveState, formData: FormData): Pr
       const media = await prisma.media.findUnique({ where: { id: mediaId }, select: { mimeType: true } });
       if (!media || !media.mimeType.startsWith("image/")) return { error: `The image for ${stageTitle} is no longer available. Reload the page and choose another.` };
     }
-    stages.push({ id, title: stageTitle, caption, mediaId, image: null, order });
+    stages.push({ id, title: stageTitle, caption, supportingText, mediaId, image: null, order });
   }
 
   if (new Set(stages.map((stage) => stage.order)).size !== HOME_HERO_FLOW_STAGES.length) return { error: "Each stage must have a different position from 1 to 3." };

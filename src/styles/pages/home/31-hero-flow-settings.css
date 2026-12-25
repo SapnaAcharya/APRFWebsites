@@ -105,7 +105,8 @@
 #collaborate[data-collab-palette="blue"], .cp[data-cp-palette="blue"] { --cp-accent: #347aa8; --cp-accent-light: #86c8f2; --cp-accent-wash: rgba(52, 122, 168, .16); }
 #collaborate[data-collab-palette="gold"], .cp[data-cp-palette="gold"] { --cp-accent: #9a7424; --cp-accent-light: #e8c77e; --cp-accent-wash: rgba(154, 116, 36, .18); }
 #collaborate[data-collab-palette] .cn-statement em, #collaborate[data-collab-palette] .cp-ask { color: var(--cp-accent-light); }
-#collaborate[data-collab-palette] .cn-intro { color: color-mix(in srgb, #fff 82%, var(--cp-accent-light)); }
+/* the section is light, so the introduction uses the readable grey of the other light sections (it was a near-white mint) */
+#collaborate[data-collab-palette] .cn-intro { color: #4b5a52; }
 .cp[data-cp-palette] .cp-tab-icon { color: var(--cp-accent-light); background: var(--cp-accent-wash); }
 .cp[data-cp-palette] .cp-tab.is-active { background: var(--cp-accent-wash); border-color: var(--cp-accent-light); }
 .cp[data-cp-palette] .cp-tab-icon img { width: 24px; height: 24px; object-fit: contain; }

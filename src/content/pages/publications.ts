@@ -24,7 +24,7 @@ export const publicationsText = {
       label: "RESEARCH AND KNOWLEDGE",
       heading: "Ideas, Evidence. *Knowledge for Progress.*",
       description:
-        "Explore the research publications and knowledge resources of Apex Policy Research Foundation, covering policy issues, development priorities, and emerging perspectives.",
+        "APRF produces evidence-based analysis across economic, social, and environmental domains to tackle pressing policy challenges in Nepal and beyond. Browse our collection of policy briefs, research papers, reports, articles, blogs, among others, designed for policymakers, researchers, business leaders, development partners, and the general public.",
       primaryAction: "Explore Publications",
       secondaryAction: "Contact APRF",
       side: ["RESEARCH", "INSIGHTS", "KNOWLEDGE"],
