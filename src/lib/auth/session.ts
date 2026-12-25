@@ -76,6 +76,15 @@ export async function createSession(
  */
 export const getCurrentAdmin = cache(async (): Promise<CurrentAdmin | null> => {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  return adminForToken(token);
+});
+
+/**
+ * The admin that owns a session cookie value, or null. Also used by the proxy
+ * (src/proxy.ts), which cannot call cookies(), so a request with a forged or
+ * expired cookie is refused with a real redirect before any page renders.
+ */
+export async function adminForToken(token: string | undefined): Promise<CurrentAdmin | null> {
   if (!token) return null;
 
   const session = await prisma.session.findUnique({
@@ -98,7 +107,7 @@ export const getCurrentAdmin = cache(async (): Promise<CurrentAdmin | null> => {
 
   const { id, name, email, role } = session.admin;
   return { id, name, email, role };
-});
+}
 
 /** The logged-in admin; anyone else is sent to the login page. */
 export async function requireAdmin(): Promise<CurrentAdmin> {
