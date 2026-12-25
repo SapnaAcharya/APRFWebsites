@@ -37,7 +37,7 @@ export default function HeroFlow({ settings }: { settings: HomeHeroFlowSettings 
   };
 
   return (
-    <figure className="hero-flow" id="hero-flow" aria-label={`${settings.description} ${settings.stages.map((stage) => `${stage.title}: ${stage.caption}`).join("; ")}`} data-hf-palette={settings.palette}>
+    <figure className="hero-flow" id="hero-flow" aria-label={`${settings.description} ${settings.stages.map((stage) => `${stage.title}: ${stage.caption}${stage.supportingText ? `; ${stage.supportingText}` : ""}`).join("; ")}`} data-hf-palette={settings.palette}>
       <figcaption className="hf-label">{settings.title}</figcaption>
       <div className="hf-row">
         {settings.stages.map((stage, index) => {
@@ -54,7 +54,8 @@ export default function HeroFlow({ settings }: { settings: HomeHeroFlowSettings 
                   {stage.image ? <Image src={stage.image} alt="" width={56} height={56} sizes="56px" /> : <svg viewBox="0 0 64 64" aria-hidden="true">{icons[stage.id](at)}</svg>}
                 </div>}
                 <strong>{stage.title}</strong>
-                <span>{stage.caption}</span>
+                <span className="hf-caption">{stage.caption}</span>
+                {stage.supportingText && <small className="hf-supporting">{stage.supportingText}</small>}
               </motion.div>
               {settings.showConnectors && index < settings.stages.length - 1 && (
                 <div className="hf-link" aria-hidden="true">

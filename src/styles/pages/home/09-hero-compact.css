@@ -78,7 +78,7 @@
   font-size: 18px;
 }
 
-.hf-stage span {
+.hf-stage .hf-caption {
   font-size: 11.5px;
 }
 
@@ -102,7 +102,8 @@
   .hf-icon svg { width: 30px; height: 30px; }
   .hf-link { top: 26px; left: calc(50% + 32px); width: calc(100% - 64px); }
   .hf-stage strong { font-size: 16px; }
-  .hf-stage span { font-size: 11px; }
+  .hf-stage .hf-caption { font-size: 11px; }
+  .hf-stage .hf-supporting { font-size: 9px; }
 }
 
 /* Larger "From evidence to impact" box on desktop: bigger icons, titles
@@ -115,7 +116,8 @@
   .hf-link { top: 42px; left: calc(50% + 50px); width: calc(100% - 100px); }
   .hf-stage { gap: 6px; }
   .hf-stage strong { font-size: 22px; }
-  .hf-stage span { max-width: 140px; font-size: 13px; line-height: 1.5; }
+  .hf-stage .hf-caption { max-width: 140px; font-size: 13px; line-height: 1.5; }
+  .hf-stage .hf-supporting { max-width: 140px; font-size: 10px; }
 }
 /* Mid-size laptops: the box is narrower, so smaller circles keep the arrows visible */
 @media (min-width: 1000px) and (max-width: 1199px) {

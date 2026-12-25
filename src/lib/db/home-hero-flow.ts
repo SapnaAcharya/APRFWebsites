@@ -61,6 +61,7 @@ export async function getHomeHeroFlow(): Promise<HomeHeroFlowSettings> {
       ...fallback,
       title: typeof stage?.title === "string" && stage.title.trim() ? stage.title : fallback.title,
       caption: typeof stage?.caption === "string" ? stage.caption : fallback.caption,
+      supportingText: typeof stage?.supportingText === "string" ? stage.supportingText : fallback.supportingText,
       mediaId: mediaById.has(mediaId) ? mediaId : null,
       image: mediaById.get(mediaId) ?? null,
       order: Number.isInteger(order) && order >= 0 && order < ids.length ? order : fallback.order,

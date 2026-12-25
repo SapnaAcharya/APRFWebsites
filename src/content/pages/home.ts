@@ -30,7 +30,7 @@ export const homeText = {
     // Legacy editable wording is retained so existing saved edits seed the
     // new illustration settings when they are first opened or saved.
     flowTitle: "From evidence to impact",
-    flowDescription: "How APRF works: research informs policy, which leads to impact for a sustainable Nepal.",
+    flowDescription: "Research: Uncovering Ground Realities, Policy: Shaping Actionable Solutions and Impact: Creating Measurable Change.",
     flow: [
       { title: "Research", caption: "Uncovering Ground Realities" },
       { title: "Policy", caption: "Shaping Actionable Solutions" },
