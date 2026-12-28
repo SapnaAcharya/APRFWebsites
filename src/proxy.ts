@@ -1,23 +1,26 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { adminForToken, SESSION_COOKIE } from "@/lib/auth/session";
 
 /*
- * Quick first check for the admin area: without a session cookie, any
- * /admin page goes to the sign-in page. This only looks for the cookie; the
- * real check (is the session valid, is the account active) happens in every
- * admin page and server action through requireAdmin().
- * The cookie name matches SESSION_COOKIE in src/lib/auth/session.ts.
+ * First gate for the admin area. A request to any /admin page without a
+ * valid, unexpired session of an active admin is redirected to the sign-in
+ * page here, before any page renders (so a visitor never sees an admin
+ * screen or loading shell first). Every admin page and server action still
+ * calls requireAdmin() itself as the second check.
  */
-const SESSION_COOKIE = "aprf_admin_session";
-
-export function proxy(request: NextRequest) {
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const isLoginPage = pathname === "/admin/login";
-  const hasSession = request.cookies.has(SESSION_COOKIE);
 
-  const response =
-    !isLoginPage && !hasSession
-      ? NextResponse.redirect(new URL("/admin/login", request.url))
-      : NextResponse.next();
+  let response = NextResponse.next();
+  if (!isLoginPage) {
+    const token = request.cookies.get(SESSION_COOKIE)?.value;
+    const admin = await adminForToken(token).catch(() => null);
+    if (!admin) {
+      response = NextResponse.redirect(new URL("/admin/login", request.url));
+      if (token) response.cookies.delete(SESSION_COOKIE); // drop a stale or forged cookie
+    }
+  }
 
   // Keep admin pages out of search results and shared caches.
   response.headers.set("X-Robots-Tag", "noindex, nofollow");
