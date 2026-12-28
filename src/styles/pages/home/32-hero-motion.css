@@ -1,0 +1,94 @@
+/* Hero text movement.
+   Heading: lines slide up (HeroHeading.tsx). Description: words fade in
+   (TextReveal). This file adds the rest, in the order the eye reads it:
+   eyebrow line draws and its letters settle -> the accent word shimmers ->
+   buttons rise in -> location block rises in. Pure CSS, no content changes. */
+
+@keyframes hero-line-draw {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+@keyframes hero-eyebrow-in {
+  from { opacity: 0; letter-spacing: 7px; transform: translateX(-14px); }
+  to   { opacity: 1; letter-spacing: 2px;  transform: translateX(0); }
+}
+
+@keyframes hero-slide-in {
+  from { opacity: 0; transform: translateX(-48px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes hero-shimmer {
+  0%, 35%  { background-position: 120% 0; }
+  75%, 100% { background-position: -20% 0; }
+}
+
+/* Eyebrow: the green dash draws out, the words settle in beside it. */
+.home-page .hero-eyebrow {
+  animation: hero-eyebrow-in 900ms cubic-bezier(.22, 1, .36, 1) 100ms both;
+}
+
+.home-page .hero-eyebrow span {
+  transform-origin: left center;
+  animation: hero-line-draw 800ms cubic-bezier(.22, 1, .36, 1) 100ms both;
+}
+
+/* Accent word (the *starred* word of the heading): a soft light keeps
+   passing over it. The plain green stays as the fallback colour. */
+.home-page .hero-content h1 em {
+  background-image: linear-gradient(100deg, #71d49b 0%, #71d49b 42%, #eafff2 50%, #71d49b 58%, #71d49b 100%);
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: hero-shimmer 5.5s ease-in-out 1.6s infinite;
+}
+
+/* Description, buttons and the location block slide in from the left after the heading. */
+.home-page .hero-description {
+  animation: hero-slide-in 900ms cubic-bezier(.22, 1, .36, 1) 700ms both;
+}
+
+.home-page .hero-actions .primary-button,
+.home-page .hero-actions .outline-button {
+  animation: hero-slide-in 800ms cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.home-page .hero-actions .primary-button { animation-delay: 1.05s; }
+.home-page .hero-actions .outline-button { animation-delay: 1.2s; }
+
+.home-page .hero-bottom {
+  animation: hero-slide-in 900ms cubic-bezier(.22, 1, .36, 1) 1.4s both;
+}
+
+/* Arrows in the buttons lean forward on hover. */
+.home-page .hero-actions a svg {
+  transition: transform 220ms ease;
+}
+
+.home-page .hero-actions a:hover svg {
+  transform: translateX(4px);
+}
+
+.home-page .hero-actions .outline-button:hover svg {
+  transform: translate(3px, -3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-page .hero-eyebrow,
+  .home-page .hero-eyebrow span,
+  .home-page .hero-content h1 em,
+  .home-page .hero-actions .primary-button,
+  .home-page .hero-actions .outline-button,
+  .home-page .hero-description,
+  .home-page .hero-bottom {
+    animation: none;
+  }
+
+  .home-page .hero-content h1 em {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
+}

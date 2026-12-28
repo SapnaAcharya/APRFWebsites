@@ -32,8 +32,8 @@ function Line({
     >
       <motion.span
         className="hh-line-inner"
-        initial={reduce ? false : { y: "110%" }}
-        animate={{ y: "0%" }}
+        initial={reduce ? false : { x: "-110%", opacity: 0 }}
+        animate={{ x: "0%", opacity: 1 }}
         transition={{ duration: 1, delay: 0.15 + index * 0.14, ease: EASE }}
       >
         {children}
