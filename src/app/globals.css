@@ -89,3 +89,15 @@
 /* Keep homepage styles in the root stylesheet so Next.js emits them in a
    predictable order with the shared and legacy global styles above. */
 @import "./home.css";
+
+/* =====================================================================
+   JUSTIFIED BODY TEXT (tablet and desktop only)
+   Paragraphs using Tailwind's text-center, or inside an element that
+   uses it, are left centred.
+   ===================================================================== */
+@media (min-width: 768px) {
+  main p:not(.text-center, .text-center p) {
+    text-align: justify;
+    hyphens: auto;
+  }
+}

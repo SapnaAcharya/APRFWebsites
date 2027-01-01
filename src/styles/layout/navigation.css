@@ -85,7 +85,7 @@
   background: transparent;
   color: #243b30;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700; /* was 600 */
   padding: 15px 0;
   cursor: pointer;
   white-space: nowrap;

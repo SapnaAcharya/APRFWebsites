@@ -17,26 +17,27 @@
 
 .footer-logo {
   color: #45c77b;
-  font-size: 48px;
+  font-size: 56px;
   font-weight: 800;
   font-style: italic;
   letter-spacing: -4px;
 }
 
 .footer-brand h3 {
-  font-size: 16px;
+  font-size: 19px;
   font-weight: 500;
 }
 
 .footer-brand > p {
   color: #8fcca6;
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .footer-description {
+  font-size: 14px;
   line-height: 1.8;
   color: #aab9ae !important;
-  max-width: 240px;
+  max-width: 280px;
   margin-top: 24px;
 }
 
@@ -48,12 +49,12 @@
 
 .footer-column h4 {
   font-family: "DM Sans", sans-serif;
-  font-size: 13px;
+  font-size: 16px;
   margin: 8px 0 10px;
 }
 
 .footer-column > a {
-  font-size: 12px;
+  font-size: 15px;
   color: #b5c4b9;
   transition: .2s;
 }
@@ -67,7 +68,7 @@
   align-items: center;
   gap: 10px;
   color: #b5c4b9;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -94,7 +95,7 @@
 .footer-bottom p,
 .footer-bottom span {
   color: #9bac9f;
-  font-size: 11px;
+  font-size: 13px;
 }
 
 .footer-bottom i {
@@ -106,13 +107,7 @@
   margin: 0 7px 2px;
 }
 
-/* Readable small text and comfortable tap targets (phones and tablets) */
-.footer-description,
-.footer-brand > p,
-.footer-contact p {
-  font-size: 12px;
-}
-
+/* Comfortable tap targets (phones and tablets) */
 @media (max-width: 900px) {
   .footer-column > a,
   .footer-contact > a {
