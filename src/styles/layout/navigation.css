@@ -589,3 +589,8 @@
     transition-delay: 0ms !important;
   }
 }
+
+/* Hide the dot under the current menu item */
+.nav-link::after {
+  display: none;
+}
