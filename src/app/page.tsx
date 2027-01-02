@@ -11,6 +11,7 @@ import HeroParallax from "@/components/home/HeroParallax";
 import AnimatedImage from "@/components/home/AnimatedImage";
 import TiltVisual from "@/components/home/TiltVisual";
 import PillarsScroll from "@/components/home/PillarsScroll";
+import HeroFlow from "@/components/home/HeroFlow";
 import HeroLocation from "@/components/home/HeroLocation";
 import HeroScrollFade from "@/components/home/HeroScrollFade";
 import HeroHeading from "@/components/home/HeroHeading";
@@ -324,6 +325,8 @@ export default async function HomePage() {
               </Link>
             </div>
 
+            {/* Visual summary: Research → Policy → Impact (drawing: HeroFlow.tsx) */}
+            <HeroFlow settings={heroFlow} />
 
             <div className="hero-bottom">
               {/* Nepal outline with a pin at Kathmandu (drawing: HeroLocation.tsx) */}
